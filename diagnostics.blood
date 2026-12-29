@@ -1,0 +1,135 @@
+namespace blood_canary
+
+@derive(std.Json)
+pub struct Row {
+    compiler: str,
+    version: str,
+    verdict: str,
+    category: str,
+    evidence: str,
+    elapsed_ms: u64,
+}
+
+priv fn category(message: str) -> str {
+    if message.contains("service_wiring") { return "service-wiring" }
+    if message.contains("not a directory inside the checkout") { return "missing-member" }
+    if message.contains("sealed_field") { return "visibility" }
+    if message.contains("ref pin") { return "lock-pin" }
+    if message.contains("not cached") || message.contains("pkg fetch") { return "offline-cache" }
+    if message.contains("renamed to ") { return "api-rename" }
+    if message.contains("package.lock") || message.contains("missing package") { return "dependency" }
+    if message.contains("toolchain") || message.contains("version pin") { return "toolchain" }
+    if message.contains("dependency") || message.contains("package.lock") { return "dependency" }
+    if message.contains("borrow") || message.contains("moved_") || message.contains("ownership") { return "ownership" }
+    if message.contains("syntax_error") { return "syntax" }
+    if message.contains("unbound_name") { return "unresolved-symbol" }
+    "unclassified"
+}
+
+priv fn field(v: std.json.Value, key: str) -> str {
+    if v.get_view(key) is .Some(x) { return x.as_str() ?? "" }
+    ""
+}
+
+priv fn inspect_result(text: str, success: bool) -> (str, str, str) {
+    let doc = std.json.Value.parse(text) catch { std.json.Bad { .. } => return ("error", "invalid-output", "Expected Blood JSON") }
+    let .Some(ok) = doc.get_view("ok") else { return ("error", "invalid-output", "Missing ok") }
+    if ok.as_bool() is .Some(value) {
+        if value && success { return ("pass", "none", "") }
+        if value || success { return ("error", "invalid-output", "Exit status conflicts with JSON") }
+        let message = field(doc, "message")
+        if !message.is_empty() { return ("error", category(message), message) }
+        if doc.get_view("diagnostics") is .Some(ds) {
+            if ds.at_view(0) is .Some(first) {
+                let msg = first.as_str() ?? first.encode()
+                let kind = category(msg)
+                let verdict = if msg.contains("rejected ") && kind != "toolchain" && kind != "dependency" && kind != "lock-pin" && kind != "offline-cache" { "fail" } else { "error" }
+                return (verdict, kind, msg.clone())
+            }
+        }
+    }
+    ("error", "unclassified", "No usable diagnostic")
+}
+
+priv fn transition(before: str, after: str) -> str {
+    if before == "error" || after == "error" { return "inconclusive" }
+    if before == "pass" && after == "fail" { return "regression" }
+    if before == "fail" && after == "pass" { return "recovered" }
+    if after == "fail" { return "still-failing" }
+    "stable"
+}
+
+test "diagnostics distinguish unknown from rejection" {
+    let (v, k, _) = inspect_result(r#"{"ok":false,"diagnostics":["rejected unbound_name: x renamed to y"]}"#, false)
+    assert v == "fail"
+    assert k == "api-rename"
+    let (bad, _, _) = inspect_result("bad", false)
+    assert bad == "error"
+}
+
+test "only adjacent comparable checks are regressions" {
+    assert transition("pass","fail") == "regression"
+    assert transition("error","fail") == "inconclusive"
+    assert transition("fail","fail") == "still-failing"
+    assert transition("fail","pass") == "recovered"
+}
+
+test "invalid envelope never becomes a successful check" {
+    let (a, _, _) = inspect_result(r#"{"ok":true}"#, false)
+    let (b, _, _) = inspect_result("{}", true)
+    let (c, _, _) = inspect_result(r#"{"ok":false,"diagnostics":[]}"#, false)
+    assert a == "error"
+    assert b == "error"
+    assert c == "error"
+}
+
+test "diagnostic hints preserve uncertainty" {
+    assert category("rejected moved_read_param") == "ownership"
+    assert category("syntax_error") == "syntax"
+    assert category("dependency unavailable") == "dependency"
+    assert category("missing toolchain") == "toolchain"
+    assert category("unknown") == "unclassified"
+}
+
+test "report schema round trip" {
+    let report = Report { schema: 1, project: "a\"b", rows: [], transitions: [], exit_code: 2 }
+    let decoded = std.json.decode<Report>(std.json.encode(report))?
+    assert decoded.project == report.project
+    assert decoded.exit_code == 2
+}
+
+test "discovery ignores nested projects without direct manifests" {
+    provide { std.sys.MemFs } {
+        std.sys.Fs.make_dir_all("repo/a")?
+        std.sys.Fs.make_dir_all("repo/z/nested")?
+        std.sys.write_text("repo/a/package.blood", "")?
+        std.sys.write_text("repo/z/nested/package.blood", "")?
+        let paths = discover("repo")?
+        assert paths.len() == 1
+        assert paths[0] == "repo/a"
+    }
+}
+
+test "workspace refusals retain cause and stay inconclusive" {
+    let (v,k,m) = inspect_result(r#"{"ok":false,"message":"package.lock: ref pin mismatch"}"#, false)
+    assert v == "error"
+    assert k == "lock-pin"
+    assert m.contains("mismatch")
+    assert category("package.lock: not cached") == "offline-cache"
+    assert category("rejected sealed_field_read") == "visibility"
+}
+
+test "snapshot cannot claim a pass for a failed check" {
+    let row = Row { compiler: "b", version: "1", verdict: "fail", category: "syntax", evidence: "", elapsed_ms: 0 }
+    let r = Report { schema: 1, project: "p", rows: [row], transitions: [], exit_code: 0 }
+    assert !valid(r)
+}
+
+test "report values cannot add HTML tags" {
+    assert escape_html("<script>&\"'") == "&lt;script&gt;&amp;&quot;&#39;"
+}
+
+test "workspace and service diagnostics stay distinct" {
+    assert category("rejected service_wiring: missing Host") == "service-wiring"
+    assert category("module is not a directory inside the checkout") == "missing-member"
+}

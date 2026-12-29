@@ -1,0 +1,39 @@
+name: Canary
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  matrix-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Fetch pinned Blood releases
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          fetch() {
+            mkdir "$1"
+            curl --retry 3 -fsSL "https://github.com/anomalyco/blood/releases/download/v$1/blood-$1-linux-x86_64.tar.gz" -o "$1.tgz"
+            echo "$2  $1.tgz" | sha256sum --check
+            tar -xzf "$1.tgz" -C "$1"
+          }
+          fetch 0.0.25 0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84
+          fetch 0.0.26 48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6
+      - name: Check and exercise the release boundary
+        run: |
+          set -eu
+          b="$RUNNER_TEMP/0.0.26/blood"
+          "$b" test
+          "$b" check
+          "$b" lint
+          "$b" build -o canary
+          sh tests/smoke.sh "$RUNNER_TEMP/0.0.25/blood" "$b"
+      - name: Run composite action against Canary
+        uses: ./
+        with:
+          baseline: ${{ runner.temp }}/0.0.25/blood
+          candidate: ${{ runner.temp }}/0.0.26/blood
+          fail-on-rejection: "false"

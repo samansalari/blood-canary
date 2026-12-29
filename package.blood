@@ -1,0 +1,5 @@
+Package {
+    name: "blood_canary"
+    version: "1.0.0"
+    entry: "blood_canary.main"
+}

@@ -1,0 +1,49 @@
+name: Blood Canary
+description: Compare two installed Blood toolchains and produce a JSON report, badge and compatibility page
+author: Blood Canary contributors
+branding:
+  icon: activity
+  color: yellow
+inputs:
+  project:
+    description: Local trusted package or workspace directory
+    default: "."
+  baseline:
+    description: Absolute path to baseline Blood executable
+    required: true
+  candidate:
+    description: Absolute path to candidate Blood executable (0.0.26 for building Canary)
+    required: true
+  fail-on-rejection:
+    description: Fail on any rejection, including a pre-existing one
+    default: "true"
+outputs:
+  report:
+    description: Absolute path of JSON output
+    value: ${{ steps.run.outputs.report }}
+  directory:
+    description: Artifact directory
+    value: ${{ steps.run.outputs.directory }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        BASELINE: ${{ inputs.baseline }}
+        CANDIDATE: ${{ inputs.candidate }}
+        PROJECT: ${{ inputs.project }}
+        STRICT: ${{ inputs.fail-on-rejection }}
+      run: |
+        set -eu
+        tmp=$(mktemp -d "$RUNNER_TEMP/canary.XXXXXXXX")
+        mkdir "$tmp/artifacts"
+        (cd "$GITHUB_ACTION_PATH" && "$CANDIDATE" --db "$tmp/build" build -o "$tmp/canary")
+        out="$tmp/artifacts"
+        rc=0
+        "$tmp/canary" json "$PROJECT" "$BASELINE" "$CANDIDATE" > "$out/report.json" || rc=$?
+        "$tmp/canary" dashboard "$out/report.json" > "$out/index.html"
+        "$tmp/canary" badge "$out/report.json" > "$out/badge.svg"
+        echo "directory=$out" >> "$GITHUB_OUTPUT"
+        echo "report=$out/report.json" >> "$GITHUB_OUTPUT"
+        if [ "$rc" = 2 ] || [ "$STRICT" = true ]; then exit "$rc"; fi

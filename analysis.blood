@@ -1,0 +1,112 @@
+namespace blood_canary
+
+priv fn advice(kind: str) -> str {
+    match kind {
+        "service-wiring" => "Check the entry declaration and the service provider at the program root.",
+        "missing-member" => "Inspect workspace members and any submodules missing from this snapshot.",
+        "api-rename" => "Preview the target compiler rewrite, inspect the diff, then check and test a disposable copy.",
+        "visibility" => "Replace private field reads with a public accessor from the owning package.",
+        "ownership" => "Trace the last use and borrow origin before introducing a copy or moving a value.",
+        "lock-pin" => "Review the target tag in package.lock. Regenerate the lock in a clean branch and inspect dependency changes.",
+        "offline-cache" => "Fetch verified, locked dependencies for this compiler in a trusted environment and repeat.",
+        "dependency" => "Inspect the manifest, grants and lockfile before interpreting compatibility.",
+        "toolchain" => "Confirm the compiler path and project toolchain requirement.",
+        "none" => "Check passed. Run the project's own tests separately.",
+        _ => "Reproduce the first diagnostic with the same toolchain and a clean checkout.",
+    }
+}
+
+priv fn valid(r: Report) -> bool {
+    if r.schema != 1 || r.rows.is_empty() || r.rows.len() > 16 || r.transitions.len() + 1 != r.rows.len() { return false }
+    let code: u8 = 0
+    for i in 0..r.rows.len() {
+        let v = r.rows[i].verdict
+        if v != "pass" && v != "fail" && v != "error" { return false }
+        if v == "error" { code = 2 }
+        if v == "fail" && code == 0 { code = 1 }
+        if i > 0 && transition(r.rows[i - 1].verdict, v) != r.transitions[i - 1] { return false }
+    }
+    code == r.exit_code
+}
+
+priv fn load_text(path: str) -> str needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.read_text(path) catch { std.Malformed { .. } => fail std.sys.io(.Invalid, path), _ => ? }
+}
+
+/// Compare working trees with the same compiler to avoid conflating two axes of change.
+priv fn surface(dir: str, bin: str, db: str) -> Map<str, str> needs { std.sys.Process, std.sys.Fs } fails { std.sys.IoError } {
+    let result = invoke(dir, bin, db, ["--json","map","--sig"])?
+    if !success(result) { fail std.sys.io(.Invalid, dir) }
+    let data = std.json.Value.parse(result.stdout) catch { std.json.Bad { .. } => fail std.sys.io(.Invalid, dir) }
+    let .Some(items) = data.get_view("sigs") else { fail std.sys.io(.Invalid, dir) }
+    let m: Map<str, str> = Map.new()
+    for i in 0..items.len() {
+        if items.at_view(i) is .Some(item) {
+            if field(item,"visibility") == "pub" {
+                let name = field(item,"name")
+                let sig = field(item,"sig")
+                m.insert("api $name", sig.clone())
+            }
+        }
+    }
+    for file in ["package.blood","workspace.blood","package.lock"] {
+        let path = "$dir/$file"
+        if std.sys.Fs.exists(path)? {
+            let content = load_text(path)?
+            if file == "package.lock" { lock_entries(content, mut m) }
+            m.insert("file $file", key(content))
+        }
+    }
+    m
+}
+
+priv fn delta(before: Map<str,str>, after: Map<str,str>) -> Vec<str> {
+    let lines: Vec<str> = []
+    before.for_each { name, old =>
+        if after.lookup(name) is .Some(now) {
+            if now != old { lines.push("changed $name | $old -> $now") }
+        } else { lines.push("removed $name | $old") }
+    }
+    after.for_each { name, now =>
+        if !before.contains(name) { lines.push("added $name | $now") }
+    }
+    lines.sort_by { x, y => x.cmp(y) }
+    lines
+}
+
+priv fn compare(a: Vec<str>, root: str) -> u8 needs { std.sys.Process, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let left = surface(a[1], a[3], "$root/left")?
+    let right = surface(a[2], a[3], "$root/right-${key(std.sys.Fs.resolve(a[2])?)}")?
+    std.sys.Stdio.write_out("${std.json.encode(delta(left,right))}\n")?
+    0
+}
+
+/// Track tag, revision, version and content hash in canonical Blood lock blocks.
+priv fn lock_entries(text: str, mut m: Map<str,str>) {
+    let name = ""
+    let facts = ""
+    let inside = false
+    for raw in text.lines() {
+        let line = raw.trim()
+        if line == "LockedDep {" { inside = true; name = ""; facts = ""; continue }
+        if !inside { continue }
+        if line.starts_with("}") {
+            if !name.is_empty() { m.insert("dependency $name", facts.clone()) }
+            inside = false
+        } else if line.starts_with("name: ") {
+            name = line[6..line.len()].clone()
+        } else if line.starts_with("version:") || line.starts_with("commit:") || line.starts_with("ref:") || line.starts_with("hash:") {
+            facts.push(" $line")
+        }
+    }
+}
+
+test "detect pinned revisions separately from API changes" {
+    let a: Map<str,str> = Map.new()
+    let b: Map<str,str> = Map.new()
+    lock_entries("LockedDep {\n name: \"codec\"\n commit: \"a\"\n}",mut a)
+    lock_entries("LockedDep {\n name: \"codec\"\n commit: \"b\"\n}",mut b)
+    let d = delta(a,b)
+    assert d.len() == 1
+    assert d[0].starts_with("changed dependency")
+}

@@ -1,0 +1,42 @@
+namespace blood_canary
+
+/// Run an explicit local toolchain in a separate store. No shell expansion.
+priv fn invoke(dir: str, bin: str, db: str, args: Vec<str>) -> std.sys.Output needs { std.sys.Process } fails { std.sys.IoError } {
+    let c = std.sys.command("/usr/bin/env")
+    std.sys.in_dir(mut c, dir)
+    std.sys.timeout(mut c, 60000000000)
+    std.sys.arg(mut c, "BLOOD_TOOLCHAIN=local")
+    std.sys.arg(mut c, "BLOOD_TOOLCHAIN_AUTO=0")
+    std.sys.arg(mut c, "BLOOD_OFFLINE=1")
+    std.sys.arg(mut c, bin)
+    std.sys.arg(mut c, "--db")
+    std.sys.arg(mut c, db)
+    for a in args { std.sys.arg(mut c, a) }
+    std.sys.Process.run_status(c)?
+}
+
+priv fn success(out: std.sys.Output) -> bool {
+    if out.timed_out { return false }
+    match out.status {
+        .Code { code } => code == 0,
+        _ => false,
+    }
+}
+
+priv fn version_of(dir: str, bin: str, db: str) -> str needs { std.sys.Process } fails { std.sys.IoError } {
+    let r = invoke(dir, bin, db, ["--version"])?
+    let parts = r.stdout.trim().split(" ")
+    if success(r) && parts.len() >= 2 && parts[0] == "blood" { return parts[1].clone() }
+    ""
+}
+
+priv fn probe(dir: str, bin: str, db: str) -> Row needs { std.sys.Process } fails { std.sys.IoError } {
+    let ver = version_of(dir, bin, db)?
+    if ver.is_empty() {
+        return Row { compiler: bin.clone(), version: "unknown", verdict: "error", category: "toolchain", evidence: "Cannot identify compiler", elapsed_ms: 0 }
+    }
+    let out = invoke(dir, bin, db, ["--json","check"])?
+    let (v, k, msg) = inspect_result(out.stdout, success(out))
+    let detail = if v == "error" && !out.stderr.is_empty() { out.stderr.clone() } else { msg.clone() }
+    Row { compiler: bin.clone(), version: ver, verdict: if out.timed_out { "error" } else { v }, category: if out.timed_out { "timeout" } else { k }, evidence: detail, elapsed_ms: out.elapsed_ms }
+}

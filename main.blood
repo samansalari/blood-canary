@@ -1,0 +1,152 @@
+namespace blood_canary
+
+@derive(std.Json)
+pub struct Report {
+    schema: u64,
+    project: str,
+    rows: Vec<Row>,
+    transitions: Vec<str>,
+    exit_code: u8,
+}
+
+priv fn render(report: Report) -> str {
+    let s = "Blood Canary  /  ${report.project}\n"
+    for i in 0..report.rows.len() {
+        let row = report.rows[i]
+        s.push("\n${row.version}  ${row.verdict}  ${row.category}  ${row.elapsed_ms}ms")
+        if i > 0 { s.push("  [${report.transitions[i - 1]}]") }
+        s.push("\n")
+        if !row.evidence.is_empty() { s.push("${row.evidence}\n") }
+        if row.verdict != "pass" { s.push("Next  ${advice(row.category)}\n") }
+    }
+    s
+}
+
+priv fn manifest(dir: str) -> bool needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.exists("$dir/package.blood")? || std.sys.Fs.exists("$dir/workspace.blood")?
+}
+
+priv fn key(value: str) -> str {
+    std.enc.hex_str(std.hash.blake3(value))
+}
+
+priv fn one(dir: str, bin: str, root: str) -> Row needs { std.sys.Process } {
+    probe(dir, bin, "$root/${key(bin)}") catch {
+        std.sys.IoError { .. } => Row { compiler: bin.clone(), version: "unknown", verdict: "error", category: "process", evidence: "Could not launch process", elapsed_ms: 0 },
+    }
+}
+
+priv fn matrix(dir: str, a: Vec<str>, root: str) -> Report needs { std.sys.Process, std.tasks.Tasks } {
+    let rows: Vec<Row> = []
+    let changes: Vec<str> = []
+    let code: u8 = 0
+    let i: u64 = 2
+    while i < a.len() {
+        if i + 1 < a.len() && a[i] != a[i + 1] {
+            let (x, y) = all { one(dir, a[i], root), one(dir, a[i + 1], root) }
+            rows.push(move x)
+            rows.push(move y)
+            i += 2
+        } else {
+            rows.push(one(dir, a[i], root))
+            i += 1
+        }
+    }
+    for n in 0..rows.len() {
+        if rows[n].verdict == "error" { code = 2 }
+        if rows[n].verdict == "fail" && code == 0 { code = 1 }
+        if n > 0 { changes.push(transition(rows[n - 1].verdict, rows[n].verdict)) }
+    }
+    Report { schema: 1, project: dir.clone(), rows, transitions: changes, exit_code: code }
+}
+
+priv fn discover(dir: str) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let paths: Vec<str> = []
+    for e in std.sys.Fs.list(dir)? {
+        if e.kind is .Dir {
+            let path = "${dir}/${e.name}"
+            if manifest(path)? { paths.push(move path) }
+        }
+    }
+    paths.sort_by { x, y => x.cmp(y) }
+    paths
+}
+
+priv fn batch(keep: bool, a: Vec<str>, root: str) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.tasks.Tasks } fails { std.sys.IoError } {
+    let paths = discover(a[1])?
+    if paths.is_empty() { std.sys.Stdio.eprintln("No child manifests"); return 2 }
+    let code: u8 = 0
+    for i in 0..paths.len() {
+        let store = "$root/${key(std.sys.Fs.resolve(paths[i])?)}"
+        std.sys.Fs.make_dir_all(store)?
+        let report = matrix(paths[i], a, store)
+        if !keep { std.sys.Fs.remove_tree(store)? }
+        std.sys.Stdio.write_out("${std.json.encode(report)}\n")?
+        if report.exit_code > code { code = report.exit_code }
+    }
+    code
+}
+
+priv fn dispatch(keep: bool, a: Vec<str>, root: str) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.tasks.Tasks } fails { std.sys.IoError } {
+    if a[0] == "migrate" { return migrate(a, root)? }
+    if a[0] == "diff" { return compare(a, root)? }
+    if a[0] == "scan" { return batch(keep, a, root)? }
+    if a[0] == "preview" {
+        let from = version_of(a[1], a[2], "$root/base")?
+        let to = version_of(a[1], a[3], "$root/target")?
+        if from.is_empty() || to.is_empty() { std.sys.Stdio.eprintln("Invalid toolchain"); return 2 }
+        let r = invoke(a[1], a[3], "$root/target", ["rewrite","--from",from,"--to",to])?
+        std.sys.Stdio.write_out(r.stdout)?
+        if !r.stderr.is_empty() { std.sys.Stdio.eprintln(r.stderr) }
+        return if success(r) { 0 } else { 2 }
+    }
+    let report = matrix(a[1], a, root)
+    let text = if a[0] == "json" { std.json.encode(report) } else { render(report) }
+    std.sys.Stdio.write_out("$text\n")?
+    report.exit_code
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs, std.sys.Process } fails { std.sys.IoError } {
+    let a = std.os.args()
+    if a.len() == 1 && a[0] == "--version" { std.sys.Stdio.write_out("blood-canary 1.0.0\n")?; return 0 }
+    if a.len() == 0 || a[0] == "--help" {
+        std.sys.Stdio.write_out("Blood Canary 1.0.0\ncanary check|json DIR /absolute/blood [MORE ...]\ncanary preview DIR OLD_BIN NEW_BIN\ncanary scan PARENT /absolute/blood [MORE ...]\ncanary discover DIR\ncanary mcp REPORT.json\ncanary dashboard|badge|plan REPORT\ncanary migrate DIR OLD_BIN NEW_BIN NEW_DIR\ncanary diff OLD_DIR NEW_DIR BIN\nCANARY_CACHE=/absolute/path enables persistent compiler stores.\n")?
+        return 0
+    }
+    if a.len() == 2 && (a[0] == "dashboard" || a[0] == "badge" || a[0] == "plan") { return publish(a[0], a[1])? }
+    if a[0] == "mcp" && a.len() == 2 { return serve(a[1])? }
+    if a[0] == "discover" && a.len() == 2 {
+        let paths = discover(a[1])?
+        std.sys.Stdio.write_out("${std.json.encode(paths)}\n")?
+        return 0
+    }
+    let accepted = match a[0] {
+        "check" | "json" | "scan" => a.len() >= 3 && a.len() <= 18,
+        "preview" | "diff" => a.len() == 4,
+        "migrate" => a.len() == 5,
+        _ => false,
+    }
+    if !accepted {
+        std.sys.Stdio.eprintln("Invalid arguments. See canary --help.")
+        return 2
+    }
+    for i in 2..a.len() {
+        if i == 4 && a[0] == "migrate" { continue }
+        if i == 2 && a[0] == "diff" { continue }
+        if !a[i].starts_with("/") { std.sys.Stdio.eprintln("Expected absolute compiler path"); return 2 }
+    }
+    if a[0] != "scan" && !manifest(a[1])? { std.sys.Stdio.eprintln("No Blood manifest at project root"); return 2 }
+    provide { std.tasks.PoolTasks } {
+        if std.sys.Env.var_non_empty("CANARY_CACHE") is .Some(cache) {
+            if !cache.starts_with("/") { std.sys.Stdio.eprintln("Cache must be absolute"); return 2 }
+            let storage = "$cache/${key(std.sys.Fs.resolve(a[1])?)}"
+            std.sys.Fs.make_dir_all(storage)?
+            return dispatch(true, a, storage)?
+        }
+        let root = "${std.sys.temp_dir()}/canary-${std.sys.Process.pid()}"
+        std.sys.Fs.create_dir_mode(root, 448)?
+        let code = dispatch(false, a, root) catch { _ => { std.sys.Stdio.eprintln("Operation failed"); 2 } }
+        std.sys.Fs.remove_tree(root)?
+        code
+    }
+}

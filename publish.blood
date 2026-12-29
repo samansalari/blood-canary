@@ -1,0 +1,80 @@
+namespace blood_canary
+
+priv fn escape_html(s: str) -> str {
+    s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;")
+}
+
+priv fn status(r: Report) -> str {
+    if r.exit_code == 2 { return "incomplete" }
+    if r.exit_code == 1 { return "rejected" }
+    "passing"
+}
+
+priv fn badge(r: Report) -> str {
+    let color = match r.exit_code { 0 => "#157653", 1 => "#b33540", _ => "#996213" }
+    let title = status(r)
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"178\" height=\"24\" role=\"img\" aria-label=\"Blood check: $title\"><rect width=\"178\" height=\"24\" rx=\"5\" fill=\"#20262c\"/><path fill=\"$color\" d=\"M88 0h85q5 0 5 5v14q0 5-5 5H88z\"/><g font-family=\"Verdana,sans-serif\" font-size=\"11\" fill=\"white\" text-anchor=\"middle\"><text x=\"44\" y=\"16\">Blood check</text><text x=\"133\" y=\"16\">$title</text></g></svg>"
+}
+
+priv fn regressed(r: Report) -> bool {
+    for t in r.transitions {
+        if t == "regression" { return true }
+    }
+    false
+}
+
+priv fn card(r: Report) -> str {
+    let tag = if regressed(r) { " regressed" } else { "" }
+    let h = "<details class='${status(r)}$tag'><summary><b>${escape_html(r.project)}</b><span>"
+    for row in r.rows {
+        h.push("<em class='${row.verdict}'>${escape_html(row.version)} · ${row.verdict}</em>")
+    }
+    h.push("</span></summary><article>")
+    for i in 0..r.rows.len() {
+        let row = r.rows[i]
+        let change = if i > 0 { r.transitions[i - 1].clone() } else { "baseline" }
+        h.push("<h3>${escape_html(row.version)} / $change / ${escape_html(row.category)}</h3>")
+        if !row.evidence.is_empty() { h.push("<pre>${escape_html(row.evidence)}</pre>") }
+        h.push("<p>${escape_html(advice(row.category))}</p>")
+    }
+    h.push("</article></details>")
+    h
+}
+
+priv fn page(cards: str, count: u64, green: u64, red: u64, other: u64, changes: u64) -> str {
+    let s = r#"<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blood Canary · Compatibility</title>
+<style>
+*{box-sizing:border-box}body{max-width:990px;margin:0 auto;padding:42px 5% 90px;background:#f6f6f0;color:#172624;font:16px/1.55 system-ui,sans-serif}header{font:700 15px monospace;letter-spacing:2px;border-bottom:2px solid;padding-bottom:18px}header i{background:#ffd749;color:#161d1a;padding:6px 9px;margin-right:10px}h1{font-size:clamp(32px,6vw,58px);letter-spacing:-.055em;line-height:1.1;margin:38px 0 10px}p{color:#4b5e5a}label,em{display:inline-block;font:600 13px monospace;padding:9px 12px;border-radius:6px;background:#e5e9e4;cursor:pointer}input{position:absolute;opacity:0}input:focus-visible+label{outline:3px solid #c75a31}input:checked+label{background:#183a36;color:white}label{margin:12px 4px 6px 0}main{margin-top:20px}details{border-top:1px solid #cbd3cd}summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;flex-wrap:wrap;overflow-wrap:anywhere}summary:hover{color:#147158}b:before{content:"+ ";font:18px monospace}details[open] b:before{content:"− "}em{margin:2px}.pass{background:#d7efdf;color:#145c3e}.fail{background:#f9d9d8;color:#962938}.error{background:#f6e8c9;color:#77480e}article{background:white;border-radius:9px;padding:8px 22px;margin-bottom:20px}pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px}h3{font:700 14px monospace}#g:checked~main details:not(.regressed),#p:checked~main details:not(.passing),#r:checked~main details:not(.rejected),#i:checked~main details:not(.incomplete){display:none}
+</style><header><i>BC</i>BLOOD CANARY / 1.0</header><h1>Compatibility matrix</h1><p>Local compiler checks in supplied order. Expand a project for evidence and next steps. Incomplete means at least one result is unknown. Regression is a pass followed by a rejection. No runtime tests are implied.</p>"#
+    s.push("<input name='f' type='radio' id='a' checked><label for='a'>All $count</label><input name='f' type='radio' id='p'><label for='p'>Passing $green</label><input name='f' type='radio' id='r'><label for='r'>Rejected $red</label><input name='f' type='radio' id='i'><label for='i'>Incomplete $other</label><input name='f' type='radio' id='g'><label for='g'>Regressions $changes</label><main>")
+    s.push(cards)
+    s.push("</main></html>")
+    s
+}
+
+priv fn publish(mode: str, path: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let data = load_text(path)?
+    let body = ""
+    let changes: u64 = 0
+    let n: u64 = 0
+    let green: u64 = 0
+    let red: u64 = 0
+    for line in data.lines() {
+        if line.trim().is_empty() { continue }
+        let r = std.json.decode<Report>(line) catch { std.json.Bad { .. } => { std.sys.Stdio.eprintln("Malformed report"); return 2 } }
+        if !valid(r) { std.sys.Stdio.eprintln("Invalid report state"); return 2 }
+        n += 1
+        if regressed(r) { changes += 1 }
+        if r.exit_code == 0 { green += 1 }
+        if r.exit_code == 1 { red += 1 }
+        if mode == "badge" {
+            if n > 1 { std.sys.Stdio.eprintln("Badge requires one report"); return 2 }
+            body.push(badge(r))
+        } else if mode == "plan" { body.push(render(r)) }
+        else { body.push(card(r)) }
+    }
+    if n == 0 { std.sys.Stdio.eprintln("Empty report"); return 2 }
+    if mode == "dashboard" { std.sys.Stdio.write_out(page(body,n,green,red,n-green-red,changes))? }
+    else { std.sys.Stdio.write_out(body)? }
+    0
+}

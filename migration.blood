@@ -1,0 +1,37 @@
+namespace blood_canary
+
+/// Copy only normal files and directories. Never follow links out of the source.
+priv fn snapshot(src: str, dst: str, depth: u64) needs { std.sys.Fs } fails { std.sys.IoError } {
+    if depth > 96 { fail std.sys.io(.Invalid, src) }
+    std.sys.Fs.create_dir_mode(dst, 448)?
+    for e in std.sys.Fs.list(src)? {
+        if e.name == ".git" || e.name == ".blood" { continue }
+        let from = "$src/${e.name}"
+        let to = "$dst/${e.name}"
+        match e.kind {
+            .Dir => snapshot(from, to, depth + 1)?,
+            .File => { let _ = std.sys.Fs.copy_file_with(from, to, std.sys.CopyOptions {})? },
+            _ => fail std.sys.io(.Invalid, from),
+        }
+    }
+}
+
+priv fn migrate(a: Vec<str>, root: str) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError } {
+    let src = std.sys.Fs.resolve(a[1])?
+    let dst = std.sys.Fs.resolve(a[4])?
+    if src == "/" || dst.starts_with("$src/") || std.sys.Fs.exists(dst)? {
+        std.sys.Stdio.eprintln("Choose a new output directory outside the project.")
+        return 2
+    }
+    let from = version_of(src,a[2],"$root/source")?
+    let to = version_of(src,a[3],"$root/destination")?
+    if from.is_empty() || to.is_empty() || from == to { std.sys.Stdio.eprintln("Need two different compiler versions"); return 2 }
+    snapshot(src,dst,0)?
+    let out = invoke(dst,a[3],"$root/copy-${key(dst)}",["rewrite","--from",from,"--to",to,"--apply","--allow-dirty"])?
+    std.sys.Stdio.write_out(out.stdout)?
+    if !out.stderr.is_empty() { std.sys.Stdio.eprintln(out.stderr) }
+    if !success(out) { return 2 }
+    let result = probe(dst,a[3],"$root/copy-${key(dst)}")?
+    std.sys.Stdio.write_out("${std.json.encode(result)}\n")?
+    match result.verdict { "pass" => 0, "fail" => 1, _ => 2 }
+}
