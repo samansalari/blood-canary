@@ -36,4 +36,18 @@ jobs:
         with:
           baseline: ${{ runner.temp }}/0.0.25/blood
           candidate: ${{ runner.temp }}/0.0.26/blood
-          fail-on-rejection: "false"
+          fail-on-rejection: "true"
+      - name: Rebuild published dashboard and verify release binary
+        run: |
+          set -eu
+          ./canary dashboard site/history/2026-12-29.jsonl > "$RUNNER_TEMP/index.html"
+          cmp "$RUNNER_TEMP/index.html" site/index.html
+          ./canary --version
+          cp canary "$RUNNER_TEMP/canary-1.0.0-linux-x86_64"
+          sha256sum "$RUNNER_TEMP/canary-1.0.0-linux-x86_64"
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: canary-linux-x86_64
+          path: ${{ runner.temp }}/canary-1.0.0-linux-x86_64
+          if-no-files-found: error

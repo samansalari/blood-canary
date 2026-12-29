@@ -1,44 +1,80 @@
-# Blood Canary 1.0
+# Blood Canary
 
-![Canary self-check on 0.0.25 and 0.0.26](site/badge.svg)
+[![CI](https://github.com/samansalari/blood-canary/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/samansalari/blood-canary/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/samansalari/blood-canary)](https://github.com/samansalari/blood-canary/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**100 repositories · 300 checks · 4 repeated pass-to-fail transitions.** 33 repositories were fully comparable. [Read the field report](docs/FIELD-REPORT.md) or download [the offline dashboard](site/index.html).
+Blood Canary runs `blood check` against the same checkout with multiple [Blood](https://github.com/anomalyco/blood) compilers. It reports where acceptance changed, shows the first diagnostic and previews migrations before you touch your source.
 
-**Find the first failing Blood version in a matrix. Preview the migration before changing your code.**
+[Explore the compatibility matrix](https://samansalari.github.io/blood-canary/) · [Download v1.0.0](https://github.com/samansalari/blood-canary/releases/tag/v1.0.0) · [GitHub Action](#github-action) · [MCP](#agent-integration)
 
-A local compatibility checker written in [Blood](https://github.com/anomalyco/blood). Bring two compiler binaries and a checkout. Canary runs the same check with each binary, keeps compiler stores separate and preserves the first diagnostic. No account, remote runner or package registry required.
+```console
+$ ./canary check ./probe "$OLD" "$NEW"
+Blood Canary  /  ./probe
 
-### A real release boundary
-
-The included smoke test uses a function whose argument and return type are both `std.sys.FileAdvice`. Here is an abridged run on macOS ARM64.
-
-```text
-0.0.25  pass  none
-0.0.26  fail  api-rename  [regression]
+0.0.25  pass  none        360ms
+0.0.26  fail  api-rename  279ms  [regression]
 [load] rejected unbound_name: std.sys.FileAdvice is not bound
-renamed to std.sys.AccessAdvice in 0.0.26
 ```
 
-The target compiler's migration preview shows the fix.
+This abridged example comes from the [smoke test](tests/smoke.sh). Running `./canary preview ./probe "$OLD" "$NEW"` shows the target compiler's proposed edit.
 
 ```diff
 -pub fn advise(x: std.sys.FileAdvice) -> std.sys.FileAdvice { x }
 +pub fn advise(x: std.sys.AccessAdvice) -> std.sys.AccessAdvice { x }
 ```
 
-The test checks that the preview preserved the original bytes, then checks a repaired copy with 0.0.26.
+## Install
 
-## Quick start
-
-Use the [0.0.26](https://github.com/anomalyco/blood/releases/tag/v0.0.26) toolchain to build. Extract [0.0.25](https://github.com/anomalyco/blood/releases/tag/v0.0.25) separately for the demo. Keep each release's std-store and supporting files beside its binary. Set OLD and NEW to absolute executable paths.
+Download the executable for macOS ARM64 or Linux x86-64 from [Releases](https://github.com/samansalari/blood-canary/releases/tag/v1.0.0). The binaries are unsigned. Verify the downloaded file against the release checksums before running it.
 
 ```sh
-export OLD=/path/to/0.0.25/blood
-export NEW=/path/to/0.0.26/blood
+# macOS ARM64 example. On Linux use canary-1.0.0-linux-x86_64 and sha256sum.
+shasum -a 256 canary-1.0.0-macos-arm64
+chmod +x canary-1.0.0-macos-arm64
+mv canary-1.0.0-macos-arm64 canary
+./canary --version
+```
+
+Canary needs local compiler executables. Extract [Blood 0.0.25](https://github.com/anomalyco/blood/releases/tag/v0.0.25) and [Blood 0.0.26](https://github.com/anomalyco/blood/releases/tag/v0.0.26) into separate directories. Keep each release's `std-store` and supporting files alongside its binary. The CLI never installs toolchains for you.
+
+```sh
+export OLD=/absolute/path/to/0.0.25/blood
+export NEW=/absolute/path/to/0.0.26/blood
+./canary check /path/to/project "$OLD" "$NEW"
+```
+
+### Build from source
+
+```sh
+git clone --branch v1.0.0 https://github.com/samansalari/blood-canary.git
+cd blood-canary
 "$NEW" build -o canary
 ./canary check . "$OLD" "$NEW"
 sh tests/smoke.sh "$OLD" "$NEW"
 ```
+
+## How to read a result
+
+| Exit | Meaning | What to do |
+| --- | --- | --- |
+| 0 | All compiler checks passed | Run the project's own builds and tests |
+| 1 | At least one explicit rejection and no unknowns | Inspect the diagnostic and compare adjacent versions |
+| 2 | Inconclusive check or invalid usage | Check the toolchain, lockfile and offline dependencies first |
+
+A **regression** means a pass followed by a rejection in the order supplied. It can reflect an intentional compiler change. Canary labels a pair **inconclusive** if either check could not complete. An unknown takes precedence over a rejection in the aggregate exit code. A process or I/O failure may leave an incomplete output stream.
+
+## Field results
+
+In a [sample of 100 repositories](docs/FIELD-REPORT.md), 33 produced conclusive results across all three releases. Four passed on 0.0.25 and were rejected on 0.0.26. All four transitions repeated in fresh stores. Of the 196 inconclusive cells, 146 involved a lock reference for another toolchain. The sample cannot establish an ecosystem-wide failure rate.
+
+| Blood | Pass | Rejected | Inconclusive |
+| --- | ---: | ---: | ---: |
+| 0.0.24 | 32 | 1 | 67 |
+| 0.0.25 | 36 | 1 | 63 |
+| 0.0.26 | 29 | 5 | 66 |
+
+[Raw JSONL](https://samansalari.github.io/blood-canary/history/2026-12-29.jsonl) · [Pinned commits](https://samansalari.github.io/blood-canary/sources.tsv) · [Snapshot metadata](https://samansalari.github.io/blood-canary/latest.json)
 
 ## Commands
 
@@ -51,9 +87,7 @@ sh tests/smoke.sh "$OLD" "$NEW"
 | `canary scan PARENT BIN...` | One JSON line per discovered project |
 | `canary mcp REPORT.json` | Read-only stdio tool serving one saved report |
 
-Supply 1–16 compilers oldest first. A regression marks a pass followed by an explicit rejection. A transition across an error is inconclusive. A rejection by both versions is still-failing. A fail followed by pass is recovered. A pass on both is stable. Canary does not infer a compiler bug from a changed result.
-
-Matrix exit codes are **0** for all pass, **1** for a rejection and **2** for an inconclusive check or usage error. Errors take precedence. Host I/O failures can terminate a run before a complete report. Check stdout before consuming it. Preview returns the rewrite result, independently of matrix verdicts.
+Supply 1–16 compilers oldest first. JSON schema 1 carries `project`, ordered `rows`, adjacent `transitions` and `exit_code`. Each row includes the compiler path, version, verdict, category, evidence and elapsed milliseconds.
 
 ## What gets checked
 
@@ -85,14 +119,14 @@ rc=0
 echo "Scan exit $rc"
 ```
 
-Caching reuses compiler stores keyed by resolved project and binary paths. Checks still run on every invocation. Use distinct cache roots for concurrent processes and clear old stores manually when switching compiler installations. Default runs use temporary stores. Only check and scan benefit from reuse.
+Caching reuses compiler stores keyed by resolved project and binary paths. Checks still run on every invocation. Use distinct cache roots for concurrent processes and clear old stores manually when switching compiler installations. Default runs use temporary stores. JSON reports use the same checks as the terminal output.
 
 ### GitHub Action
 
-This repository is also a composite action. In a workflow with this source checked out at ./.canary-action and both compilers already installed, add the step below. The candidate must be able to build Canary. CI in this repository demonstrates download and verification.
+After checking out a trusted project and installing both toolchains, add this step. The candidate builds Canary. The [CI workflow](.github/workflows/ci.yml) shows pinned downloads with SHA-256 verification.
 
 ```yaml
-- uses: ./.canary-action
+- uses: samansalari/blood-canary@v1.0.0
   id: compatibility
   with:
     project: .
@@ -146,7 +180,7 @@ sh tests/smoke.sh "$OLD" "$NEW"
 cmp rebuilt.html site/index.html
 ```
 
-Tested on macOS ARM64. The initial survey included 0.0.24 through 0.0.26. The build and smoke suite target 0.0.25 and 0.0.26. Linux CI is provided but requires verification on GitHub. Requires /usr/bin/env. Windows is unsupported. This CLI does not operate a hosted registry or submit automatic PRs.
+Tested on macOS ARM64. The initial survey included 0.0.24 through 0.0.26. The build and smoke suite target 0.0.25 and 0.0.26. GitHub Actions exercises the build, smoke suite and composite action on Ubuntu 24.04 x86-64. Requires /usr/bin/env. Windows is unsupported. This CLI does not operate a hosted registry or submit automatic PRs.
 
 [Contributing](CONTRIBUTING.md) · [Release notes](docs/RELEASE.md) · [MIT license](LICENSE)
 

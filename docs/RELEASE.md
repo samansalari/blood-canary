@@ -8,4 +8,6 @@ Run one checkout through multiple Blood compilers and see exactly where acceptan
 - Compare public signatures and locked dependency revisions between two trees.
 - Use the composite GitHub Action, SVG badge or a read-only MCP report.
 
-See the [field report](FIELD-REPORT.md) for pinned sources and caveats. Local verification covers macOS ARM64. Linux CI and Pages require a run on GitHub. This release targets local development with trusted inputs.
+See the [field report](https://github.com/samansalari/blood-canary/blob/v1.0.0/docs/FIELD-REPORT.md) for pinned sources and caveats. Verified on macOS ARM64 and Ubuntu 24.04 x86-64. [Explore the dashboard](https://samansalari.github.io/blood-canary/). This release targets local development with trusted inputs.
+
+Download the binary for your platform and verify it against SHA256SUMS.txt. Binaries are unsigned. Supply local Blood toolchains separately. See the [installation guide](https://github.com/samansalari/blood-canary/tree/v1.0.0#install).
