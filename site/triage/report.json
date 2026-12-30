@@ -740,7 +740,7 @@
           "category": "ownership",
           "signature": "view_escapes",
           "label": "compiler-candidate",
-          "reason": "A discarded clone reproduces this code on 0.0.27 and 0.0.28. Compare Blood #3109 before attributing other members.",
+          "reason": "A clone of a str parameter reproduces this diagnostic on 0.0.27 and 0.0.28. Compare the clone case in Blood #9347 before attributing other members.",
           "owners": 2,
           "projects": 2,
           "refreshed": 2,

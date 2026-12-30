@@ -77,7 +77,7 @@ test "hints follow release-specific evidence and expire" {
     let (migration, why) = explain(w, "manifest-schema", "", false)
     assert migration == "migration-likely" && why.contains("Grant.source")
     let (candidate, evidence) = explain(w, "ownership", "view_escapes", true)
-    assert candidate == "compiler-candidate" && evidence.contains("#3109")
+    assert candidate == "compiler-candidate" && evidence.contains("#9347")
     let (mixed, _) = explain(w, "service-wiring", "service_wiring", true)
     assert mixed == "needs-review"
     let (later, _) = explain(next, "ownership", "view_escapes", false)

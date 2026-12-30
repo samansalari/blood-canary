@@ -1,6 +1,6 @@
 # A discarded clone and `view_escapes`
 
-**Status** · Reproduced on two platforms. Likely related to [Blood #3109](https://github.com/anomalyco/blood/issues/3109). No new issue proposed while that thread is open.
+**Status** · Reproduced on two platforms. The closest match is the clone example in [Blood #9347](https://github.com/anomalyco/blood/issues/9347). This is a reproduction for an existing report.
 
 An upgrade trial of [JUVOJustin/mail-body-structure at 119c83c](https://github.com/JUVOJustin/mail-body-structure/blob/119c83c1ab08f667ea09f0123268a77548580109/pkg/mail/render_text.blood#L26) changed from accepted to rejected. The failure occurred when a view of a local string was passed to a helper. The original lock blocked the newer compilers. Only the trial reproduced this diagnostic.
 
@@ -8,7 +8,7 @@ An upgrade trial of [JUVOJustin/mail-body-structure at 119c83c](https://github.c
 
 ## Replay
 
-Run with paths to the official releases in order. The script copies just the package and source into a temporary directory per case and checks the exit status and diagnostic.
+Run with paths to the official releases in order. The script checks 11 programs per compiler, each in its own temporary directory with an isolated Blood store. It checks the exit code and requires the expected diagnostic for every refusal.
 
 ```sh
 sh check.sh /path/to/0.0.26/blood /path/to/0.0.27/blood /path/to/0.0.28/blood
@@ -24,33 +24,41 @@ Each rejection below is `[access] rejected view_escapes`. The macOS arm64 and Li
 | View of a string initialized with `.clone()` | Reject | Reject | Reject |
 | Whole string after appending text | Pass | Pass | Pass |
 
-The [0.0.27 upgrade guide](https://github.com/anomalyco/blood/blob/v0.0.27/releases/pending/v0.0.27.upgrade.md#L61) documents the change in ownership of mutated literals. The explicitly owned control reproduces even on 0.0.26. The release boundary therefore dates the change in this example’s verdict, not the onset of the underlying behavior.
+The [0.0.27 upgrade guide](https://github.com/anomalyco/blood/blob/v0.0.27/releases/pending/v0.0.27.upgrade.md#L61) documents the change in ownership of mutated literals. The explicitly owned control reproduces even on 0.0.26. The release boundary dates the change in this example’s verdict. The underlying behavior predates it.
+
+## Independent controls
+
+Claude tested three additional cases on Ubuntu 24.04 x86-64. The expanded [script](check.sh) pairs each helper with two callers. All six combinations use the result and omit the explicit `from {}` clause.
+
+```blood
+pub fn run() -> u64 {
+    let line = ""
+    line.push("x ")
+    copy(line.trim_end_view()).len()
+}
+```
+
+The parameter variant takes `line: str` as the input to `run` and skips the initialization and push. Both callers use the same expression.
+
+| Caller | Helper | 0.0.26 | 0.0.27 | 0.0.28 |
+| --- | --- | --- | --- | --- |
+| Local | Clone | Pass | Reject | Reject |
+| Local | View | Pass | Pass | Pass |
+| Local | Append | Pass | Pass | Pass |
+| Parameter | Clone | Reject | Reject | Reject |
+| Parameter | View | Pass | Pass | Pass |
+| Parameter | Append | Pass | Pass | Pass |
+
+- **Clone** returns `s.clone()` from a helper taking `s: str`.
+- **View** returns `s.to_owned()` from a helper taking `s: view str`.
+- **Append** takes `s: str`, appends it to a fresh string and returns that string.
+
+The clone case also fails when the caller uses the result, omits the origin clause and takes its input as a parameter. The append case isolates a difference in the helper body without changing its signature. These tests narrow down the trigger. They do not identify the internal compiler cause.
 
 ## Upstream follow-up
 
-[Blood’s contribution guide](https://github.com/anomalyco/blood/blob/v0.0.28/CONTRIBUTING.md) asks for a short follow-up when an existing report has new evidence. [Draft comment for #3109](comment.md) includes the version boundary and both platforms. [Compiler issue draft](issue.md) preserves the full output in case maintainers want this tracked separately. Check the thread and the latest release again before posting.
+- [Blood #9347](https://github.com/anomalyco/blood/issues/9347) reports a similar refusal when a helper clones a string argument derived from a slice. A [contributor’s analysis](https://github.com/anomalyco/blood/issues/9347#issuecomment-8142985537) proposes an explanation for that case. The same thread discusses a separate `replace` case.
+- [Blood #1610](https://github.com/anomalyco/blood/issues/1610) covers a named view and [#3109](https://github.com/anomalyco/blood/issues/3109) covers a slice passed to a cloning helper.
+- [Upstream commit 2792baec](https://github.com/anomalyco/blood/commit/2792baec96500f04ce9c126bdb3f075e8d5c837d) documents the change to ownership of mutated literals. We tested release binaries. We did not bisect the compiler or build `dev`.
 
-## Independent check and three more controls
-
-Added by Claude on 30 December 2026. Linux x86_64, Ubuntu 24.04 container, no network, the release builds `9278c48e`, `b574eb11` and `de7e0ab5`.
-
-`sh check.sh` with those three binaries exits 0: all fifteen cases match the table above.
-
-Three more programs, `blood check`. The caller is `pub fn run() -> u64 { let line = ""; line.push("x "); copy(line.trim_end_view()).len() }` unless stated:
-
-| Change | 0.0.26 | 0.0.27 | 0.0.28 |
-| --- | --- | --- | --- |
-| Helper takes a view: `fn copy(s: view str) -> str { s.to_owned() }` | Pass | Pass | Pass |
-| Helper never clones: `let out = ""; out.push(s); out` | Pass | Pass | Pass |
-| The string is a parameter, no local: `pub fn run(line: str) -> u64 { copy(line.trim_end_view()).len() }` | Reject | Reject | Reject |
-
-So the refusal follows `.clone()` on a `str` parameter in the helper. It does not need a discarded result, `from {}` or a local.
-
-Closer existing reports than #3109, both open on 30 December 2026:
-
-- [Blood #9347](https://github.com/anomalyco/blood/issues/9347) is this shape with a slice argument. A comment there from 28 December gives the cause as "a `.clone()` of a `str` parameter was taken as keeping the parameter".
-- [Blood #1610](https://github.com/anomalyco/blood/issues/1610) is the same refusal for a named `view str`, labelled P1.
-
-The 0.0.27 change that moves the first row of the table above is upstream commit `2792baec` ("settle mutated static owning locals as owned", marked `Breaking:`). No commit was bisected by building, and `dev` was not tested.
-
-If a comment is posted, #9347 fits better than #3109. Post one comment, not both.
+[Blood’s contribution guide](https://github.com/anomalyco/blood/blob/v0.0.28/CONTRIBUTING.md) asks for a short follow-up when an existing report has new evidence. The [draft comment for #9347](comment.md) includes the version boundary and both platforms. The [compiler issue draft](issue.md) preserves the full output in case maintainers want this tracked separately. Check the thread and latest release before posting.

@@ -130,7 +130,7 @@ priv fn explain(w: Window, category: str, code: str, touched: bool) -> (str, str
             return ("migration-likely", "0.0.27 requires Grant.source. Confirm the missing field in the original diagnostic.")
         }
         if category == "ownership" && code == "view_escapes" {
-            return ("compiler-candidate", "A discarded clone reproduces this code on 0.0.27 and 0.0.28. Compare Blood #3109 before attributing other members.")
+            return ("compiler-candidate", "A clone of a str parameter reproduces this diagnostic on 0.0.27 and 0.0.28. Compare the clone case in Blood #9347 before attributing other members.")
         }
         if category == "service-wiring" && code == "service_wiring" {
             return ("needs-review", "This code covers different provider, lifetime and capability checks. Replay each cause separately.")

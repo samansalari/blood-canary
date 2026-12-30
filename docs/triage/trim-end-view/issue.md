@@ -75,7 +75,7 @@ error: 1 definition(s) refused
 
 An immutable `let line = "x "` passes in all three versions. Adding just `line.push("")` makes it fail starting in 0.0.27. Passing `line` directly also passes on all three. Starting with `let line = "x ".clone()` instead fails even on 0.0.26.
 
-The [0.0.27 migration guide](https://github.com/anomalyco/blood/blob/v0.0.27/releases/pending/v0.0.27.upgrade.md#L61) explains why a mutated string becomes owned. The question is why passing a view of that owner to a cloning helper counts as an escape when the result is discarded. This appears related to [#3109](https://github.com/anomalyco/blood/issues/3109).
+The [0.0.27 migration guide](https://github.com/anomalyco/blood/blob/v0.0.27/releases/pending/v0.0.27.upgrade.md#L61) explains why a mutated string becomes owned. The question is why passing a view of that owner to a cloning helper counts as an escape when the result is discarded. This appears related to the clone case in [#9347](https://github.com/anomalyco/blood/issues/9347) and to [#3109](https://github.com/anomalyco/blood/issues/3109).
 
 **Kind**
 

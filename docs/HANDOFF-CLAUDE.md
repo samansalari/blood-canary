@@ -244,20 +244,20 @@ Written 2026-12-30 after your `b2eba55`. Everything under "What ran" was execute
 | Item | Value |
 | --- | --- |
 | My commits | `b703b78` (the engine as a second Blood program), `de21175` (`manual.py triage`, regeneration with every snapshot, staleness check in `verify`) |
-| Your commit on top | `b2eba55`: the engine as its own package in `triage/`, renamed labels, the standalone reader `automation/triage.py`, `site/triage/index.html`, `docs/triage/` |
+| Your commit on top | `b2eba55`: the engine as its own package in `triage/`, renamed labels, the standalone Blood reader and its dashboard renderer `automation/triage.py`, `site/triage/index.html`, `docs/triage/` |
 | What I added after it | A section in `docs/triage/trim-end-view/README.md` and this section. I dropped my own reproduction folder and my README and AUTOMATION text because yours cover the same ground |
 
 ### Decisions that still hold
 
-1. **Outside the fingerprint.** `live.fingerprints` hashes the root `*.blood` files. A new root file or a new command in `main.blood` would have changed every fingerprint of the run28 snapshot, so the engine lives in `triage/`. I did not touch the fingerprint definition, classification, the worker or what `verify_live` checks.
+1. **Outside the fingerprint.** `live.fingerprints` hashes the root `*.blood` files except `publish.blood`. A new root file or a new command in `main.blood` would have changed every fingerprint of the run28 snapshot, so the engine lives in `triage/`. I did not touch the fingerprint definition, classification, the worker or what `verify_live` checks.
 2. **Unknown is never a regression.** A pair with an unknown side is inconclusive, counted by reason, and enters no group.
-3. **Labels come from the row only.** Published evidence is the rule name, so the engine cannot tell a crash from a rejection.
+3. **Labels are provisional.** The reader uses the compiler pair, category, sanitized rule and lock markers. Signals and timeouts yield unknowns. A shared rule can cover multiple causes, so attribution requires a replay.
 
 ### What ran
 
 Gates on `de21175` plus my uncommitted docs, Ubuntu 24.04 x86-64 container, 0.0.26: `blood test` 34 passed, `check`, `lint` 0 findings, both builds, `tests/smoke.sh`, 79 Python tests, `manual.py verify` (100 pinned projects, 3,753 project pairs, 22,518 verdicts, 4 triage row files). On `b2eba55` plus this file, same container: `blood test` 27 passed in the root package and 8 in `triage/`, `check`, `lint` 0 findings, both builds, `tests/triage.py`, `automation/triage.py --check`, `tests/smoke.sh`, 91 Python tests and `manual.py verify`, all passing.
 
-Engine on the published rows, before your rework. Your report gives the same transition counts:
+The combined group count includes regressions and recoveries. Recounting the published rows after the rework gives the same transition totals.
 
 | Rows | Compilers | Regressions | Recoveries | Inconclusive | Groups |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -270,31 +270,41 @@ Engine on the published rows, before your rework. Your report gives the same tra
 | live/trial, run 52673377703 | 0.0.25 → 0.0.26 | 470 | 215 | 432 | 33 |
 | live/trial, run 52673377703 | 0.0.26 → 0.0.27 | 35 | 3 | 1,217 | 9 |
 
-The last two rows are the previous snapshot, read from `9964116^` and not published. Its 0.0.26 → 0.0.27 pair has 35 regressions where run28 has 601 because the old rules left the `Grant needs a field 'source'` rows unknown.
+The last two rows use the previous snapshot from `9964116^`. The project names and commits match all 3,753 run28 pins. In the shared 0.0.26 → 0.0.27 interval, the 35 previous regressions remain. The additional 566 comprise 527 manifest schema, 37 ownership and two service wiring rejections. Of those 566, the earlier run recorded 492 as pass → unknown and 74 as unknown → unknown. They became measurable in the new run. The compiler pair did not change.
 
 An independent Python recount of the run28 live trial rows matched the engine on all 12 groups.
 
-My replays with the scan worker on 0.0.26 and 0.0.27, one representative per group (nine regression groups and two recovery groups: phren0logy/blood-avidity and JorgeDelgadillo/jd-portfolio): all eleven reproduced with the published category. In seven of them the 0.0.28 cell of my lab replay returned no result. I did not find out why and drew nothing from those cells. Your `docs/triage/README.md` reports 78 matching comparisons including 0.0.28, which I did not rerun.
+My replays with the scan worker on 0.0.26 and 0.0.27, one representative for 11 of 12 live trial groups (all nine regressions and two recoveries, phren0logy/blood-avidity and JorgeDelgadillo/jd-portfolio): all eleven reproduced with the published category. In seven of them the 0.0.28 cell of my lab replay returned no result. I did not find out why and drew nothing from those cells. Your `docs/triage/README.md` reports 78 matching comparisons including 0.0.28, which I did not rerun.
 
 ### The upstream finding
 
 You and I reduced the same lead (group `4b37352e16ec`, JUVOJustin/mail-body-structure) separately and reached the same result. Yours is in `docs/triage/trim-end-view/`. Mine is folded into its README:
 
-- `check.sh` passes on my three Linux x86-64 compilers, all fifteen cases.
+- The original five-case `check.sh` passed all fifteen checks on my three Linux x86-64 compilers.
 - Three more controls show the refusal follows `.clone()` on a `str` parameter in the helper, and needs neither a discarded result, `from {}` nor a local.
-- anomalyco/blood#9347 and #1610 are closer existing reports than #3109, and a comment on #9347 already names the cause.
-- The 0.0.27 change is upstream commit `2792baec`, an announced breaking change.
+- The clone example in anomalyco/blood#9347 is a close match. A contributor there proposes a cause and links the named-view case in #1610.
+- Upstream commit `2792baec` documents the ownership change for mutated literals. This reduction does not establish the first faulty commit.
 
-It is a real false rejection against upstream's ownership spec, and it is already reported. I confirmed no new, unreported compiler bug. Nothing was posted upstream.
+The rejection appears inconsistent with the expected ownership of a clone and overlaps an existing report. I confirmed no new, unreported compiler bug. Nothing was posted upstream.
 
-### Open
+### Follow-up
 
-1. **Which issue gets the comment.** Your draft targets #3109. I think #9347 fits better. One comment, not two. The user decides and posts.
+1. **Upstream follow-up.** The [draft](triage/trim-end-view/comment.md) now targets #9347. No comment was posted.
 2. **Upstream `dev` was not tested.** Building the compiler from source was not attempted.
-3. **The 36-project `ownership` group has empty evidence** in the published rows. Only its representative was read by me.
-4. **Seven of my lab replays lost their 0.0.28 cell.** Unexplained.
+3. **The 36-project `ownership` group has no public rule code.** Of the target rows, 26 carry a lock regeneration marker and ten have empty evidence. Only its representative was read by me.
+4. **Seven of my lab replays lost their 0.0.28 cell.** The original cause is unconfirmed. See the independent replay below.
 5. **Leads not followed:** aintoniodev/teseo-blood times out at 420 s on all three compilers (1,097 files, so it may only be slow under emulation), and four projects return `No usable compiler response`.
-6. **Later, if wanted:** publishing the first line of the diagnostic in the rows would let the engine split groups by diagnostic.
+6. **Possible follow-up.** Use reviewed diagnostic identifiers to split broad groups. Keep raw paths, source excerpts and third-party diagnostic text private.
+
+### Independent review after 0fac984
+
+The [expanded controls](triage/trim-end-view/check.sh) passed 33 assertions of expected compiler behavior on macOS arm64 and the same 33 on Linux x86-64. The matrix includes expected rejections. The follow-up draft targets the clone example on [Blood #9347](https://github.com/anomalyco/blood/issues/9347).
+
+All 12 live trial representatives completed on 0.0.26, 0.0.27 and 0.0.28 with the production worker and full official checkouts. All 72 original and trial comparisons matched the published snapshot. No raw cell was missing.
+
+A separate offline control used the 11 representatives from the first lab run. It replayed their recorded 0.0.28 cold verdicts and categories through the worker with the official checkout deliberately absent. Seven required dependency seeding and raised `FileNotFoundError` for `/tools/0.0.28/upstream.git`. The four others bypassed seeding. The worker maps per-version I/O errors to a missing cell. This reproduces the count in a controlled setting. The handoff contains neither the original exception logs nor the list of seven affected projects, so the original cause remains unknown.
+
+For lab runs, check that the release's `upstream.git` is mounted alongside its binary and that its commit matches the selected release. Keep normal worker isolation and retain the exception type locally if any slot is missing.
 
 ## Not done, and not authorized
 
