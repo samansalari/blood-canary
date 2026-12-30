@@ -4,7 +4,7 @@
   "mode": "original",
   "platform": "linux-x86_64",
   "source": "topic:blood-lang, recent updates with root manifest and bounded source tree",
-  "run": "52656301792-1",
+  "run": "52657170214-1",
   "benchmark_run": "52654201312",
   "versions": [
     "0.0.24",
@@ -31,33 +31,31 @@
     "tedin7/capsula": "2546cab7316b00f753c1908691eb22498b7a47b3",
     "tedin7/sigillo": "1585011aec0f057465bddb86a22eff3d1a23f122"
   },
-  "date": "2026-12-30T01:42:05.962088+00:00",
+  "date": "2026-12-30T01:48:02.050877+00:00",
+  "replay_of": "52656301792-1",
   "metrics": {
     "verdicts": {
-      "error": 7,
-      "pass": 41
+      "error": 4,
+      "pass": 42,
+      "fail": 2
     },
     "unknowns": {
-      "lock-pin": 4,
-      "offline-cache": 3
+      "lock-pin": 4
     },
-    "incomplete": 3,
+    "incomplete": 2,
     "regressions": 0
   },
-  "data": "history/52656301792-1/original.jsonl",
+  "data": "history/52657170214-1/original.jsonl",
   "trial": {
     "metrics": {
       "verdicts": {
-        "fail": 4,
-        "pass": 41,
-        "error": 3
+        "fail": 6,
+        "pass": 42
       },
-      "unknowns": {
-        "mirror-missing": 3
-      },
-      "incomplete": 1,
+      "unknowns": {},
+      "incomplete": 0,
       "regressions": 0
     },
-    "data": "history/52656301792-1/trial.jsonl"
+    "data": "history/52657170214-1/trial.jsonl"
   }
 }

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cohort": "live",
+  "mode": "original",
+  "platform": "linux-x86_64",
+  "source": "topic:blood-lang, recent updates with root manifest and bounded source tree",
+  "run": "52657170214-1",
+  "benchmark_run": "52654201312",
+  "versions": [
+    "0.0.24",
+    "0.0.25",
+    "0.0.26"
+  ],
+  "repositories": 16,
+  "checks": 48,
+  "commits": {
+    "0x7C2f/bloodshell": "97e674a7203a721891cd5db7e7083d4002f935d2",
+    "aikhe/bloodterm": "5f29e7eafccf00ec0ee0758757582fc7071202a0",
+    "blood-finance/blood-eth-abi": "48dba26c6ce6c82517aa1d5cad4c77cfa0f56e98",
+    "blood-finance/blood-fix": "c21721a7f7ee12eb65a4d4c1aa033e0ad80ca49f",
+    "blood-finance/blood-hdwallet": "4932fdbda82938f7c72acd2b320eb5438e36f25d",
+    "blood-finance/blood-l402": "f9a936470ff8225f4e1b1258e27980566627b2ba",
+    "blood-finance/blood-orderbook": "9e35cdb088d9ab61ccb776b92b83740057769ef9",
+    "blood-finance/blood-pci": "dd2cf7bbe62aeb526a76ffcc7cc6624f285a4d66",
+    "blood-finance/blood-vsr": "e090513f1577e39f4303cd60eb81b35c0720937e",
+    "cinderflaer/octopus": "7ba74e5ce93d4854fe6ad5f20525532e86399242",
+    "heves-si/assay": "e217985300987548e54e7ea96b7f537edfe49999",
+    "joaovictorlongo/dictation-b": "0c4bb9b7d9e67dcbf24261618f44214d9171b1f9",
+    "kruumy/vocaster-one-editor": "cea26c1eb7b1b6a3001f1f1a6e12db56572df728",
+    "samansalari/blood-canary": "46e60fdf1e86219f835a18df171a666f2d9193af",
+    "tedin7/capsula": "2546cab7316b00f753c1908691eb22498b7a47b3",
+    "tedin7/sigillo": "1585011aec0f057465bddb86a22eff3d1a23f122"
+  },
+  "date": "2026-12-30T01:48:02.050877+00:00",
+  "replay_of": "52656301792-1",
+  "metrics": {
+    "verdicts": {
+      "error": 4,
+      "pass": 42,
+      "fail": 2
+    },
+    "unknowns": {
+      "lock-pin": 4
+    },
+    "incomplete": 2,
+    "regressions": 0
+  },
+  "data": "history/52657170214-1/original.jsonl",
+  "trial": {
+    "metrics": {
+      "verdicts": {
+        "fail": 6,
+        "pass": 42
+      },
+      "unknowns": {},
+      "incomplete": 0,
+      "regressions": 0
+    },
+    "data": "history/52657170214-1/trial.jsonl"
+  }
+}
