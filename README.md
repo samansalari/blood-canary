@@ -86,11 +86,24 @@ A **regression** means a pass followed by a rejection in the order supplied. It 
 | --- | --- | --- |
 | Did a compiler change affect the same source? | [Pinned benchmark](https://samansalari.github.io/blood-canary/) · 100 revisions × 3 compilers | Uses the original lock. Compare adjacent columns. |
 | Could a dependency refresh unblock it? | [Upgrade trial](https://samansalari.github.io/blood-canary/trial.html) · same 300 cells | Retry in a disposable copy with a refreshed lock or [reviewed workspace inputs](docs/AUTOMATION.md#reviewed-workspace-inputs). |
-| What are people building now? | [Live index](https://samansalari.github.io/blood-canary/live/) · every validated public project × 3 compilers | Discovered daily from GitHub topics and the Awesome Blood catalog. Each project is pinned to a commit and checked again only when it changes. Compare columns within a row. |
+| What are people building now? | [Live index](https://samansalari.github.io/blood-canary/live/) · every validated public project × 3 compilers | Find a project, open its measured commit and compare the three columns. Switch to the live trial to see which checks a lock refresh unblocks. |
 
 The live index overlaps the benchmark. Adding the two totals would double-count projects. A missing dependency, an incomplete checkout or a worker failure leaves a question open.
 
 [Benchmark JSON](https://samansalari.github.io/blood-canary/latest.json) · [Pinned SHAs](site/sources.tsv) · [Live trial](https://samansalari.github.io/blood-canary/live/trial.html) · [Live JSON](https://samansalari.github.io/blood-canary/live/latest.json) · [Original macOS study](docs/FIELD-REPORT.md)
+
+### Find your project in the live index
+
+Search by owner or repository in the [original view](https://samansalari.github.io/blood-canary/live/) or [upgrade trial](https://samansalari.github.io/blood-canary/live/trial.html). Combine the result filter with **Checked**, **Reused** or **Waiting**. A waiting card links to its last measured commit. Expand **Coverage, queue and data downloads** to find projects awaiting their first check.
+
+| When something changes | What Canary does |
+| --- | --- |
+| A repository appears or its default branch moves | Validate its tree and check the new commit in both modes. |
+| A compiler digest or the classifier changes | Invalidate affected results, even when the version label stays the same. |
+| A reviewed mirror or workspace recipe changes | Recheck its project. |
+| Neither inputs nor discovery metadata changed | Reuse complete pairs of results and skip publication. |
+
+Discovery combines GitHub topics, README mentions, root manifest searches, [Awesome Blood](https://github.com/neiii/awesome-blood) and benchmark repository names. To make a project discoverable, add the `blood-lang` topic and commit a root `package.blood` or `workspace.blood` alongside Blood source. [Eligibility and limits](docs/AUTOMATION.md#live-ecosystem-index) explain the public repository, tree and size checks. GitHub search can miss unindexed projects.
 
 ### Field note · Blood 0.0.24 → 0.0.26
 
@@ -103,7 +116,7 @@ The live index overlaps the benchmark. Adding the two totals would double-count 
 ```sh
 base=https://samansalari.github.io/blood-canary
 curl -fsSL "$base/latest.json" | jq '{versions, run, trial: .metrics.trial}'
-curl -fsSL "$base/live/latest.json" | jq '{versions, run, repositories, metrics, coverage, skipped: .discovery.skipped}'
+curl -fsSL "$base/live/latest.json" | jq '{versions, run, repositories, coverage, reasons, inspection_pending, retry_pending, skipped: .discovery.skipped}'
 ```
 
 ## Commands

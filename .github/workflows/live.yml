@@ -2,6 +2,10 @@ name: Live ecosystem index
 on:
   workflow_dispatch:
     inputs:
+      resume:
+        description: Use the last fully inspected index and check only outstanding work
+        type: boolean
+        default: false
       replay:
         description: Check the published commits again without new discovery, inconclusive rows first
         type: boolean
@@ -21,8 +25,9 @@ jobs:
   detect:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     outputs:
+      parts: ${{ steps.plan.outputs.parts }}
       work: ${{ steps.plan.outputs.work }}
       pending: ${{ steps.plan.outputs.pending }}
       revision: ${{ steps.plan.outputs.revision }}
@@ -34,6 +39,7 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
+          RESUME_LIVE: ${{ inputs.resume }}
           REPLAY_LIVE: ${{ inputs.replay }}
         run: |
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -48,11 +54,11 @@ jobs:
     needs: detect
     if: needs.detect.outputs.work == 'true' && needs.detect.outputs.pending != '0'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        part: ${{ fromJSON(needs.detect.outputs.parts || '[0]') }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -82,6 +88,7 @@ jobs:
         with:
           name: live-plan
       - uses: actions/download-artifact@v8
+        if: needs.detect.outputs.pending != '0'
         with:
           pattern: matrix-*
           merge-multiple: true
@@ -94,7 +101,7 @@ jobs:
           tar -xzf compiler.tgz -C "$RUNNER_TEMP/builder"
           "$RUNNER_TEMP/builder/blood" build -o canary
           python3 automation/live.py render
-          python3 -c "import json; m = json.load(open('site/live/latest.json')); m.pop('commits'); print(json.dumps(m, indent=2))" >> "$GITHUB_STEP_SUMMARY"
+          python3 -c "import json; m = json.load(open('site/live/latest.json')); m.pop('commits'); m.pop('inputs'); m.pop('backlog'); print(json.dumps(m, indent=2))" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

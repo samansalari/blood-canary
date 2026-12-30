@@ -1,0 +1,61 @@
+<style>
+body{max-width:1190px;padding:28px 4% 80px;background:#f7f6f1;color:#191918}
+header{display:flex;align-items:center;gap:8px;border-bottom:0}
+header i{background:#f5d547;font-style:normal}
+a{color:inherit;text-underline-offset:3px}
+.hero{background:#171716;color:#faf8ec;padding:clamp(18px,4vw,42px);border-radius:12px;margin:12px 0 18px}
+.hero p{color:#d7d7ca;font:13px/1.6 monospace}
+.hero h1{margin:10px 0 20px;font-size:clamp(32px,5vw,57px);line-height:1.05}
+.hero strong{color:#f5d547;font:700 12px monospace;letter-spacing:2px}
+.hero strong:before{content:"";display:inline-block;width:9px;height:9px;background:#d64036;margin-right:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 0}
+.stats div{border-top:1px solid #55554c;padding-top:12px}
+dt{font:12px/1.4 monospace;color:#d7d7ca}dd{font:bold clamp(26px,4vw,42px) monospace;margin:0;color:#f5d547}
+nav,.lookup,.numbers{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav a{font-weight:600;padding:6px 0;text-decoration:none;border-bottom:3px solid transparent}
+nav [aria-current=page]{border-color:#d64036}
+.numbers{font:600 14px monospace}.numbers span{padding:6px;border-radius:4px}
+.guide,.note,.info{font-size:14px}.info{margin:12px 0 24px}.info summary{font-weight:650}
+.info ul{max-height:230px;overflow-y:auto}
+.lookup input,.lookup select{position:static;opacity:1;border:1px solid #aaa99d;background:#fff;color:#191918;font:16px system-ui;padding:10px;border-radius:6px}
+.lookup input{flex:1;min-width:140px}.lookup output{font:13px monospace}
+main summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+main small{font:12px monospace;color:#67665e}
+main summary a{text-decoration:none}main summary a:hover{text-decoration:underline}
+.lookup[hidden],main details[hidden]{display:none}input:checked+label{background:#191918;color:#f5d547}
+@media(max-width:850px){main summary{grid-template-columns:minmax(0,1fr) auto}main summary span{grid-column:1/-1}em{padding:6px;font-size:12px}.stats{grid-template-columns:1fr 1fr}.lookup input{flex-basis:100%}}
+</style>
+<section class="hero">
+<strong>LIVE / $title</strong><h1>Live ecosystem index</h1>
+<p>Blood $versions &nbsp; · &nbsp; Linux x86-64<br>$date &nbsp; · &nbsp; <a href="https://github.com/samansalari/blood-canary/actions/runs/$run">Run $run</a></p>
+<dl class="stats"><div><dt>Validated projects</dt><dd>$indexed</dd></div><div><dt>Checked this run</dt><dd>$checked</dd></div><div><dt>Reused results</dt><dd>$reused</dd></div><div><dt>Waiting</dt><dd>$queued</dd></div></dl>
+</section>
+<nav><a href="index.html" aria-current="$original">Original locks</a><a href="trial.html" aria-current="$trial">Upgrade trial</a><a href="../">Pinned benchmark ↗</a></nav>
+<p class="note">$note Compare versions within each row. Follow a project name to its checked commit.</p>
+<div class="numbers">$published projects · $checks checks <span class="pass">$passed pass</span><span class="fail">$failed rejected</span><span class="error">$unknown unknown</span></div>
+<details class="info"><summary>Coverage, queue and data downloads · $candidates candidates</summary>
+<p>GitHub topics, READMEs, manifest search, Awesome Blood and benchmark names. A queued revision may still show its last checked commit. Pending inspections count separately from validated projects.</p>
+<p>Excluded · $gaps</p><ul>$waiting</ul>
+<p><a href="$data">Rows (JSONL)</a> · <a href="latest.json">Summary</a> · <a href="index.json">Discovery</a> · <a href="changes.jsonl">Changes</a> · <a href="history.jsonl">History</a></p></details>
+<div class="lookup" hidden><input type="search" aria-label="Search projects" placeholder="Search owner or repository" id="query">
+<select aria-label="Result source" id="source"><option value="">All results</option><option>Checked</option><option>Reused</option><option>Waiting</option></select><output aria-live="polite"></output></div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const box=document.querySelector('.lookup'), query=box.querySelector('input'), source=box.querySelector('select')
+ const cards=Array.from(document.querySelectorAll('main details'),el=>[el,el.querySelector('b').textContent.toLowerCase(),el.querySelector('small')?.textContent])
+ const filters={p:'passing',r:'rejected',i:'incomplete',g:'regressed'}
+ function update(){
+   const cls=filters[document.querySelector('input[name=f]:checked').id], term=query.value.trim().toLowerCase()
+   let count=0
+   for(const [el,name,tag] of cards){
+     el.hidden=!name.includes(term)||!!source.value&&tag!==source.value
+     if(!el.hidden&&(!cls||el.classList.contains(cls))) count++
+   }
+   box.querySelector('output').value=count+' of '+cards.length
+ }
+ box.hidden=false
+ document.addEventListener('input',update)
+ document.addEventListener('change',update)
+ update()
+})
+</script>

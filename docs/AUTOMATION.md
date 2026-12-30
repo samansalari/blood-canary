@@ -46,10 +46,13 @@ The live index lists every public Blood project that discovery can validate. It 
 
 ### Discovery
 
-At 03:43 UTC each day and after each release scan, [live.py](../automation/live.py) reads two kinds of source:
+At 03:43 UTC each day, [live.py](../automation/live.py) combines the following sources. A completed release scan also triggers discovery if the benchmark changed or work remains.
 
-- GitHub repository search for the topics `blood-lang`, `bloodlang` and `blood-language`. GitHub returns at most 1,000 results for one query, so a range of creation dates with more results is split until each part fits.
-- The project list of the [neiii/awesome-blood](https://github.com/neiii/awesome-blood) catalog. Only links to `github.com` repositories are read.
+- Topics `blood-lang`, `bloodlang` and `blood-language`, plus README mentions of `anomalyco/blood`, `package.blood` or `workspace.blood`. Queries above GitHub’s 1,000-result limit split by creation date, down to seconds when necessary. An incomplete traversal stops publication.
+- Public root manifests found by [code search](../automation/manifest_seeds.py). Queries split by file size. Scheduled runs attempt a refresh. If access is unavailable or the response shrinks sharply, discovery revalidates saved names. See `manifest_source` and `manifest_seeds` in the index. Run `python3 automation/manifest_seeds.py` with an authenticated GitHub CLI to rebuild the initial name list.
+- The [Awesome Blood catalog](https://github.com/neiii/awesome-blood) and the 100 benchmark repository names. Live discovery resolves the current default branch independently of the benchmark revision.
+
+All counts describe projects visible to these sources at discovery time. Search indexing delays and repositories outside those sources can leave gaps.
 
 A repository is identified by its GitHub numeric ID, so a renamed repository or a different spelling of its name is counted once. A project enters the index only when all of these hold:
 
@@ -62,9 +65,13 @@ Discovery reads GitHub metadata only. It runs no code from a project. Each accep
 
 ### Incremental checks
 
-A run checks only projects that are new, whose default branch moved to another commit, or whose last row was a worker failure. Rows of the other projects are carried over unchanged. A new compiler set makes every row stale, so all projects are checked again.
+The cache unit is a project and its pair of reports. Both commits and the ordered versions must match. The SHA-256 input key includes the commit, compiler digests, builder, container image reference, measurement code and policy version, applicable mirror entries and revision-specific workspace recipe. A missing mode or changed key schedules both modes. Bump `MEASUREMENT` for changes to the measurement environment outside the hashed files. The container tag alone cannot detect a changed image behind the same tag.
 
-Each run checks at most 1,600 projects on 16 runners, two projects at a time on each runner, and inspects at most 700 new source trees. The rest wait for the next run: a waiting project keeps its last row, or stays out of the dashboard if it has never been checked. `coverage` in `latest.json` reports `indexed`, `published`, `checked`, `reused` and the number `waiting` by reason. While projects wait, each hourly release scan starts another live run, so a backlog clears in a few hours without manual work.
+A run inspects up to 700 new trees and checks up to 3,200 projects across at most 32 shards, with two concurrent projects per runner. Previously queued work goes first. Transient worker, timeout, resource, process and malformed-output errors in either mode get one additional incremental retry per unchanged input. Persistent errors remain visible. Use **replay** for a deliberate recheck.
+
+The dashboard distinguishes the discovered SHA in `index.json` from the measured SHA in each report. A waiting project can retain earlier rows when the compiler set still matches. With different toolchains the old columns are omitted. A project awaiting its first result appears in the queue. The next successful hourly release poll continues outstanding work. Manual **resume** uses the fully inspected index without fetching new heads. A no-op skips workers, rendering and deployment. Metadata-only changes publish without workers.
+
+Read `coverage.indexed`, `published`, `checked`, `reused` and `waiting` together. Checked plus reused equals published. Waiting can overlap reused. `index.json.deferred` lists pending tree inspections. `latest.json` includes `inspection_pending`, `retry_pending`, the scan `backlog`, scheduling `reasons`, per-project `inputs` and compiler digests in `toolchains`.
 
 Workers are the same sandboxed workers as the benchmark, with the same three compilers and the same original and trial modes.
 
@@ -117,4 +124,4 @@ Two exact repository revisions declare required workspace directories that Git d
 
 Lock metadata marks staged trials as `restored`, `restored-refreshed` when the lock was also regenerated, or `restored-blocked` when dependency resolution failed. A rejection in a staged checkout does not identify which component caused it. Automatic recovery never applies these recipes to a newer revision.
 
-For a controlled comparison after a worker change, select **replay** on the manual Live ecosystem index workflow. It skips discovery, checks the commits of the published index again and records `replay_of` in the new metadata. A replay covers at most 1,600 projects, those with an inconclusive row first. Scheduled runs continue with discovery.
+For a controlled comparison after a worker change, select **replay** on the manual Live ecosystem index workflow. It skips discovery, checks the commits of the published index again and records `replay_of` in the new metadata. A replay covers at most 3,200 projects, those with an inconclusive row first. Scheduled runs continue with discovery.
