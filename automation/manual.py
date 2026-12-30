@@ -1,8 +1,10 @@
 """One explicit local run. No schedule, publishing credentials, commits or pushes."""
 
 import argparse
+from collections import Counter
 import contextlib
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -114,6 +116,60 @@ def verify_benchmark():
     print(f"Verified {len(sources)} pinned projects across {len(versions)} compilers")
 
 
+def triage_inputs():
+    """The published row files the triage report is built from, benchmark and live."""
+    pinned = Path("site") / live.load(Path("site/latest.json"))["data"]
+    return [
+        ("live/trial", "site/live/trial.jsonl"),
+        ("live/original", "site/live/original.jsonl"),
+        ("benchmark/trial", str(pinned.with_name(pinned.stem + "-trial.jsonl"))),
+        ("benchmark/original", str(pinned)),
+    ]
+
+
+def triage():
+    """Group verdict changes in the published rows. Reads rows and runs no compiler."""
+    names = [part for pair in triage_inputs() for part in pair]
+    subprocess.run(["./canary-triage", "site/triage", *names], check=True)
+    verify_triage()
+
+
+def verify_triage():
+    """The report must describe the rows beside it, and its totals must match a recount."""
+    require = verify_live.require
+    stale = "triage report is stale: run python3 automation/manual.py triage --output DIR"
+    sections = live.load(Path("site/triage/report.json"))["sections"]
+    require(Path("site/triage/report.md").is_file(), stale)
+    require(len(sections) == len(triage_inputs()), stale)
+    for section, (name, path) in zip(sections, triage_inputs()):
+        data = Path(path).read_bytes()
+        require(
+            (section["name"], section["source"], section["sha256"])
+            == (name, path, hashlib.sha256(data).hexdigest()),
+            stale,
+        )
+        rows = [json.loads(line) for line in data.decode().splitlines()]
+        seen = Counter(change for row in rows for change in row["transitions"])
+        for kind, column in (("regression", "regression"), ("recovery", "recovered")):
+            grouped = sum(
+                len(g["members"]) for g in section["groups"] if g["kind"] == kind
+            )
+            require(
+                grouped == sum(p[column] for p in section["pairs"]) == seen[column],
+                f"{name} {kind} groups disagree with the measured rows",
+            )
+        require(
+            sum(u["count"] for u in section["inconclusive"]) == seen["inconclusive"],
+            f"{name} inconclusive changes disagree with the measured rows",
+        )
+        require(
+            all(u["before"] == "error" or u["after"] == "error" for u in section["inconclusive"])
+            and all(g["projects"] == len(g["members"]) for g in section["groups"]),
+            f"{name} counts an unknown as a verdict",
+        )
+    print(f"Verified triage of {len(sections)} row files")
+
+
 def run(args):
     if args.command == "plan":
         print(json.dumps(benchmark_plan(False), indent=2))
@@ -121,6 +177,7 @@ def run(args):
     if args.command == "verify":
         verify_benchmark()
         verify_live.verify(live.ROOT)
+        verify_triage()
         return
     os.environ["DOCKER_DEFAULT_PLATFORM"] = "linux/amd64"
     os.environ["CANARY_RUN_ID"] = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")
@@ -140,7 +197,7 @@ def run(args):
     elif args.command == "project":
         replay(args.name, live.toolchains(live.load(Path("site/latest.json"))))
         return
-    else:
+    elif args.command == "live":
         os.environ["DRAIN_LIVE"] = str(args.drain).lower()
         os.environ["RESUME_LIVE"] = str(args.resume).lower()
         os.environ["REPLAY_LIVE"] = str(args.replay).lower()
@@ -152,6 +209,8 @@ def run(args):
         measure(plan["pending"], plan["versions"], live.SHARDS)
         live.render()
         verify_live.verify(live.ROOT)
+    # Every snapshot carries a triage of exactly the rows it publishes.
+    triage()
     output = Path(args.output)
     if output.exists():
         raise FileExistsError(output)
@@ -171,7 +230,7 @@ def main():
     mode = rolling.add_mutually_exclusive_group()
     for flag in ("resume", "replay", "full-replay", "refresh-manifests", "drain"):
         mode.add_argument("--" + flag, action="store_true")
-    for target in (pinned, rolling, commands.add_parser("dashboard")):
+    for target in (pinned, rolling, *map(commands.add_parser, ("dashboard", "triage"))):
         target.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     if args.command in ("plan", "verify"):
@@ -188,10 +247,13 @@ def main():
         root = Path(tmp)
         for file in Path(".").glob("*.blood"):
             shutil.copyfile(file, root / file.name)
-        for directory in ("site", "automation"):
+        for directory in ("site", "automation", "triage"):
             shutil.copytree(directory, root / directory)
         with contextlib.chdir(root):
             subprocess.run([binary, "build", "-o", "canary"], check=True)
+            if args.command != "project":
+                entry = "blood_canary.triage.main"
+                subprocess.run([binary, "build", entry, "-o", "canary-triage"], check=True)
             run(args)
 
 
