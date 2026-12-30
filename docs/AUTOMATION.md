@@ -64,7 +64,7 @@ Discovery reads GitHub metadata only. It runs no code from a project. Each accep
 
 A run checks only projects that are new, whose default branch moved to another commit, or whose last row was a worker failure. Rows of the other projects are carried over unchanged. A new compiler set makes every row stale, so all projects are checked again.
 
-Each run checks at most 640 projects on 16 runners, two projects at a time on each runner, and inspects at most 700 new source trees. The rest wait for the next run: a waiting project keeps its last row, or stays out of the dashboard if it has never been checked. `coverage` in `latest.json` reports `indexed`, `published`, `checked`, `reused` and the number `waiting` by reason. While projects wait, each hourly release scan starts another live run, so a backlog clears in a few hours without manual work.
+Each run checks at most 1,600 projects on 16 runners, two projects at a time on each runner, and inspects at most 700 new source trees. The rest wait for the next run: a waiting project keeps its last row, or stays out of the dashboard if it has never been checked. `coverage` in `latest.json` reports `indexed`, `published`, `checked`, `reused` and the number `waiting` by reason. While projects wait, each hourly release scan starts another live run, so a backlog clears in a few hours without manual work.
 
 Workers are the same sandboxed workers as the benchmark, with the same three compilers and the same original and trial modes.
 
@@ -117,4 +117,4 @@ Two exact repository revisions declare required workspace directories that Git d
 
 Lock metadata marks staged trials as `restored`, `restored-refreshed` when the lock was also regenerated, or `restored-blocked` when dependency resolution failed. A rejection in a staged checkout does not identify which component caused it. Automatic recovery never applies these recipes to a newer revision.
 
-For a controlled comparison after a worker change, select **replay** on the manual Live ecosystem index workflow. It skips discovery, checks the commits of the published index again and records `replay_of` in the new metadata. A replay covers at most 640 projects, those with an inconclusive row first. Scheduled runs continue with discovery.
+For a controlled comparison after a worker change, select **replay** on the manual Live ecosystem index workflow. It skips discovery, checks the commits of the published index again and records `replay_of` in the new metadata. A replay covers at most 1,600 projects, those with an inconclusive row first. Scheduled runs continue with discovery.
