@@ -11,54 +11,50 @@
   "sources": "sources.tsv",
   "repositories": 100,
   "checks": 300,
-  "run": "52644754262",
+  "run": "52647981241",
   "metrics": {
     "cold": {
       "verdicts": {
         "pass": 92,
-        "fail": 7,
-        "error": 201
+        "fail": 10,
+        "error": 198
       },
       "unknowns": {
         "lock-pin": 146,
         "offline-cache": 46,
-        "missing-member": 6,
-        "unclassified": 3
+        "missing-member": 6
       },
-      "incomplete": 67,
+      "incomplete": 66,
       "regressions": 4
     },
     "original": {
       "verdicts": {
-        "pass": 127,
-        "fail": 7,
-        "error": 166
+        "pass": 135,
+        "fail": 10,
+        "error": 155
       },
       "unknowns": {
         "lock-pin": 146,
         "missing-member": 6,
-        "offline-cache": 10,
-        "worker-error": 1,
-        "unclassified": 3
+        "offline-cache": 2,
+        "worker-error": 1
       },
-      "incomplete": 67,
+      "incomplete": 66,
       "regressions": 4
     },
     "trial": {
       "verdicts": {
-        "pass": 230,
-        "fail": 28,
-        "error": 42
+        "pass": 255,
+        "fail": 36,
+        "error": 9
       },
       "unknowns": {
         "missing-member": 6,
-        "offline-cache": 10,
-        "lock-pin": 20,
-        "worker-error": 3,
-        "unclassified": 3
+        "worker-error": 2,
+        "lock-pin": 1
       },
-      "incomplete": 14,
-      "regressions": 12
+      "incomplete": 4,
+      "regressions": 14
     }
   },
   "locks": "history/0.0.26-locks.json"
