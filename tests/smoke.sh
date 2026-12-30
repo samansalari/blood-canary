@@ -113,3 +113,15 @@ rc=0
 ./canary badges "$tmp/ws.json" "$tmp/badge" 2> /dev/null || rc=$?
 test "$rc" = 2
 echo 'PASS refused manifest, declared inputs and compatibility badges'
+# Triage reads measured rows, raw or published, and never counts an unknown as a regression.
+if [ -x ./canary-triage ]; then
+    printf '%s\n' "$(cat "$tmp/report.json")" "$(cat "$tmp/missing.json")" > "$tmp/local.jsonl"
+    ./canary-triage "$tmp/triage" local "$tmp/local.jsonl" published site/live/trial.jsonl > "$tmp/triage.out"
+    test "$(head -n 1 "$tmp/triage.out")" = 'local: 2 projects, 1 regressions, 0 recoveries, 1 inconclusive, 1 groups'
+    grep -q '"label": "announced-rename"' "$tmp/triage/report.json"
+    grep -q '| regression | 0.0.25 → 0.0.26 | api-rename |' "$tmp/triage/report.md"
+    rc=0
+    ./canary-triage "$tmp/triage" local "$tmp/responses" 2> /dev/null || rc=$?
+    test "$rc" = 2
+    echo 'PASS triage of raw and published rows'
+fi

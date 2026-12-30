@@ -8,4 +8,5 @@
 *.obj
 /blood_canary
 /canary
+/canary-triage
 __pycache__/
