@@ -9,6 +9,7 @@ from pathlib import Path
 import tempfile
 
 import live
+import verify_live
 
 TODAY = date(2026, 12, 30)
 RECORDED = json.loads(Path("automation/fixtures/live.json").read_text())
@@ -741,6 +742,41 @@ class Publication(unittest.TestCase):
         changed = live.select(index, first, old, versions)
         self.assertEqual(changed["retried"], [])
         self.assertEqual(changed["pending"], {"a/x": NEXT})
+
+    def test_hourly_retry_keeps_the_published_cohort(self):
+        meta = self.publish({"a/one": SHA, "b/two": NEXT}, ["a/one", "b/two"])
+        rows = self.lines("trial.jsonl")
+        rows[0]["rows"][0].update(verdict="error", category="timeout")
+        (live.ROOT / "trial.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        meta["retry_pending"] = 1
+        (live.ROOT / "latest.json").write_text(json.dumps(meta))
+        with (
+            patch.dict(os.environ, GITHUB_EVENT_NAME="workflow_run"),
+            patch.object(live, "toolchains", return_value=meta["toolchains"]),
+            patch.object(live, "discover") as fetch,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            live.prepare()
+            fetch.assert_not_called()
+            self.assertEqual(live.load(live.PLAN)["pending"], {"a/one": SHA})
+
+    def test_cross_file_verifier_catches_mislabelled_cards_and_mixed_modes(self):
+        self.publish({"a/one": SHA}, ["a/one"])
+        index_path = live.ROOT / "index.json"
+        index = live.load(index_path)
+        index["projects"]["a/one"]["id"] = 1
+        index_path.write_text(json.dumps(index))
+        card = f"<b><a href='https://github.com/a/one/tree/{SHA}'>a/one</a></b><small>Checked</small>"
+        for filename in ("index.html", "trial.html"):
+            (live.ROOT / filename).write_text(card)
+        verify_live.verify(live.ROOT)
+        (live.ROOT / "trial.html").write_text(card.replace("Checked", "Waiting"))
+        with self.assertRaisesRegex(ValueError, "stale card"):
+            verify_live.verify(live.ROOT)
+        path = live.ROOT / "trial.jsonl"
+        path.write_text(path.read_text().replace(SHA, NEXT))
+        with self.assertRaisesRegex(ValueError, "measured commits"):
+            verify_live.verify(live.ROOT)
 
     def test_links_are_idempotent(self):
         for _ in range(2):

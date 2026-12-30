@@ -1,8 +1,5 @@
 name: Live ecosystem index
 on:
-  push:
-    branches: [main]
-    paths: [automation/live-snapshot.json]
   workflow_dispatch:
     inputs:
       resume:
@@ -42,7 +39,7 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-          RESUME_LIVE: ${{ inputs.resume || github.event_name == 'push' }}
+          RESUME_LIVE: ${{ inputs.resume }}
           REPLAY_LIVE: ${{ inputs.replay }}
         run: |
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -104,6 +101,7 @@ jobs:
           tar -xzf compiler.tgz -C "$RUNNER_TEMP/builder"
           "$RUNNER_TEMP/builder/blood" build -o canary
           python3 automation/live.py render
+          python3 automation/verify_live.py
           python3 -c "import json; m = json.load(open('site/live/latest.json')); m.pop('commits'); m.pop('inputs'); m.pop('backlog'); print(json.dumps(m, indent=2))" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -136,6 +134,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+          fetch-depth: 0
       - uses: actions/download-artifact@v8
         with:
           name: public-snapshot
@@ -148,4 +147,4 @@ jobs:
           git add site/live site/index.html site/trial.html
           git diff --cached --quiet && exit 0
           git commit -m "Record live index from run $GITHUB_RUN_ID"
-          git push origin HEAD:main
+          sh automation/record.sh

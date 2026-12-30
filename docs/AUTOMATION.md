@@ -69,7 +69,7 @@ The cache unit is a project and its pair of reports. Both commits and the ordere
 
 A run inspects up to 700 new trees and checks up to 3,200 projects across at most 32 shards, with two concurrent projects per runner. Previously queued work goes first. Transient worker, timeout, resource, process and malformed-output errors in either mode get one additional incremental retry per unchanged input. Persistent errors remain visible. Use **replay** for a deliberate recheck.
 
-The dashboard distinguishes the discovered SHA in `index.json` from the measured SHA in each report. A waiting project can retain earlier rows when the compiler set still matches. With different toolchains the old columns are omitted. A project awaiting its first result appears in the queue. The next successful hourly release poll continues outstanding work. Manual **resume** uses the fully inspected index without fetching new heads. A no-op skips workers, rendering and deployment. Metadata-only changes publish without workers.
+The dashboard distinguishes the discovered SHA in `index.json` from the measured SHA in each report. A waiting project can retain earlier rows when the compiler set still matches. With different toolchains the old columns are omitted. A project awaiting its first result appears in the queue. The next successful hourly release poll drains outstanding checks against the same index when tree inspection is complete and the benchmark is unchanged. Manual **resume** uses the fully inspected index without fetching new heads. A no-op skips workers, rendering and deployment. Metadata-only changes publish without workers.
 
 Read `coverage.indexed`, `published`, `checked`, `reused` and `waiting` together. Checked plus reused equals published. Waiting can overlap reused. `index.json.deferred` lists pending tree inspections. `latest.json` includes `inspection_pending`, `retry_pending`, the scan `backlog`, scheduling `reasons`, per-project `inputs` and compiler digests in `toolchains`.
 
@@ -103,7 +103,7 @@ Any of these stops a run before deployment, and the last published index stays i
 - No conclusive result in the whole index.
 - A compiler set that differs from the benchmark's.
 
-History is committed to main only after the deployment succeeds. Deployments share a queue with the pinned benchmark. GitHub keeps one waiting run per queue, so a live run that waits behind a benchmark scan can be replaced by a newer one. The next scheduled or hourly run does the work.
+Before upload, `python3 automation/verify_live.py` reconciles the two reports, rendered commit links, queue labels, metrics and discovery totals. History is committed to main only after the deployment succeeds. A concurrent push is handled by rebasing the snapshot commit and retrying up to twice. A conflict stops publication history updates for review. Deployments share a queue with the pinned benchmark. GitHub keeps one waiting run per queue, so a live run that waits behind a benchmark scan can be replaced by a newer one. The next scheduled or hourly run does the work.
 
 ## Offline recovery
 

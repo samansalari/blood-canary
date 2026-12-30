@@ -44,6 +44,7 @@ jobs:
           grep -q "All 100" "$RUNNER_TEMP/index.html"
           python3 automation/test_scan.py
           python3 automation/test_live.py
+          python3 automation/verify_live.py
           ./canary --version
           cp canary "$RUNNER_TEMP/canary-1.0.0-linux-x86_64"
           sha256sum "$RUNNER_TEMP/canary-1.0.0-linux-x86_64"

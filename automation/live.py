@@ -441,6 +441,16 @@ def prepare():
     replay = os.getenv("REPLAY_LIVE") == "true"
     plan = dict(versions=versions)
     resume = os.getenv("RESUME_LIVE") == "true"
+    # Drain work against the same cohort. A new release or an incomplete tree
+    # search still needs discovery, as does the daily refresh.
+    if (
+        os.getenv("GITHUB_EVENT_NAME") == "workflow_run"
+        and latest
+        and latest.get("layout") == 2
+        and latest["benchmark_run"] == benchmark["run"]
+        and not latest.get("inspection_pending")
+    ):
+        resume = True
     if resume and replay:
         raise ValueError("choose resume or replay")
     if replay:
@@ -453,10 +463,7 @@ def prepare():
         plan.update(select(selected, latest, old, versions, True))
     else:
         if resume:
-            snapshot = load(Path("automation/live-snapshot.json"))
-            index = (
-                snapshot["index"] if snapshot and snapshot["base"] == (latest or {}).get("run") else previous
-            )
+            index = previous
             if (
                 not index.get("projects")
                 or index.get("deferred")
@@ -634,7 +641,7 @@ def render():
         platform="linux-x86_64",
         source="GitHub topics "
         + ", ".join(TOPICS)
-        + f" plus README search, benchmark names and the {CATALOG} catalog: "
+        + f" plus README and manifest search, benchmark names and the {CATALOG} catalog: "
         + REASON,
         run=run,
         benchmark_run=benchmark["run"],

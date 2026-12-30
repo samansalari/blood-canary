@@ -105,6 +105,17 @@ Search by owner or repository in the [original view](https://samansalari.github.
 
 Discovery combines GitHub topics, README mentions, root manifest searches, [Awesome Blood](https://github.com/neiii/awesome-blood) and benchmark repository names. To make a project discoverable, add the `blood-lang` topic and commit a root `package.blood` or `workspace.blood` alongside Blood source. [Eligibility and limits](docs/AUTOMATION.md#live-ecosystem-index) explain the public repository, tree and size checks. GitHub search can miss unindexed projects.
 
+### First full index · 30 December 2026
+
+[Run 52662869716](https://github.com/samansalari/blood-canary/actions/runs/52662869716) evaluated **3,712 projects** from 4,957 unique candidates. It measured 2,394 projects and reused 1,318 matching results. Both views covered every validated project. The [archived snapshot](https://github.com/samansalari/blood-canary/tree/6d3cf1f/site/live) records the measured commits and the reasons for exclusions.
+
+| Blood 0.0.24 through 0.0.26 | Pass | Rejected | Unknown | Checks |
+| --- | ---: | ---: | ---: | ---: |
+| Original locks | 5,174 | 355 | 5,607 | 11,136 |
+| Upgrade trial | 8,125 | 1,816 | 1,195 | 11,136 |
+
+An upgrade trial can reveal a source rejection hidden by a lock mismatch. Of the remaining unknown trial checks, 816 lacked a reviewed dependency mirror. The [live summary](https://samansalari.github.io/blood-canary/live/latest.json) changes as projects move.
+
 ### Field note · Blood 0.0.24 → 0.0.26
 
 **299 / 300 conclusive checks** in the Linux upgrade trial. Of 42 previously blocked checks, 27 passed and 14 produced explicit rejections. One project required a package missing from the target release.
