@@ -12,13 +12,13 @@ The scheduled check uses GitHub Actions, which can delay runs or disable schedul
 
 The same 100 public repositories and pinned revision IDs in site/sources.tsv are used on every run. This measures compiler changes against a fixed cohort. It says nothing about an untested later revision of a package. Update the cohort through code review. Keep the source list aligned with the coverage checks.
 
-The CLI and dashboard are built from this repository in Blood 0.0.26. Python orchestrates GitHub, Docker, checksums, temporary directories and aggregation. Four runners split the cohort, each running at most two independent projects concurrently. Only the Blood compiler checks the project. No third-party tests, applications or setup scripts run.
+The CLI and dashboard are built from this repository in Blood 0.0.26. Python orchestrates GitHub, Docker, checksums, temporary directories and aggregation. Eight runners split the cohort, each running at most two independent projects concurrently. Only the Blood compiler checks the project. No third-party tests, applications or setup scripts run.
 
 1. **Cold** starts with the checked-in files and a per-version empty package cache.
 2. **Original** retries inconclusive checks after fetching locked packages. A changed lock invalidates the result. The source archive is never rewritten.
 3. **Trial** tries package update or lock generation only for eligible unresolved cells, inside the disposable project copy. Completed verdicts are reused. A failed resolution retains the original result. Regenerated rows are marked individually. Comparing these rows can reflect dependency changes as well as compiler differences.
 
-Every project has its own network-disabled, resource-limited Linux container. The runner downloads pinned public source archives, verified toolchains and official tagged package mirrors before starting the worker. The worker has a read-only root, scratch filesystems and no publishing token. Arbitrary remote Git dependencies, submodules, missing manifests and unsupported platforms can still leave unknowns. Each project is retried once on worker failure.
+Every project has its own network-disabled, resource-limited Linux container. The runner downloads pinned public source archives, verified toolchains and official tagged package mirrors before starting the worker. The worker has a read-only root, scratch filesystems and no publishing token. The reviewed automation/mirrors.tsv list supplies pinned third-party Git dependencies from local mirrors. Arbitrary remote Git dependencies, submodules, missing manifests and unsupported platforms can still leave unknowns. Each project is retried once on worker failure.
 
 ## Reading the data
 

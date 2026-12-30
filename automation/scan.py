@@ -12,6 +12,7 @@ import tempfile
 UPSTREAM = 'https://github.com/anomalyco/blood'
 PIN = '0.0.26'
 BUILDER = '48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6'
+SHARDS = 8
 IMAGE = 'python:3.12-bookworm'
 
 
@@ -68,16 +69,48 @@ def prepare(tools, versions):
     subprocess.run(['docker','pull',IMAGE],check=True,stdout=subprocess.DEVNULL)
 
 
+def mirrors(directory, repo):
+    # Network access is restricted to this reviewed list, never URLs from archives.
+    config = []
+    for line in Path('automation/mirrors.tsv').read_text().splitlines():
+        owner, url, sha, ref = line.split()
+        if repo != owner:
+            continue
+        if not (re.fullmatch(r'https://github.com/[\w.-]+/[\w.-]+',url)
+                and re.fullmatch('[0-9a-f]{40}',sha)
+                and (ref=='-' or re.fullmatch(r'refs/tags/[\w.-]+',ref))):
+            raise ValueError('bad mirror manifest')
+        d = directory/sha
+        try:
+            subprocess.run(['git','init','--bare','-q',d],check=True)
+            subprocess.run(['git','-C',d,'fetch','-q','--depth=1',url,sha],
+                           check=True,timeout=45)
+            subprocess.run(['git','-C',d,'update-ref','refs/heads/main',sha],check=True)
+            subprocess.run(['git','-C',d,'symbolic-ref','HEAD','refs/heads/main'],check=True)
+            if ref!='-':
+                subprocess.run(['git','-C',d,'update-ref',ref,sha],check=True)
+        except subprocess.SubprocessError:
+            print('Mirror unavailable',repo,sha,flush=True)
+            continue
+        n=len(config)//4+1
+        config.extend(['-e',f'GIT_CONFIG_KEY_{n}=url.file:///mirrors/{sha}.insteadOf',
+                       '-e',f'GIT_CONFIG_VALUE_{n}={url}'])
+    return ['-e','GIT_CONFIG_COUNT='+str(1+len(config)//4),*config]
+
+
 def worker(tools, repo, commit, versions):
     with tempfile.TemporaryDirectory() as t:
         archive = Path(t)/'source.tgz'
         download(f'https://codeload.github.com/{repo}/tar.gz/{commit}',archive,40_000_000)
         name = 'canary-'+archive.parent.name.lower()
+        directory = Path(t)/'mirrors'
+        directory.mkdir()
+        git_env = mirrors(directory, repo)
         cmd = ['docker','run','--rm','--name',name,'--network=none','--read-only',
                '--user=1001:1001','--cap-drop=ALL','--security-opt=no-new-privileges',
-               '--pids-limit=256','--memory=4g','--cpus=2','--tmpfs=/job:rw,mode=1777,size=2g',
+               '--pids-limit=256','--memory=4g','--cpus=2','--tmpfs=/job:rw,mode=1777,size=3g',
                '--tmpfs=/tmp:rw,mode=1777,size=1g','-e','HOME=/job','-e','TMPDIR=/tmp',
-               '-e','GIT_CONFIG_COUNT=1','-e','GIT_CONFIG_KEY_0=safe.directory','-e','GIT_CONFIG_VALUE_0=*',
+               *git_env,'-v',f'{directory}:/mirrors:ro','-e','GIT_CONFIG_KEY_0=safe.directory','-e','GIT_CONFIG_VALUE_0=*',
                '-v',f'{tools}:/tools:ro','-v',f'{archive}:/source.tgz:ro',
                '-v',f'{Path("automation/worker.py").resolve()}:/worker.py:ro',
                IMAGE,'python','-B','/worker.py',*versions]
@@ -96,7 +129,7 @@ def shard(index, versions):
     tools = Path(tempfile.mkdtemp()).resolve()
     tools.chmod(0o755)
     prepare(tools, versions)
-    repos = list(sources().items())[index::4]
+    repos = list(sources().items())[index::SHARDS]
     def job(pair):
         repo,sha = pair
         for attempt in range(2):

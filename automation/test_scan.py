@@ -50,7 +50,7 @@ class Scan(unittest.TestCase):
         cohort={str(i):'sha' for i in range(12)}
         raw=dict(version=PIN,verdict='pass',category='none',elapsed_ms=1,evidence='')
         cell=dict(original=raw,cold=raw,trial=raw,state='unchanged')
-        with tempfile.TemporaryDirectory() as d, patch('report.sources',return_value=cohort), patch('report.Path',side_effect=lambda x:Path(d)/x):
+        with patch('report.SHARDS',4), tempfile.TemporaryDirectory() as d, patch('report.sources',return_value=cohort), patch('report.Path',side_effect=lambda x:Path(d)/x):
             for i in range(4):
                 (Path(d)/f'part-{i}.json').write_text(json.dumps({name:[cell] for name in list(cohort)[i::4]}))
             self.assertEqual(len(consolidate([PIN])[0]['original']),12)

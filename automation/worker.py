@@ -70,6 +70,8 @@ def measure(version):
             trial = check(project, binary, env)
         else:
             state = 'resolution-failed'
+    shutil.rmtree(project)
+    shutil.rmtree(env["BLOOD_PKG_CACHE"], ignore_errors=True)
     return dict(cold=baseline, original=shipped, trial=trial, state=state,
                 before=original, after=lock_id(project))
 

@@ -1,4 +1,4 @@
-"""Validate all four shards and render separate, public-safe reports with Canary."""
+"""Validate all shards and render separate, public-safe reports with Canary."""
 from collections import Counter
 from datetime import datetime, timezone
 import json
@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
-from scan import sources
+from scan import sources, SHARDS
 
 MODES = ('cold', 'original', 'trial')
 STATES = {'unchanged','refreshed','resolution-failed'}
@@ -67,9 +67,9 @@ def stats(reports):
 def consolidate(versions):
     merged={}
     cohort=sources()
-    for i in range(4):
+    for i in range(SHARDS):
         partial=json.loads(Path(f'part-{i}.json').read_text())
-        if set(partial)!=set(list(cohort)[i::4]):
+        if set(partial)!=set(list(cohort)[i::SHARDS]):
             raise ValueError('wrong cohort')
         merged.update(partial)
     records={m:[report(name,versions,merged[name],m) for name in cohort] for m in MODES}
