@@ -1,0 +1,2 @@
+# Repositories the live index never checks: name, tab, reason. Matched without regard to case.
+anomalyco/blood	The compiler and its own packages, released and tested upstream

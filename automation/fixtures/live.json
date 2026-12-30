@@ -1,0 +1,2052 @@
+{
+ "note": "Recorded from api.github.com and neiii/awesome-blood on 2026-12-30. Public repository metadata only.",
+ "search": [
+  {
+   "databaseId": 1516434041,
+   "nameWithOwner": "s-kris/transfuse",
+   "isArchived": false,
+   "isFork": false,
+   "isPrivate": false,
+   "diskUsage": 7635,
+   "defaultBranchRef": {
+    "target": {
+     "oid": "5e4335f200c4095bba1975cdbc873337406fbbd5",
+     "tree": {
+      "entries": [
+       {
+        "name": ".github",
+        "type": "tree"
+       },
+       {
+        "name": ".gitignore",
+        "type": "blob"
+       },
+       {
+        "name": "CHANGELOG.md",
+        "type": "blob"
+       },
+       {
+        "name": "LICENSE.md",
+        "type": "blob"
+       },
+       {
+        "name": "README.md",
+        "type": "blob"
+       },
+       {
+        "name": "THIRD-PARTY-NOTICES.md",
+        "type": "blob"
+       },
+       {
+        "name": "assets",
+        "type": "tree"
+       },
+       {
+        "name": "docs",
+        "type": "tree"
+       },
+       {
+        "name": "package.blood",
+        "type": "blob"
+       },
+       {
+        "name": "package.lock",
+        "type": "blob"
+       },
+       {
+        "name": "src",
+        "type": "tree"
+       },
+       {
+        "name": "tests",
+        "type": "tree"
+       },
+       {
+        "name": "tools",
+        "type": "tree"
+       },
+       {
+        "name": "updates",
+        "type": "tree"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "databaseId": 1514438061,
+   "nameWithOwner": "ilyasakin/bloodpdf",
+   "isArchived": false,
+   "isFork": false,
+   "isPrivate": false,
+   "diskUsage": 4787,
+   "defaultBranchRef": {
+    "target": {
+     "oid": "edbdaf65876203594ce58a3361c6d46f89c383ad",
+     "tree": {
+      "entries": [
+       {
+        "name": ".github",
+        "type": "tree"
+       },
+       {
+        "name": ".gitignore",
+        "type": "blob"
+       },
+       {
+        "name": "LICENSE",
+        "type": "blob"
+       },
+       {
+        "name": "README.md",
+        "type": "blob"
+       },
+       {
+        "name": "SECURITY.md",
+        "type": "blob"
+       },
+       {
+        "name": "bench",
+        "type": "tree"
+       },
+       {
+        "name": "cli",
+        "type": "tree"
+       },
+       {
+        "name": "core",
+        "type": "tree"
+       },
+       {
+        "name": "scripts",
+        "type": "tree"
+       },
+       {
+        "name": "sdk",
+        "type": "tree"
+       },
+       {
+        "name": "vercel.json",
+        "type": "blob"
+       },
+       {
+        "name": "wasm",
+        "type": "tree"
+       },
+       {
+        "name": "web",
+        "type": "tree"
+       },
+       {
+        "name": "workspace.blood",
+        "type": "blob"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "databaseId": 1510214052,
+   "nameWithOwner": "vixhal-baraiya/microgpt-blood",
+   "isArchived": false,
+   "isFork": false,
+   "isPrivate": false,
+   "diskUsage": 115,
+   "defaultBranchRef": {
+    "target": {
+     "oid": "4047c5838a7f32e91960b852d9f0c366e0990090",
+     "tree": {
+      "entries": [
+       {
+        "name": ".gitattributes",
+        "type": "blob"
+       },
+       {
+        "name": ".gitignore",
+        "type": "blob"
+       },
+       {
+        "name": "AGENTS.md",
+        "type": "blob"
+       },
+       {
+        "name": "LICENSE",
+        "type": "blob"
+       },
+       {
+        "name": "README.md",
+        "type": "blob"
+       },
+       {
+        "name": "data",
+        "type": "tree"
+       },
+       {
+        "name": "docs",
+        "type": "tree"
+       },
+       {
+        "name": "package.blood",
+        "type": "blob"
+       },
+       {
+        "name": "src",
+        "type": "tree"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "databaseId": 1507845922,
+   "nameWithOwner": "ExtraBinoss/awesome-blood",
+   "isArchived": false,
+   "isFork": false,
+   "isPrivate": false,
+   "diskUsage": 4188,
+   "defaultBranchRef": {
+    "target": {
+     "oid": "6a1b5f1cc98303270e60b8d553d61b168797ecfc",
+     "tree": {
+      "entries": [
+       {
+        "name": ".github",
+        "type": "tree"
+       },
+       {
+        "name": "BLOOD_LOC.md",
+        "type": "blob"
+       },
+       {
+        "name": "CONTRIBUTING.md",
+        "type": "blob"
+       },
+       {
+        "name": "DEVELOPER_TOOLS.md",
+        "type": "blob"
+       },
+       {
+        "name": "LIBRARIES.md",
+        "type": "blob"
+       },
+       {
+        "name": "LICENSE",
+        "type": "blob"
+       },
+       {
+        "name": "README.md",
+        "type": "blob"
+       },
+       {
+        "name": "site",
+        "type": "tree"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "databaseId": 1494638318,
+   "nameWithOwner": "sxnzs/bloodborne",
+   "isArchived": false,
+   "isFork": false,
+   "isPrivate": false,
+   "diskUsage": 166170,
+   "defaultBranchRef": {
+    "target": {
+     "oid": "5942e81a64c4e5d47a428c727a587fb4fbe0087f",
+     "tree": {
+      "entries": [
+       {
+        "name": ".gitattributes",
+        "type": "blob"
+       },
+       {
+        "name": ".github",
+        "type": "tree"
+       },
+       {
+        "name": ".gitignore",
+        "type": "blob"
+       },
+       {
+        "name": "AGENTS.md",
+        "type": "blob"
+       },
+       {
+        "name": "CHANGELOG.md",
+        "type": "blob"
+       },
+       {
+        "name": "CONTRIBUTING.md",
+        "type": "blob"
+       },
+       {
+        "name": "LICENSE",
+        "type": "blob"
+       },
+       {
+        "name": "README.md",
+        "type": "blob"
+       },
+       {
+        "name": "SECURITY.md",
+        "type": "blob"
+       },
+       {
+        "name": "art",
+        "type": "tree"
+       },
+       {
+        "name": "blood",
+        "type": "tree"
+       },
+       {
+        "name": "scripts",
+        "type": "tree"
+       },
+       {
+        "name": "site",
+        "type": "tree"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "databaseId": 1508260314,
+   "nameWithOwner": "luxus/vein",
+   "isArchived": false,
+   "isFork": false,
+   "isPrivate": false,
+   "diskUsage": 55149,
+   "defaultBranchRef": {
+    "target": {
+     "oid": "ad95e50e1bc4bce7db011c79f4be385ce9c04b7e302e0a198492e1039c5d2831",
+     "tree": {
+      "entries": [
+       {
+        "name": ".envrc",
+        "type": "blob"
+       },
+       {
+        "name": ".github",
+        "type": "tree"
+       },
+       {
+        "name": ".gitignore",
+        "type": "blob"
+       },
+       {
+        "name": "AGENTS.md",
+        "type": "blob"
+       },
+       {
+        "name": "CHANGELOG.md",
+        "type": "blob"
+       },
+       {
+        "name": "README.md",
+        "type": "blob"
+       },
+       {
+        "name": "blood",
+        "type": "tree"
+       },
+       {
+        "name": "cliff.toml",
+        "type": "blob"
+       },
+       {
+        "name": "devenv.lock",
+        "type": "blob"
+       },
+       {
+        "name": "devenv.nix",
+        "type": "blob"
+       },
+       {
+        "name": "devenv.yaml",
+        "type": "blob"
+       },
+       {
+        "name": "docs",
+        "type": "tree"
+       },
+       {
+        "name": "extensions",
+        "type": "tree"
+       },
+       {
+        "name": "flake.lock",
+        "type": "blob"
+       },
+       {
+        "name": "flake.nix",
+        "type": "blob"
+       },
+       {
+        "name": "justfile",
+        "type": "blob"
+       },
+       {
+        "name": "packaging",
+        "type": "tree"
+       },
+       {
+        "name": "scripts",
+        "type": "tree"
+       },
+       {
+        "name": "site",
+        "type": "tree"
+       },
+       {
+        "name": "vein_film",
+        "type": "tree"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "lookup": [
+  {
+   "databaseId": 1507808690,
+   "nameWithOwner": "0xZKnw/blood-metal",
+   "isArchived": false,
+   "isFork": false,
+   "isPrivate": false,
+   "diskUsage": 170,
+   "defaultBranchRef": {
+    "target": {
+     "oid": "bea2805845553347b49a84c7d8587ea07be5619a",
+     "tree": {
+      "entries": [
+       {
+        "name": ".github",
+        "type": "tree"
+       },
+       {
+        "name": ".gitignore",
+        "type": "blob"
+       },
+       {
+        "name": "LICENSE",
+        "type": "blob"
+       },
+       {
+        "name": "Makefile",
+        "type": "blob"
+       },
+       {
+        "name": "README.md",
+        "type": "blob"
+       },
+       {
+        "name": "bindings",
+        "type": "tree"
+       },
+       {
+        "name": "capi",
+        "type": "tree"
+       },
+       {
+        "name": "docs",
+        "type": "tree"
+       },
+       {
+        "name": "examples",
+        "type": "tree"
+       },
+       {
+        "name": "metal",
+        "type": "tree"
+       },
+       {
+        "name": "tools",
+        "type": "tree"
+       },
+       {
+        "name": "workspace.blood",
+        "type": "blob"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "databaseId": 1508762194,
+   "nameWithOwner": "adonm/blood-aws",
+   "isArchived": false,
+   "isFork": false,
+   "isPrivate": false,
+   "diskUsage": 117,
+   "defaultBranchRef": {
+    "target": {
+     "oid": "1b4293d28b0542d0db85edb6ee6f38eca4427f39",
+     "tree": {
+      "entries": [
+       {
+        "name": ".github",
+        "type": "tree"
+       },
+       {
+        "name": ".gitignore",
+        "type": "blob"
+       },
+       {
+        "name": "LICENSE",
+        "type": "blob"
+       },
+       {
+        "name": "README.md",
+        "type": "blob"
+       },
+       {
+        "name": "aws_tests.blood",
+        "type": "blob"
+       },
+       {
+        "name": "bandage.toml",
+        "type": "blob"
+       },
+       {
+        "name": "cloud.blood",
+        "type": "blob"
+       },
+       {
+        "name": "package.blood",
+        "type": "blob"
+       },
+       {
+        "name": "package.lock",
+        "type": "blob"
+       },
+       {
+        "name": "s3.blood",
+        "type": "blob"
+       },
+       {
+        "name": "s3tables.blood",
+        "type": "blob"
+       },
+       {
+        "name": "sigv4.blood",
+        "type": "blob"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "databaseId": 1509634110,
+   "nameWithOwner": "adonm/blood-web",
+   "isArchived": true,
+   "isFork": false,
+   "isPrivate": false,
+   "diskUsage": 13714,
+   "defaultBranchRef": {
+    "target": {
+     "oid": "75542602de9dd4ef9c8d05f5b505cd5d343d4745",
+     "tree": {
+      "entries": [
+       {
+        "name": ".github",
+        "type": "tree"
+       },
+       {
+        "name": ".gitignore",
+        "type": "blob"
+       },
+       {
+        "name": "ARCHITECTURE.md",
+        "type": "blob"
+       },
+       {
+        "name": "LICENSE",
+        "type": "blob"
+       },
+       {
+        "name": "README.md",
+        "type": "blob"
+       },
+       {
+        "name": "ROADMAP.md",
+        "type": "blob"
+       },
+       {
+        "name": "bandage-baseline.json",
+        "type": "blob"
+       },
+       {
+        "name": "bandage.toml",
+        "type": "blob"
+       },
+       {
+        "name": "docs",
+        "type": "tree"
+       },
+       {
+        "name": "package.lock",
+        "type": "blob"
+       },
+       {
+        "name": "pkg",
+        "type": "tree"
+       },
+       {
+        "name": "project.js",
+        "type": "blob"
+       },
+       {
+        "name": "thorn.lock",
+        "type": "blob"
+       },
+       {
+        "name": "thorn",
+        "type": "tree"
+       },
+       {
+        "name": "tools",
+        "type": "tree"
+       },
+       {
+        "name": "workspace.blood",
+        "type": "blob"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "catalog": {
+  "projects": [
+   {
+    "name": "blood-aws",
+    "category": "Libraries",
+    "url": "https://github.com/adonm/blood-aws",
+    "description": "Signs AWS requests and presigned URLs, and builds and reads S3 requests."
+   },
+   {
+    "name": "blood-metal",
+    "category": "Libraries",
+    "url": "https://github.com/0xZKnw/blood-metal",
+    "description": "Typed Apple Metal compute bindings, with precompiled kernels and benchmarks."
+   },
+   {
+    "name": "blood-web",
+    "category": "Libraries",
+    "url": "https://github.com/adonm/blood-web",
+    "description": "The browser engine behind Vixen as ten packages: HTML, CSS, layout, painting, JavaScript, storage and an embeddable headless browser."
+   },
+   {
+    "name": "bawk",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://blood-lang.org/bawk",
+    "description": "A POSIX awk with SIMD field scanning and a built-in lazy DFA regex engine, benchmarked against mawk and gawk."
+   },
+   {
+    "name": "bdu",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://blood-lang.org/bdu",
+    "description": "A disk usage analyzer with an interactive streaming TUI and scriptable modes, including JSON and ncdu export, with totals that match du to the byte."
+   },
+   {
+    "name": "ccsync",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/aoprisan/ccsync/tree/main/blood",
+    "description": "Syncs and backs up Claude Code settings and sessions across machines. An experimental port of the Rust version, with unaudited encryption."
+   },
+   {
+    "name": "hird",
+    "category": "Programs",
+    "subcategory": "Developer Tools",
+    "url": "https://github.com/aoprisan/hird/tree/HEAD/blood",
+    "description": "An experimental shared task queue and memory for coding agents, with a CLI, terminal and web boards, an MCP server and an HTTP server, reimplemented from the Rust original."
+   },
+   {
+    "name": "bcloc",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/caspiano/blood-cloc",
+    "description": "Counts code, comments and blank lines by language."
+   },
+   {
+    "name": "bdupes",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/gonzalogjuka/bdupes",
+    "description": "Finds files with the same content on Windows, without changing or deleting anything."
+   },
+   {
+    "name": "bfd",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://blood-lang.org/bfd",
+    "description": "A parallel, drop-in replacement for fd that honours .gitignore, .ignore and .fdignore and supports fd's file types, filters and exec."
+   },
+   {
+    "name": "bgrep",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://blood-lang.org/bgrep",
+    "description": "A drop-in ripgrep replacement with rg's flags and --json output, PCRE-style lookaround and backreferences, and built-in .gz and .zst search, with no C or PCRE2."
+   },
+   {
+    "name": "bjq",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://blood-lang.org/bjq",
+    "description": "A streaming jq with bindings, reduce and foreach, update operators, formatters and a pure-Blood regex engine, built for NDJSON."
+   },
+   {
+    "name": "bledout",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/ChaoticNebula5/bledout",
+    "description": "A timeline of when your Linux laptop was awake, asleep, off or died, with what sleep costs the battery, read from the systemd logs it already keeps."
+   },
+   {
+    "name": "bless",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/hyein-cbio/bless",
+    "description": "A terminal pager for fast navigation of large text and BGZF-compressed files."
+   },
+   {
+    "name": "bloodfetch",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/mortezaom/bloodfetch",
+    "description": "Shows OS, hardware and disk details next to your system's logo on Windows, Linux and macOS."
+   },
+   {
+    "name": "Bloodground",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/praveenperera/bloodground",
+    "description": "Five small standalone programs, including a graph auditor, a speaker diff for RTTM files and a Markdown indexer."
+   },
+   {
+    "name": "bloodkit",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/ilyasakin/bloodkit",
+    "image": "https://raw.githubusercontent.com/ilyasakin/bloodkit/HEAD/docs/assets/bloodkit-icon.png",
+    "description": "A sandboxed Bash shell with an in-memory filesystem, for running scripts without touching the host. Try it at ilyasakin.dev/bloodkit."
+   },
+   {
+    "name": "bport",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/gonzalogjuka/bport",
+    "description": "Shows which program is using a port on Windows, and closes it after asking."
+   },
+   {
+    "name": "btree",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/ishaan-jindal/btree",
+    "description": "A rewrite of GNU tree that prints directory trees with tree's flags, sorting and colours."
+   },
+   {
+    "name": "bwho",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/gonzalogjuka/bwho",
+    "description": "Shows which program is using a file or folder on Windows, and closes it after asking."
+   },
+   {
+    "name": "envbro",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/nicolasLuduena/envbro",
+    "description": "An encrypted local vault for development keys that you and your coding agents can look up or inject into commands."
+   },
+   {
+    "name": "Lantern",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/OneNoted/blood-lantern",
+    "image": "https://raw.githubusercontent.com/OneNoted/blood-lantern/HEAD/site/mark.svg",
+    "description": "A local full-text search engine for source trees, manuals and archives, with saved indexes."
+   },
+   {
+    "name": "mrkdwn",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/Mvrxel/bloody-mrkdwn",
+    "image": "https://raw.githubusercontent.com/Mvrxel/bloody-mrkdwn/HEAD/assets/icon.svg",
+    "description": "A fast CommonMark to HTML renderer that matches every CommonMark 0.31.2 example."
+   },
+   {
+    "name": "muninn-vault-lint",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/raythurman2386/muninn-vault-lint",
+    "description": "Finds broken wikilinks, missing headings and duplicate titles in a Markdown vault, without changing anything."
+   },
+   {
+    "name": "Quarry",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/OneNoted/blood-quarry",
+    "image": "https://raw.githubusercontent.com/OneNoted/blood-quarry/HEAD/site/mark.svg",
+    "description": "A small relational database that runs SQL queries over CSV files."
+   },
+   {
+    "name": "rook",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/raythurman2386/rook",
+    "description": "A Starship-compatible cross-shell prompt in pure Blood, with 112 modules, TOML config, presets and shell hooks."
+   },
+   {
+    "name": "runut",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/satyakwok/runut",
+    "description": "Finds failed requests in JSON and logfmt logs and groups them by the first problem seen."
+   },
+   {
+    "name": "sennctl",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/binoverfl0w/sennctl",
+    "description": "An unofficial Linux command line for Sennheiser MOMENTUM 5 headphones: noise control, equalizer, settings and devices."
+   },
+   {
+    "name": "Term1zz",
+    "category": "Programs",
+    "subcategory": "Command Line",
+    "url": "https://github.com/Den1zzDev/Term1zz",
+    "description": "Sets up a terminal on Linux and macOS: installs command-line tools, applies themes and links dotfiles, with backups."
+   }
+  ]
+ },
+ "trees": {
+  "s-kris/transfuse": {
+   "truncated": false,
+   "tree": [
+    {
+     "path": ".github",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": ".github/workflows",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": ".github/workflows/platforms.yml",
+     "mode": "100644",
+     "type": "blob",
+     "size": 10037
+    },
+    {
+     "path": ".gitignore",
+     "mode": "100644",
+     "type": "blob",
+     "size": 39
+    },
+    {
+     "path": "CHANGELOG.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 5681
+    },
+    {
+     "path": "LICENSE.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1068
+    },
+    {
+     "path": "README.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 16095
+    },
+    {
+     "path": "THIRD-PARTY-NOTICES.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 4576
+    },
+    {
+     "path": "assets",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "assets/transfuse.ico",
+     "mode": "100644",
+     "type": "blob",
+     "size": 7730
+    },
+    {
+     "path": "docs",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "docs/film.jpg",
+     "mode": "100644",
+     "type": "blob",
+     "size": 48143
+    },
+    {
+     "path": "docs/film.mp4",
+     "mode": "100644",
+     "type": "blob",
+     "size": 4784709
+    },
+    {
+     "path": "docs/linux.png",
+     "mode": "100644",
+     "type": "blob",
+     "size": 43098
+    },
+    {
+     "path": "docs/mac.png",
+     "mode": "100644",
+     "type": "blob",
+     "size": 312313
+    },
+    {
+     "path": "docs/windows.png",
+     "mode": "100644",
+     "type": "blob",
+     "size": 42027
+    },
+    {
+     "path": "package.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 737
+    },
+    {
+     "path": "package.lock",
+     "mode": "100644",
+     "type": "blob",
+     "size": 3834
+    },
+    {
+     "path": "src",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "src/app.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 39482
+    },
+    {
+     "path": "src/app_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 7895
+    },
+    {
+     "path": "src/backup.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 5637
+    },
+    {
+     "path": "src/backup_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 6933
+    },
+    {
+     "path": "src/bru.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 9876
+    },
+    {
+     "path": "src/bruno.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 14366
+    },
+    {
+     "path": "src/bruno_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 10357
+    },
+    {
+     "path": "src/code.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 13272
+    },
+    {
+     "path": "src/code_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 2433
+    },
+    {
+     "path": "src/curl.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 15313
+    },
+    {
+     "path": "src/curl_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 3747
+    },
+    {
+     "path": "src/form.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 11084
+    },
+    {
+     "path": "src/form_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 4287
+    },
+    {
+     "path": "src/import.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 19672
+    },
+    {
+     "path": "src/import_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 7787
+    },
+    {
+     "path": "src/live_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 9293
+    },
+    {
+     "path": "src/mark_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 3067
+    },
+    {
+     "path": "src/mcp.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 19965
+    },
+    {
+     "path": "src/mcp_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 4953
+    },
+    {
+     "path": "src/net.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 8640
+    },
+    {
+     "path": "src/net_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1886
+    },
+    {
+     "path": "src/oauth.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 18237
+    },
+    {
+     "path": "src/pick.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 2835
+    },
+    {
+     "path": "src/request.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 6174
+    },
+    {
+     "path": "src/request_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 2401
+    },
+    {
+     "path": "src/run_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1347
+    },
+    {
+     "path": "src/sign.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 8706
+    },
+    {
+     "path": "src/sign_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 4872
+    },
+    {
+     "path": "src/store.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 4665
+    },
+    {
+     "path": "src/update.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 2363
+    },
+    {
+     "path": "src/update_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 2561
+    },
+    {
+     "path": "src/vars.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 6416
+    },
+    {
+     "path": "src/vars_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 2203
+    },
+    {
+     "path": "src/view.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 35440
+    },
+    {
+     "path": "src/view_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 14239
+    },
+    {
+     "path": "src/yaml.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 12868
+    },
+    {
+     "path": "tests",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "tests/bru",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "tests/bru/bruno.json",
+     "mode": "100644",
+     "type": "blob",
+     "size": 56
+    },
+    {
+     "path": "tests/bru/old.bru",
+     "mode": "100644",
+     "type": "blob",
+     "size": 116
+    },
+    {
+     "path": "tests/bruno",
+     "mode": "040000",
+     "type": "tree"
+    }
+   ]
+  },
+  "ilyasakin/bloodpdf": {
+   "truncated": false,
+   "tree": [
+    {
+     "path": ".github",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": ".github/workflows",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": ".github/workflows/ci.yml",
+     "mode": "100644",
+     "type": "blob",
+     "size": 6736
+    },
+    {
+     "path": ".github/workflows/npm.yml",
+     "mode": "100644",
+     "type": "blob",
+     "size": 5568
+    },
+    {
+     "path": ".github/workflows/nuget.yml",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1433
+    },
+    {
+     "path": ".github/workflows/pages.yml",
+     "mode": "100644",
+     "type": "blob",
+     "size": 5142
+    },
+    {
+     "path": ".github/workflows/pypi.yml",
+     "mode": "100644",
+     "type": "blob",
+     "size": 953
+    },
+    {
+     "path": ".github/workflows/release-binaries.yml",
+     "mode": "100644",
+     "type": "blob",
+     "size": 7546
+    },
+    {
+     "path": ".gitignore",
+     "mode": "100644",
+     "type": "blob",
+     "size": 261
+    },
+    {
+     "path": "LICENSE",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1069
+    },
+    {
+     "path": "README.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 22605
+    },
+    {
+     "path": "SECURITY.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1820
+    },
+    {
+     "path": "bench",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "bench/run.mjs",
+     "mode": "100755",
+     "type": "blob",
+     "size": 19065
+    },
+    {
+     "path": "cli",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "cli/package.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 188
+    },
+    {
+     "path": "cli/src",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "cli/src/main.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 24497
+    },
+    {
+     "path": "core",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "core/package.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 67
+    },
+    {
+     "path": "core/src",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "core/src/color_font.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 5723
+    },
+    {
+     "path": "core/src/color_font_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 7718
+    },
+    {
+     "path": "core/src/css.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 303023
+    },
+    {
+     "path": "core/src/css_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 106744
+    },
+    {
+     "path": "core/src/deflate.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 29115
+    },
+    {
+     "path": "core/src/deflate_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 17409
+    },
+    {
+     "path": "core/src/emoji.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 5270
+    },
+    {
+     "path": "core/src/engine.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 26946
+    },
+    {
+     "path": "core/src/engine_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 59662
+    },
+    {
+     "path": "core/src/font.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 242230
+    },
+    {
+     "path": "core/src/font_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 115346
+    },
+    {
+     "path": "core/src/html.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 72754
+    },
+    {
+     "path": "core/src/html_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 33687
+    },
+    {
+     "path": "core/src/image.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 51028
+    },
+    {
+     "path": "core/src/image_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 41339
+    },
+    {
+     "path": "core/src/layout.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 506813
+    },
+    {
+     "path": "core/src/layout_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 179122
+    },
+    {
+     "path": "core/src/mathml.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 11193
+    },
+    {
+     "path": "core/src/mathml_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 3803
+    },
+    {
+     "path": "core/src/outline.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 4943
+    },
+    {
+     "path": "core/src/outline_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 5333
+    },
+    {
+     "path": "core/src/page_templates.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 16682
+    },
+    {
+     "path": "core/src/page_templates_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 7731
+    },
+    {
+     "path": "core/src/paginate.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 301446
+    },
+    {
+     "path": "core/src/paginate_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 125128
+    },
+    {
+     "path": "core/src/pdf.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 142058
+    },
+    {
+     "path": "core/src/pdf_tags.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 8088
+    },
+    {
+     "path": "core/src/pdf_tags_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 4693
+    },
+    {
+     "path": "core/src/pdf_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 73681
+    },
+    {
+     "path": "core/src/svg.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 77149
+    },
+    {
+     "path": "core/src/svg_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 49586
+    },
+    {
+     "path": "core/src/tags.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 10098
+    },
+    {
+     "path": "core/src/tags_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 7302
+    },
+    {
+     "path": "core/src/text.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 68366
+    },
+    {
+     "path": "core/src/text_test.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 45564
+    },
+    {
+     "path": "core/src/types.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 91933
+    },
+    {
+     "path": "scripts",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "scripts/build.sh",
+     "mode": "100755",
+     "type": "blob",
+     "size": 5734
+    },
+    {
+     "path": "scripts/chrome-parity.mjs",
+     "mode": "100755",
+     "type": "blob",
+     "size": 129223
+    }
+   ]
+  },
+  "vixhal-baraiya/microgpt-blood": {
+   "truncated": false,
+   "tree": [
+    {
+     "path": ".gitattributes",
+     "mode": "100644",
+     "type": "blob",
+     "size": 19
+    },
+    {
+     "path": ".gitignore",
+     "mode": "100644",
+     "type": "blob",
+     "size": 58
+    },
+    {
+     "path": "AGENTS.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 251
+    },
+    {
+     "path": "LICENSE",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1075
+    },
+    {
+     "path": "README.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1515
+    },
+    {
+     "path": "data",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "data/names.txt",
+     "mode": "100644",
+     "type": "blob",
+     "size": 228146
+    },
+    {
+     "path": "docs",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "docs/PERFORMANCE.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 2169
+    },
+    {
+     "path": "package.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 96
+    },
+    {
+     "path": "src",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "src/microgpt.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 29892
+    },
+    {
+     "path": "src/microgpt_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 5908
+    }
+   ]
+  },
+  "0xZKnw/blood-metal": {
+   "truncated": false,
+   "tree": [
+    {
+     "path": ".github",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": ".github/workflows",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": ".github/workflows/ci.yml",
+     "mode": "100644",
+     "type": "blob",
+     "size": 651
+    },
+    {
+     "path": ".gitignore",
+     "mode": "100644",
+     "type": "blob",
+     "size": 176
+    },
+    {
+     "path": "LICENSE",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1081
+    },
+    {
+     "path": "Makefile",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1106
+    },
+    {
+     "path": "README.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 19311
+    },
+    {
+     "path": "bindings",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "bindings/README.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 6841
+    },
+    {
+     "path": "bindings/python",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "bindings/python/blood_metal.py",
+     "mode": "100644",
+     "type": "blob",
+     "size": 42672
+    },
+    {
+     "path": "bindings/python/test_smoke.py",
+     "mode": "100644",
+     "type": "blob",
+     "size": 28931
+    },
+    {
+     "path": "bindings/rust",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "bindings/rust/Cargo.lock",
+     "mode": "100644",
+     "type": "blob",
+     "size": 155
+    },
+    {
+     "path": "bindings/rust/Cargo.toml",
+     "mode": "100644",
+     "type": "blob",
+     "size": 288
+    },
+    {
+     "path": "bindings/rust/build.rs",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1811
+    },
+    {
+     "path": "bindings/rust/examples",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "bindings/rust/examples/smoke.rs",
+     "mode": "100644",
+     "type": "blob",
+     "size": 23913
+    },
+    {
+     "path": "bindings/rust/src",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "bindings/rust/src/lib.rs",
+     "mode": "100644",
+     "type": "blob",
+     "size": 39345
+    },
+    {
+     "path": "capi",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "capi/README.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 11965
+    },
+    {
+     "path": "capi/capi.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 34048
+    },
+    {
+     "path": "capi/include",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "capi/include/blood_metal.h",
+     "mode": "100644",
+     "type": "blob",
+     "size": 10203
+    },
+    {
+     "path": "capi/package.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 1162
+    },
+    {
+     "path": "docs",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "docs/api.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 82805
+    },
+    {
+     "path": "docs/extending.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 32184
+    },
+    {
+     "path": "docs/performance.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 11545
+    },
+    {
+     "path": "examples",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "examples/gemv",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "examples/gemv/main.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 13492
+    },
+    {
+     "path": "examples/gemv/package.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 287
+    },
+    {
+     "path": "examples/precompiled",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "examples/precompiled/add.metal",
+     "mode": "100644",
+     "type": "blob",
+     "size": 259
+    },
+    {
+     "path": "examples/precompiled/main.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 3798
+    },
+    {
+     "path": "examples/precompiled/package.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 437
+    },
+    {
+     "path": "examples/roofline",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "examples/roofline/main.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 33981
+    },
+    {
+     "path": "examples/roofline/package.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 323
+    },
+    {
+     "path": "examples/vector_add",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "examples/vector_add/main.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 2842
+    },
+    {
+     "path": "examples/vector_add/package.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 321
+    },
+    {
+     "path": "metal",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "metal/compute.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 3203
+    },
+    {
+     "path": "metal/compute_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 14337
+    },
+    {
+     "path": "metal/metal.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 40033
+    },
+    {
+     "path": "metal/metal_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 29566
+    },
+    {
+     "path": "metal/package.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 823
+    },
+    {
+     "path": "metal/shim",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "metal/shim/metal_shim.h",
+     "mode": "100644",
+     "type": "blob",
+     "size": 12705
+    },
+    {
+     "path": "metal/shim/metal_shim.m",
+     "mode": "100644",
+     "type": "blob",
+     "size": 90293
+    },
+    {
+     "path": "metal/sys.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 13318
+    },
+    {
+     "path": "tools",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": "tools/build_metallib.sh",
+     "mode": "100755",
+     "type": "blob",
+     "size": 5490
+    },
+    {
+     "path": "workspace.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 130
+    }
+   ]
+  },
+  "adonm/blood-aws": {
+   "truncated": false,
+   "tree": [
+    {
+     "path": ".github",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": ".github/workflows",
+     "mode": "040000",
+     "type": "tree"
+    },
+    {
+     "path": ".github/workflows/ci.yml",
+     "mode": "100644",
+     "type": "blob",
+     "size": 3405
+    },
+    {
+     "path": ".gitignore",
+     "mode": "100644",
+     "type": "blob",
+     "size": 18
+    },
+    {
+     "path": "LICENSE",
+     "mode": "100644",
+     "type": "blob",
+     "size": 11358
+    },
+    {
+     "path": "README.md",
+     "mode": "100644",
+     "type": "blob",
+     "size": 9467
+    },
+    {
+     "path": "aws_tests.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 49998
+    },
+    {
+     "path": "bandage.toml",
+     "mode": "100644",
+     "type": "blob",
+     "size": 140
+    },
+    {
+     "path": "cloud.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 8584
+    },
+    {
+     "path": "package.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 166
+    },
+    {
+     "path": "package.lock",
+     "mode": "100644",
+     "type": "blob",
+     "size": 673
+    },
+    {
+     "path": "s3.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 30715
+    },
+    {
+     "path": "s3tables.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 12922
+    },
+    {
+     "path": "sigv4.blood",
+     "mode": "100644",
+     "type": "blob",
+     "size": 17387
+    }
+   ]
+  }
+ }
+}
