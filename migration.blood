@@ -16,7 +16,7 @@ priv fn snapshot(src: str, dst: str, depth: u64) needs { std.sys.Fs } fails { st
     }
 }
 
-priv fn migrate(a: Vec<str>, root: str) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Process } fails { std.sys.IoError } {
+priv fn migrate(a: Vec<str>, root: str) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Process, std.sys.Env } fails { std.sys.IoError } {
     let src = std.sys.Fs.resolve(a[1])?
     let dst = std.sys.Fs.resolve(a[4])?
     if src == "/" || dst.starts_with("$src/") || std.sys.Fs.exists(dst)? {
@@ -31,7 +31,7 @@ priv fn migrate(a: Vec<str>, root: str) -> u8 needs { std.sys.Fs, std.sys.Stdio,
     std.sys.Stdio.write_out(out.stdout)?
     if !out.stderr.is_empty() { std.sys.Stdio.eprintln(out.stderr) }
     if !success(out) { return 2 }
-    let result = probe(dst,a[3],"$root/copy-${key(dst)}")?
+    let result = probe(dst,a[3],"$root/copy-${key(dst)}",budget_ns(std.sys.Env.var_non_empty("CANARY_TIMEOUT")))?
     std.sys.Stdio.write_out("${std.json.encode(result)}\n")?
     match result.verdict { "pass" => 0, "fail" => 1, _ => 2 }
 }

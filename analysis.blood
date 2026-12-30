@@ -14,6 +14,9 @@ priv fn advice(kind: str) -> str {
         "offline-cache" => "Fetch verified, locked dependencies for this compiler in a trusted environment and repeat.",
         "dependency" => "Inspect the manifest, grants and lockfile before interpreting compatibility.",
         "toolchain" => "Confirm the compiler path and project toolchain requirement.",
+        "timeout" => "Check the time budget. Increase CANARY_TIMEOUT for a large checkout.",
+        "resource" => "Inspect the worker signal and resource limits before retrying.",
+        "dot-call" => "Check method lookup and receiver types against the target release.",
         "none" => "Check passed. Run the project's own tests separately.",
         _ => "Reproduce the first diagnostic with the same toolchain and a clean checkout.",
     }

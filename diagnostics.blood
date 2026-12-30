@@ -11,6 +11,7 @@ pub struct Row {
 }
 
 priv fn category(message: str) -> str {
+    if message.contains("rejected dot_call:") { return "dot-call" }
     if message.contains("service_wiring") { return "service-wiring" }
     if message.contains("not a directory inside the checkout") { return "missing-member" }
     if message.contains("sealed_field") { return "visibility" }
@@ -88,6 +89,7 @@ test "invalid envelope never becomes a successful check" {
 
 test "diagnostic hints preserve uncertainty" {
     assert category("rejected moved_read_param") == "ownership"
+    assert category("[check] rejected dot_call: missing") == "dot-call"
     assert category("syntax_error") == "syntax"
     assert category("dependency unavailable") == "dependency"
     assert category("missing toolchain") == "toolchain"

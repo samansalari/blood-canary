@@ -66,7 +66,7 @@ def _measure(version):
     project = ROOT / version
     shutil.copytree(ROOT / 'src', project)
     binary = '/tools/' + version + '/blood'
-    env = dict(os.environ, BLOOD_TOOLCHAIN='local', BLOOD_TOOLCHAIN_AUTO='0',
+    env = dict(os.environ, CANARY_TIMEOUT='420', BLOOD_TOOLCHAIN='local', BLOOD_TOOLCHAIN_AUTO='0',
                BLOOD_PKG_CACHE=str(ROOT / ('cache-' + version)), GIT_ALLOW_PROTOCOL='file',
                BLOOD_PKG_OFFICIAL_REPO='/tools/' + version + '/upstream.git')
     original = lock_id(project)
