@@ -723,6 +723,16 @@ class Publication(unittest.TestCase):
             self.assertEqual(
                 (list(plan["pending"].items()), plan["replay_of"]), ([("b/two", SHA), ("a/one", SHA)], "77-1")
             )
+            with patch.object(live, "BATCH", 1):
+                live.prepare()
+                self.assertEqual(live.load(live.PLAN)["backlog"], ["a/one"])
+                os.environ["REPLAY_LIVE"] = "false"
+                live.prepare(full_replay=True)
+                full = live.load(live.PLAN)
+                self.assertEqual(full["pending"], {"a/one": SHA, "b/two": SHA})
+                self.assertEqual(full["backlog"], [])
+                fetch.assert_not_called()
+                os.environ["REPLAY_LIVE"] = "true"
             (live.ROOT / "index.json").unlink()
             with self.assertRaisesRegex(ValueError, "invalid live replay inputs"):
                 live.prepare()

@@ -17,7 +17,31 @@ python3 automation/manual.py live --output ../rolling
 
 Each example reads the current checkout independently. Use a fresh output path. Review and accept a benchmark snapshot before scanning the live cohort against it. A dashboard rebuild reads existing measurements and regenerates the live pages and badges without recording a run. Open `index.html` in the output. To accept a result, compare the entire output with `site/`, including removed badges. Replace the snapshot in a clean worktree, run `python3 automation/manual.py verify`, review the diff, then commit and push manually. Retain the last good snapshot if a check fails.
 
-For `live`, choose at most one option. Use `--refresh-manifests` to update the saved search seeds, `--resume` for a fully inspected index, `--drain` to process outstanding work or a changed benchmark, or `--replay` to recheck published commits. No pending work means no new output. GitHub Pages remains an archived view.
+For `live`, choose at most one option. Use `--refresh-manifests` to update the saved search seeds, `--resume` for a fully inspected index, `--drain` to process outstanding work or a changed benchmark, `--replay` to recheck a bounded batch of published commits, or `--full-replay` to recheck all published commits in one snapshot. No pending work means no new output. GitHub Pages remains an archived view.
+
+### Comparing snapshots
+
+Keep both site directories. Run `python3 automation/compare.py OLD_SITE NEW_SITE` to compare both modes of each cohort. The command requires identical measured project names and commits, matching platforms and matching recorded live compiler digests. The shared totals exclude releases seen in only one snapshot. The `lost` list records every conclusive check that became unknown.
+
+```sh
+python3 automation/manual.py live --full-replay --output ../rechecked
+python3 automation/compare.py site ../rechecked > ../comparison.json
+```
+
+A full replay holds the published revisions fixed and bypasses the normal 3,200-project batch limit. The same local concurrency limit applies. Allow several hours and keep the host awake. If discovery has moved since measurement, cards keep their measured commit links.
+
+### Blood 0.0.28 replay
+
+The 30 December 2026 run used the worker, Blood CLI and reporting code at [8cbb4d2](https://github.com/samansalari/blood-canary/tree/8cbb4d2). A local driver saved per-project checkpoints, used four concurrent workers and evaluated the fixed 100 before replaying all 3,753 published commits. The regular manager defaults to two concurrent workers. The Docker host was macOS ARM64 with Linux x86-64 emulation. The compiler limit was 420 seconds per check.
+
+The [attempt log](../site/attempts.json) lists the measured results for each repeated project. Transient errors had a serial retry. Targeted checks also covered two unavailable archives and an unreadable source diagnostic. We selected an entire retry only if it reduced unknowns across cold, original and trial combined. Ties kept the first attempt. The shared columns used identical release digests. The previous historical run used a different host, so the paired comparison includes infrastructure effects.
+
+- The exact commit of `librelifecode/av1enc` was available in [TheCoderMage/av1enc](https://github.com/TheCoderMage/av1enc/commit/c7e423c1fd5f4ed3b44295058353561f9d926a96). The original name remains the cohort key.
+- For `Perquiro/drawblood3d`, the cached source archive's Git commit header matched the requested SHA. The attempt log records its SHA-256.
+- `LoserDenji/blood-racer`, `nntechnn/discord_rpc`, `santhosh-mw/grave-shift` and `xorwyrm/draconisplusplus-blood` returned 404. The worker produced no compiler verdict. These 12 cells per view retain the existing `worker-error` category. The live metadata names the missing sources.
+- `aintoniodev/teseo-blood` reached the time limit for each compiler twice, including a retry without other concurrent projects.
+
+The [comparison](../site/comparison.json) separates the earlier and current three-release windows from the matched two-release subset. Use the two matched versions for before/after estimates. Use the 0.0.28 column to check a particular project's compatibility.
 
 ## Trigger and scope
 

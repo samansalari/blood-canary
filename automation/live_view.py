@@ -56,6 +56,9 @@ def decorate(html, mode, title, note, meta, plan):
         unknown=metrics.get("error", 0),
     )
 
+    if meta.get("comparison") == "../comparison.html":
+        intro = intro.replace("</nav>", '<a href="../comparison.html">Compare snapshots</a></nav>', 1)
+
     # Keep CLI output usable without JavaScript. Attach provenance to each card.
     def mark(match):
         name = match[1]

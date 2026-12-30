@@ -145,7 +145,7 @@ def run(args):
         os.environ["RESUME_LIVE"] = str(args.resume).lower()
         os.environ["REPLAY_LIVE"] = str(args.replay).lower()
         os.environ["REFRESH_MANIFESTS"] = str(args.refresh_manifests).lower()
-        if not live.prepare():
+        if not live.prepare(full_replay=args.full_replay):
             print("No outstanding work")
             return
         plan = live.load(live.PLAN)
@@ -169,7 +169,7 @@ def main():
     pinned.add_argument("--force", action="store_true")
     rolling = commands.add_parser("live")
     mode = rolling.add_mutually_exclusive_group()
-    for flag in ("resume", "replay", "refresh-manifests", "drain"):
+    for flag in ("resume", "replay", "full-replay", "refresh-manifests", "drain"):
         mode.add_argument("--" + flag, action="store_true")
     for target in (pinned, rolling, commands.add_parser("dashboard")):
         target.add_argument("--output", required=True, type=Path)

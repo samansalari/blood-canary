@@ -375,7 +375,7 @@ def fingerprints(projects, versions):
     return {name: digest(name, entry) for name, entry in projects.items()}
 
 
-def select(index, latest, old, versions, replay=False):
+def select(index, latest, old, versions, replay=False, *, full_replay=False):
     projects = index["projects"]
     keys = fingerprints(projects, versions)
     prior = (latest or {}).get("inputs", {})
@@ -409,18 +409,18 @@ def select(index, latest, old, versions, replay=False):
                 r["verdict"] != "error" for mode in MODES for r in old[mode].get(n, {}).get("rows", [])
             )
         )
-    chosen = names[:BATCH]
+    chosen = names if replay and full_replay else names[:BATCH]
     reasons = {**queue, **retry}
     return dict(
         pending={n: projects[n]["sha"] for n in chosen},
         inputs=keys,
-        backlog=names[BATCH:],
+        backlog=names[len(chosen):],
         retried=sorted(((retried & projects.keys()) - set(chosen)) | (set(retry) & set(chosen))),
         reasons={n: reasons[n] for n in chosen},
     )
 
 
-def prepare():
+def prepare(*, full_replay=False):
     benchmark = json.loads(Path("site/latest.json").read_text())
     latest = load(ROOT / "latest.json")
     queued = (
@@ -441,7 +441,7 @@ def prepare():
     versions = toolchains(benchmark)
     previous = load(ROOT / "index.json") or {}
     old = {mode: published(latest, mode) for mode in MODES}
-    replay = os.getenv("REPLAY_LIVE") == "true"
+    replay = full_replay or os.getenv("REPLAY_LIVE") == "true"
     plan = dict(versions=versions)
     resume = os.getenv("RESUME_LIVE") == "true"
     # Drain work against the same cohort. A new release or an incomplete tree
@@ -463,7 +463,7 @@ def prepare():
         index = previous
         plan["replay_of"] = latest["run"]
         selected = {"projects": {n: dict(sha=s) for n, s in latest["commits"].items()}}
-        plan.update(select(selected, latest, old, versions, True))
+        plan.update(select(selected, latest, old, versions, True, full_replay=full_replay))
     else:
         if resume:
             index = previous
