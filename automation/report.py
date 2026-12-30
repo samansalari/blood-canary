@@ -9,7 +9,7 @@ import subprocess
 from scan import sources, SHARDS
 
 MODES = ('cold', 'original', 'trial')
-STATES = {'unchanged','refreshed','resolution-failed'}
+STATES = {'unchanged','refreshed','resolution-failed','restored','restored-refreshed','restored-blocked'}
 SITE = Path('site')
 
 
@@ -45,15 +45,17 @@ def report(name, versions, cells, mode):
         if cell:
             if cell['state'] not in STATES:
                 raise ValueError('bad state')
-            if mode=='trial' and cell['state']=='refreshed':
+            if mode=='trial' and cell['state'] in ('refreshed','restored-refreshed'):
                 row['evidence']='Lock regenerated for this compiler. '+row['evidence']
-            if mode=='trial' and cell['state']=='resolution-failed':
+            if mode=='trial' and cell['state'].startswith('restored'):
+                row['evidence']='Pinned workspace inputs staged. '+row['evidence']
+            if mode=='trial' and cell['state'] in ('resolution-failed','restored-blocked'):
                 reason = cell.get('resolution')
                 if reason in ('official-package-missing','mirror-missing') and row['verdict']=='error':
                     row['category']=reason
                     row['evidence']='Upgrade blocked. See the original view for the shipped lock result.'
                 else:
-                    row['evidence']='Dependency resolution failed. Original result retained.'
+                    row['evidence']+=' Dependency resolution failed. Previous result retained.'
         rows.append(row)
     results=[r['verdict'] for r in rows]
     return dict(schema=1, project=name, rows=rows,

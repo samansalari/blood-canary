@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import members
 
 ROOT = Path('/job')
 
@@ -72,7 +73,17 @@ def _measure(version):
     original = lock_id(project)
     baseline = check(project, binary, env)
     shipped = baseline
-    if baseline['verdict'] == 'error' and baseline['category'] not in ('missing-member','toolchain','timeout','manifest-flags'):
+    restore = env.get('RESTORE') if baseline['category']=='missing-member' else None
+    if restore:
+        # Only a disposable trial copy may contain staged inputs.
+        try:
+            shutil.copytree(ROOT/'inputs/pkg', project/('vendor' if restore=='blade' else 'pkg'))
+            if restore=='blade':
+                members.prepare_blade(project)
+        except (OSError,ValueError,subprocess.SubprocessError):
+            return dict(cold=baseline, original=baseline, trial=baseline, state='resolution-failed',
+                        before=original, after=lock_id(project))
+    if restore or (baseline['verdict'] == 'error' and baseline['category'] in ('lock-pin','offline-cache','dependency','unclassified')):
         seed(Path(env['BLOOD_PKG_CACHE']), env['BLOOD_PKG_OFFICIAL_REPO'])
     else:
         return dict(cold=baseline, original=baseline, trial=baseline, state='unchanged',
@@ -81,18 +92,19 @@ def _measure(version):
         run([binary, 'pkg', 'fetch', '--offline'], project, env)
         if lock_id(project) != original:
             raise ValueError('fetch changed original lock')
-        shipped = check(project, binary, env)
-    trial = shipped
-    state = 'unchanged'
+        if not restore:
+            shipped = check(project, binary, env)
+    trial = check(project, binary, env) if restore else shipped
+    state = 'restored' if restore else 'unchanged'
     reason = None
-    if shipped['verdict'] == 'error' and shipped['category'] not in ('missing-member','toolchain','timeout'):
+    if trial['verdict'] == 'error' and trial['category'] in ('lock-pin','offline-cache','dependency','unclassified'):
         command = 'update' if original else 'lock'
         result = run([binary, 'pkg', command, '--offline'], project, env)
         if result.returncode == 0:
-            state = 'refreshed'
+            state = 'restored-refreshed' if restore else 'refreshed'
             trial = check(project, binary, env)
         else:
-            state = 'resolution-failed'
+            state = 'restored-blocked' if restore else 'resolution-failed'
             # Retain a bounded reason, never third-party diagnostic text.
             detail = (result.stderr or '') + (result.stdout or '')
             if "official package '" in detail and 'not found in workspace.blood of fetched repository' in detail:
@@ -106,6 +118,8 @@ def _measure(version):
 
 if __name__ == '__main__':
     unpack('/source.tgz', ROOT / 'src')
+    if os.environ.get('RESTORE'):
+        unpack('/members.tgz', ROOT / 'inputs')
     for version in sys.argv[1:]:
         try:
             print(json.dumps(measure(version)), flush=True)

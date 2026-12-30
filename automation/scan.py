@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import members
 
 UPSTREAM = 'https://github.com/anomalyco/blood'
 PIN = '0.0.26'
@@ -109,6 +110,11 @@ def worker(tools, repo, commit, versions):
         directory = Path(t)/'mirrors'
         directory.mkdir()
         mirrors(directory, repo, tools)
+        inputs = []
+        if (repo,commit) in members.RECIPES:
+            members.stage((repo,commit),Path(t))
+            inputs = ['-v',f'{t}/members.tgz:/members.tgz:ro',
+                      '-e','RESTORE='+('blade' if (repo,commit)==members.BLADE else 'scar')]
         cmd = ['docker','run','--rm','--name',name,'--network=none','--read-only',
                '--user=1001:1001','--cap-drop=ALL','--security-opt=no-new-privileges',
                '--pids-limit=256','--memory=6g','--cpus=2','--tmpfs=/job:rw,mode=1777,size=4g',
@@ -116,7 +122,8 @@ def worker(tools, repo, commit, versions):
                '-v',f'{directory}:/mirrors:ro',
                '-v',f'{tools}:/tools:ro','-v',f'{archive}:/source.tgz:ro',
                '-v',f'{Path("automation/worker.py").resolve()}:/worker.py:ro',
-               IMAGE,'python','-B','/worker.py',*versions]
+               '-v',f'{Path("automation/members.py").resolve()}:/members.py:ro',
+               *inputs,IMAGE,'python','-B','/worker.py',*versions]
         try:
             p = subprocess.run(cmd,timeout=1500,capture_output=True,text=True,check=True)
             cells = [json.loads(line) for line in p.stdout.splitlines()]
