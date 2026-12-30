@@ -12,6 +12,7 @@ adonm/blood-font-raster	https://github.com/adonm/blood-woff.git	0f4c93d0d274ec03
 adonm/vixen	https://github.com/adonm/blood-woff.git	0f4c93d0d274ec03a1943d55e62f4fc19e95e441	refs/tags/v0.1.2
 adonm/duckblood	https://github.com/adonm/blood-xlsx.git	5b662a9e6a88427508e52405c3d68e1e5cc6ef30	-
 baronunread/blood-oath	https://github.com/ericfode/blood-passkey.git	eb1194db63c35273033510c5f1fd85fe0213f97f	-
+infinitytmbots/mongo.blood	https://github.com/infinitytmbots/bson.blood	50af60159d60721acb91f50c827646e07168bcb4	refs/tags/v0.1.4
 infinitytmbots/mongo.blood	https://github.com/infinitytmbots/bson.blood	729782e124a14ab64ab261182d9937ef1f813f7a	refs/tags/v0.1.3
 lassenordahl/blood-earcut	https://github.com/lassenordahl/bloodvh.git	5a23c49ce6ee5e8c046c6ef3f364fcb9585198c7	-
 oieduardorabelo/openrouter-blood-sdk	https://github.com/oieduardorabelo/blood-dotenv.git	fc67135cd48518bfbfc69ea36057dbd7af5d384e	refs/tags/v0.0.5
@@ -21,3 +22,5 @@ ryuzcorp/blade	https://github.com/ryuzcorp/bless.git	8b02d6ed6e07d6123ffa57f1ffe
 ryuzcorp/blade	https://github.com/ryuzcorp/bless.git	8b02d6ed6e07d6123ffa57f1ffe55e1688119848	refs/tags/v0.1.0-beta.8
 ryuzcorp/blade	https://github.com/ryuzcorp/bxum.git	8a949dfa3b53789d475d22d23772c3fee20b2c27	refs/tags/v0.7.0
 adonm/vixen	https://github.com/stevepryde/thirtyfour-blood.git	1dfc76dd434f88493fbb73e26fd11e983d04e73b	-
+adonm/blood-font-raster	https://knot1.tangled.sh/did:plc:uvswugzpidf7go6hapeyoqgn	ae37ad24cc92e8dc81012828b6f8009e7d03afa7	-
+adonm/vixen	https://knot1.tangled.sh/did:plc:uvswugzpidf7go6hapeyoqgn	ae37ad24cc92e8dc81012828b6f8009e7d03afa7	-

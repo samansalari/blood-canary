@@ -1,0 +1,34 @@
+name: Replay pinned projects
+on:
+  workflow_dispatch:
+    inputs:
+      projects:
+        default: unknown
+        description: Comma-separated pinned projects, or "unknown" for every project the published upgrade trial left without a verdict
+  push:
+    branches: ['replay/**']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run the selected projects on the published compilers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECTS: ${{ inputs.projects || 'unknown' }}
+        run: |
+          set -eo pipefail
+          gh api --paginate 'repos/anomalyco/blood/releases?per_page=100' --slurp | jq 'add' > "$RUNNER_TEMP/releases.json"
+          GH_TOKEN= python3 automation/scan.py replay "$PROJECTS" < "$RUNNER_TEMP/releases.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: replay-${{ github.run_id }}
+          path: replay.json
+          retention-days: 30
+          if-no-files-found: error
