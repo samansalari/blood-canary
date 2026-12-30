@@ -1,4 +1,10 @@
 import unittest
+import hashlib
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+from subprocess import CompletedProcess
+import worker
 from scan import plan, PIN, BUILDER
 from report import clean, report, stats
 
@@ -7,6 +13,31 @@ def release(number):
     v='0.0.'+str(number)
     return dict(tag_name='v'+v, draft=False, prerelease=False, assets=[
         dict(name='blood-'+v+'-linux-x86_64.tar.gz', digest='sha256:'+BUILDER)])
+
+
+class LockProvenance(unittest.TestCase):
+    def test_measure_records_actual_lock_before_cleanup(self):
+        blocked = {'verdict': 'error', 'category': 'lock-pin'}
+        accepted = {'verdict': 'pass', 'category': 'none'}
+
+        def resolve(args, project, env):
+            if args[-1] == 'update':
+                (project / 'package.lock').write_bytes(b'updated')
+            return CompletedProcess(args, 0)
+
+        for outcomes, expected in [([accepted], b'original'),
+                                   ([blocked, blocked, accepted], b'updated')]:
+            with self.subTest(expected=expected), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / 'src').mkdir()
+                lock = root / 'src/package.lock'
+                lock.write_bytes(b'original')
+                with patch.object(worker, 'ROOT', root), patch.object(worker, 'check', side_effect=outcomes), patch.object(worker, 'run', side_effect=resolve):
+                    cell = worker.measure(PIN)
+                self.assertEqual(cell['before'], hashlib.sha256(b'original').hexdigest())
+                self.assertEqual(cell['after'], hashlib.sha256(expected).hexdigest())
+                self.assertEqual(lock.read_bytes(), b'original')
+                self.assertFalse((root / PIN).exists())
 
 
 class Scan(unittest.TestCase):
@@ -42,10 +73,7 @@ class Scan(unittest.TestCase):
             report('a',[PIN],[],'trial')
 
     def test_history_and_coverage(self):
-        from unittest.mock import patch
-        import tempfile
         import json
-        from pathlib import Path
         from report import consolidate
         cohort={str(i):'sha' for i in range(12)}
         raw=dict(version=PIN,verdict='pass',category='none',elapsed_ms=1,evidence='')

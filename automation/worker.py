@@ -50,7 +50,7 @@ def measure(version):
     shutil.copytree(ROOT / 'src', project)
     binary = '/tools/' + version + '/blood'
     env = dict(os.environ, BLOOD_TOOLCHAIN='local', BLOOD_TOOLCHAIN_AUTO='0',
-               BLOOD_PKG_CACHE='/job/cache-' + version, GIT_ALLOW_PROTOCOL='file',
+               BLOOD_PKG_CACHE=str(ROOT / ('cache-' + version)), GIT_ALLOW_PROTOCOL='file',
                BLOOD_PKG_OFFICIAL_REPO='/tools/' + version + '/upstream.git')
     original = lock_id(project)
     baseline = check(project, binary, env)
@@ -70,10 +70,11 @@ def measure(version):
             trial = check(project, binary, env)
         else:
             state = 'resolution-failed'
+    final_lock = lock_id(project)
     shutil.rmtree(project)
     shutil.rmtree(env["BLOOD_PKG_CACHE"], ignore_errors=True)
     return dict(cold=baseline, original=shipped, trial=trial, state=state,
-                before=original, after=lock_id(project))
+                before=original, after=final_lock)
 
 
 if __name__ == '__main__':
