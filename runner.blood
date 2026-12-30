@@ -5,7 +5,7 @@ namespace blood_canary
 priv fn budget_ns(raw: Option<str>) -> u64 {
     let seconds: u64 = 60
     if raw is .Some(text) {
-        let n = std.num.parse_u64(text.trim()) catch { std.Malformed { .. } => 0, std.Overflow { .. } => 0 }
+        let n = std.num.parse_u64(text.trim()) catch { std.Malformed => 0, std.Overflow => 0 }
         if n >= 10 && n <= 1800 { seconds = n }
     }
     seconds * 1000000000
@@ -46,9 +46,8 @@ priv fn version_of(dir: str, bin: str, db: str) -> str needs { std.sys.Process }
 }
 
 /// A check the host stopped says nothing about the source. Keep the compiler identity and name the limit.
-priv fn stopped(seen: Row, kind: str, ms: u64) -> Row {
-    let why = if kind == "timeout" { "Check exceeded its time budget" } else { "Compiler stopped by a signal" }
-    Row { compiler: seen.compiler.clone(), version: seen.version.clone(), verdict: "error", category: kind.clone(), evidence: why, elapsed_ms: ms }
+priv fn stopped(bin: str, ver: str, kind: str, ms: u64, why: str) -> Row {
+    Row { compiler: bin.clone(), version: ver.clone(), verdict: "error", category: kind.clone(), evidence: why.clone(), elapsed_ms: ms }
 }
 
 priv fn probe(dir: str, bin: str, db: str, ns: u64) -> Row needs { std.sys.Process } fails { std.sys.IoError } {
@@ -56,16 +55,17 @@ priv fn probe(dir: str, bin: str, db: str, ns: u64) -> Row needs { std.sys.Proce
     if ver.is_empty() {
         return Row { compiler: bin.clone(), version: "unknown", verdict: "error", category: "toolchain", evidence: "Cannot identify compiler", elapsed_ms: 0 }
     }
-    let seen = Row { compiler: bin.clone(), version: ver.clone(), verdict: "error", category: "", evidence: "", elapsed_ms: 0 }
     // A blown run budget arrives as IoError(TimedOut) and the child's output is gone.
     let out = invoke_within(dir, bin, db, ["--json","check"], ns) catch {
         std.sys.IoError { kind, path } => {
-            if kind == std.sys.IoKind.TimedOut { return stopped(seen, "timeout", ns / 1000000) }
+            if kind == std.sys.IoKind.TimedOut { return stopped(bin, ver, "timeout", ns / 1000000, "Check exceeded its time budget") }
             fail std.sys.io(kind, path)
         },
     }
-    if out.timed_out { return stopped(seen, "timeout", out.elapsed_ms) }
-    if out.status is .Signal { .. } { return stopped(seen, "resource", out.elapsed_ms) }
+    if out.timed_out { return stopped(bin, ver, "timeout", out.elapsed_ms, "Check exceeded its time budget") }
+    if out.status is .Signal { number } {
+        return stopped(bin, ver, "resource", out.elapsed_ms, "Compiler stopped by signal ${number.to_u64()}")
+    }
     let (v, k, msg) = inspect_result(out.stdout, success(out))
     let detail = if v == "error" && !out.stderr.is_empty() { out.stderr.clone() } else { msg.clone() }
     Row { compiler: bin.clone(), version: ver, verdict: v, category: k, evidence: detail, elapsed_ms: out.elapsed_ms }
@@ -82,10 +82,8 @@ test "check budget accepts bounded whole seconds only" {
 }
 
 test "a stopped check keeps the compiler identity and stays unknown" {
-    let seen = Row { compiler: "/b/blood", version: "0.0.26", verdict: "error", category: "", evidence: "", elapsed_ms: 0 }
-    let row = stopped(seen, "timeout", 60000)
+    let row = stopped("/b/blood", "0.0.26", "timeout", 60000, "Check exceeded its time budget")
     assert row.version == "0.0.26"
-    assert stopped(seen, "resource", 1).evidence.contains("signal")
     assert row.verdict == "error"
     assert row.category == "timeout"
 }

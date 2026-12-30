@@ -1,12 +1,28 @@
-# Blood Canary
+<p align="center">
+  <img src="assets/blood-canary.png" width="100%" alt="An engraved yellow canary. One red pixel has fallen from its tail.">
+</p>
 
-[![CI](https://github.com/samansalari/blood-canary/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/samansalari/blood-canary/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/samansalari/blood-canary)](https://github.com/samansalari/blood-canary/releases/latest)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<h1 align="center">Blood Canary</h1>
+<p align="center"><strong>Catch breaking changes early.</strong><br>
+Check one revision against several <a href="https://github.com/anomalyco/blood">Blood</a> compilers and see exactly where acceptance changes.</p>
 
-Blood Canary runs `blood check` against the same checkout with multiple [Blood](https://github.com/anomalyco/blood) compilers. It reports where acceptance changed, shows the first diagnostic and previews migrations before you touch your source.
+<p align="center">
+  <a href="https://samansalari.github.io/blood-canary/"><b>Pinned benchmark</b></a> &nbsp; · &nbsp;
+  <a href="https://samansalari.github.io/blood-canary/trial.html"><b>Upgrade trial</b></a> &nbsp; · &nbsp;
+  <a href="https://samansalari.github.io/blood-canary/live/"><b>Live index</b></a>
+</p>
 
-[Explore the compatibility matrix](https://samansalari.github.io/blood-canary/) · [Download v1.0.0](https://github.com/samansalari/blood-canary/releases/tag/v1.0.0) · [GitHub Action](#github-action) · [MCP](#agent-integration)
+<p align="center">
+  <a href="https://github.com/samansalari/blood-canary/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/samansalari/blood-canary/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/samansalari/blood-canary/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/samansalari/blood-canary?color=F5D547&amp;labelColor=191918"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-E9E5DA?labelColor=191918"></a>
+</p>
+
+[Install](#install) · [Commands](#commands) · [CI](#github-action) · [MCP](#agent-integration) · [LLM guide](llms.txt) · [Methodology](docs/AUTOMATION.md)
+
+## One name changed
+
+A library uses `std.sys.FileAdvice`. Will the next compiler accept it? Canary runs the same check on each toolchain and shows the first diagnostic at the release boundary.
 
 ```console
 $ ./canary check ./probe "$OLD" "$NEW"
@@ -44,10 +60,10 @@ export NEW=/absolute/path/to/0.0.26/blood
 ./canary check /path/to/project "$OLD" "$NEW"
 ```
 
-### Build from source
+### Build from source on main
 
 ```sh
-git clone --branch v1.0.0 https://github.com/samansalari/blood-canary.git
+git clone https://github.com/samansalari/blood-canary.git
 cd blood-canary
 "$NEW" build -o canary
 ./canary check . "$OLD" "$NEW"
@@ -64,17 +80,25 @@ sh tests/smoke.sh "$OLD" "$NEW"
 
 A **regression** means a pass followed by a rejection in the order supplied. It can reflect an intentional compiler change. Canary labels a pair **inconclusive** if either check could not complete. An unknown takes precedence over a rejection in the aggregate exit code. A process or I/O failure may leave an incomplete output stream.
 
-## Initial field results · macOS, December 2026
+## Three views of compatibility
 
-In a [sample of 100 repositories](docs/FIELD-REPORT.md), 33 produced conclusive results across all three releases. Four passed on 0.0.25 and were rejected on 0.0.26. All four transitions repeated in fresh stores. Of the 196 inconclusive cells, 146 involved a lock reference for another toolchain. The sample cannot establish an ecosystem-wide failure rate.
+| Question | Data | How to interpret it |
+| --- | --- | --- |
+| Did a compiler change affect the same source? | [Pinned benchmark](https://samansalari.github.io/blood-canary/) · 100 revisions × 3 compilers | Uses the original lock. Compare adjacent columns. |
+| Could a dependency refresh unblock it? | [Upgrade trial](https://samansalari.github.io/blood-canary/trial.html) · same 300 cells | Retry in a disposable copy with a refreshed lock or [reviewed workspace inputs](docs/AUTOMATION.md#reviewed-workspace-inputs). |
+| What are people building now? | [Live index](https://samansalari.github.io/blood-canary/live/) · 16 recent projects × 3 compilers | A rotating sample of public projects tagged `blood-lang`. Compare columns within a run. |
 
-| Blood | Pass | Rejected | Inconclusive |
-| --- | ---: | ---: | ---: |
-| 0.0.24 | 32 | 1 | 67 |
-| 0.0.25 | 36 | 1 | 63 |
-| 0.0.26 | 29 | 5 | 66 |
+The live sample can overlap the benchmark. Adding the two totals would double-count projects. A missing dependency, an incomplete checkout or a worker failure leaves a question open.
 
-[Raw JSONL](https://samansalari.github.io/blood-canary/history/2026-12-29.jsonl) · [Pinned commits](https://samansalari.github.io/blood-canary/sources.tsv) · [Snapshot metadata](https://samansalari.github.io/blood-canary/latest.json)
+[Benchmark JSON](https://samansalari.github.io/blood-canary/latest.json) · [Pinned SHAs](site/sources.tsv) · [Live JSON](https://samansalari.github.io/blood-canary/live/latest.json) · [Original macOS study](docs/FIELD-REPORT.md)
+
+### Read the latest results from a terminal
+
+```sh
+base=https://samansalari.github.io/blood-canary
+curl -fsSL "$base/latest.json" | jq '{versions, run, trial: .metrics.trial}'
+curl -fsSL "$base/live/latest.json" | jq '{versions, run, repositories, metrics}'
+```
 
 ## Commands
 
@@ -144,6 +168,20 @@ Every hour GitHub Actions checks for new stable Blood releases with verified Lin
 
 ## Agent integration
 
+Start with [llms.txt](llms.txt) for a compact map of the CLI, public data and comparison rules. [AGENTS.md](AGENTS.md) covers changes to this repository.
+
+For automation, capture the command status even on rejection. Verify the JSON before using it. This example retains the scan status for the caller.
+
+```sh
+status=0
+./canary json . "$OLD" "$NEW" > report.json || status=$?
+jq -e --argjson code "$status" '(.schema == 1) and (.rows | length == 2) and (.exit_code == $code)' report.json >/dev/null || exit 2
+jq '.rows[] | {version, verdict, category}' report.json
+exit "$status"
+```
+
+### Read-only MCP server
+
 Save a single report with `./canary json . "$OLD" "$NEW" > report.json`. Configure an MCP client with the following entry, using absolute paths.
 
 ```json
@@ -162,13 +200,13 @@ The experimental stdio adapter supports protocol 2025-06-18 and the zero-argumen
 ## Architecture and limits
 
 - main.blood owns discovery, ordered comparisons, rendering, batch scheduling and cleanup.
-- runner.blood launches argv-based child processes with a 60 second timeout per invocation.
+- runner.blood launches argv-based child processes with a 60 second default timeout. On main, set `CANARY_TIMEOUT` to 10–1800 seconds for checks. Hosted workers allow 420 seconds per check.
 - diagnostics.blood maps evidence to verdicts and adjacent transitions.
 - mcp.blood handles newline-delimited JSON-RPC with a 1 MiB request limit.
 
 Batch execution streams one line per project in sorted order. Two compilers can run concurrently through structured tasks. Identical adjacent paths run sequentially. Peak disk use in temporary mode depends on the largest project. The persistent cache is unbounded. Reports, directory listings and child output are held in memory. Use separate parent directories and independent workers for parallel CI shards.
 
-Analysis, migration and publishing live in analysis.blood, migration.blood and publish.blood. All application logic is Blood. Shell scripts and YAML handle integration tests and CI.
+Analysis, migration and publishing live in analysis.blood, migration.blood and publish.blood. Blood implements the CLI and classifier. Python coordinates discovery, sandboxed workers and report validation. Shell and YAML handle integration tests and CI.
 
 ## Verification
 
@@ -180,7 +218,7 @@ Analysis, migration and publishing live in analysis.blood, migration.blood and p
 sh tests/smoke.sh "$OLD" "$NEW"
 ./canary dashboard site/history/2026-12-29.jsonl > rebuilt.html
 grep -q "All 100" rebuilt.html
-python3 automation/test_scan.py
+python3 -m unittest discover -s automation
 ```
 
 Tested on macOS ARM64. The initial survey included 0.0.24 through 0.0.26. The build and smoke suite target 0.0.25 and 0.0.26. GitHub Actions exercises the build, smoke suite and composite action on Ubuntu 24.04 x86-64. Requires /usr/bin/env. Windows is unsupported. This CLI does not operate a hosted registry or submit automatic PRs.

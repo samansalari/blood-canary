@@ -3,6 +3,9 @@ namespace blood_canary
 priv fn advice(kind: str) -> str {
     match kind {
         "service-wiring" => "Check the entry declaration and the service provider at the program root.",
+        "official-package-missing" => "Check whether this release still lists the dependency in its official workspace.",
+        "mirror-missing" => "Check the reviewed mirror list for the required repository, tag and commit.",
+        "manifest-flags" => "Review ld_flags in the package manifest against the target compiler rules.",
         "missing-member" => "Inspect workspace members and any submodules missing from this snapshot.",
         "api-rename" => "Preview the target compiler rewrite, inspect the diff, then check and test a disposable copy.",
         "visibility" => "Replace private field reads with a public accessor from the owning package.",
@@ -11,9 +14,9 @@ priv fn advice(kind: str) -> str {
         "offline-cache" => "Fetch verified, locked dependencies for this compiler in a trusted environment and repeat.",
         "dependency" => "Inspect the manifest, grants and lockfile before interpreting compatibility.",
         "toolchain" => "Confirm the compiler path and project toolchain requirement.",
-        "manifest-policy" => "The compiler refused a link path or flag in a package manifest. Keep link inputs inside the package.",
-        "timeout" => "The check ran out of time. Raise CANARY_TIMEOUT or use a faster machine before judging the source.",
-        "resource" => "The host stopped the compiler. Check memory and scratch space, then repeat.",
+        "timeout" => "Check the time budget. Increase CANARY_TIMEOUT for a large checkout.",
+        "resource" => "Inspect the worker signal and resource limits before retrying.",
+        "dot-call" => "Check method lookup and receiver types against the target release.",
         "none" => "Check passed. Run the project's own tests separately.",
         _ => "Reproduce the first diagnostic with the same toolchain and a clean checkout.",
     }

@@ -65,6 +65,10 @@ rc=0
 test "$rc" = 1
 grep -q 'unresolved-symbol' "$tmp/changed"
 echo 'PASS dashboard, badge, plan, migration, diff and cache invalidation'
+
+# Known cache directory from Blood 0.0.25, independent of the implementation.
+test "$(./canary mirror-key https://github.com/adonm/blood-data.git)" = 73b6e65035ae984377f9e3f5be458c2f0fd01bed0c1e4a98dce1cf5935d9db2a
+echo "PASS native mirror key"
 # A stand-in compiler: identifies itself, then stalls or is killed during the check.
 cat > "$tmp/stall" <<'FAKE'
 #!/bin/sh
@@ -88,5 +92,5 @@ printf 'namespace linker\n\npub fn one() -> u64 { 1 }\n' > "$tmp/linker/linker.b
 rc=0
 ./canary json "$tmp/linker" "$old" "$new" > "$tmp/linker.json" || rc=$?
 test "$rc" = 1
-test "$(grep -o '"verdict":"fail","category":"manifest-policy"' "$tmp/linker.json" | wc -l)" -eq 2
+test "$(grep -o '"verdict":"fail","category":"manifest-flags"' "$tmp/linker.json" | wc -l)" -eq 2
 echo 'PASS timeout, killed compiler and refused manifest keep identity and the right verdict'

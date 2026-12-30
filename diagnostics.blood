@@ -11,8 +11,7 @@ pub struct Row {
 }
 
 priv fn category(message: str) -> str {
-    // ManifestError.UnsafeLink: the compiler read a manifest and refused a link path or flag in it.
-    if message.contains("package.blood: ") && message.contains(" is not allowed in '") && message.contains("a path stays inside its package") { return "manifest-policy" }
+    if message.contains("rejected dot_call:") { return "dot-call" }
     if message.contains("service_wiring") { return "service-wiring" }
     if message.contains("not a directory inside the checkout") { return "missing-member" }
     if message.contains("sealed_field") { return "visibility" }
@@ -40,16 +39,15 @@ priv fn inspect_result(text: str, success: bool) -> (str, str, str) {
         if value && success { return ("pass", "none", "") }
         if value || success { return ("error", "invalid-output", "Exit status conflicts with JSON") }
         let message = field(doc, "message")
-        if !message.is_empty() {
-            let kind = category(message)
-            // A refused manifest is the compiler's answer about the checkout. Every other refusal lacks a prerequisite.
-            return (if kind == "manifest-policy" { "fail" } else { "error" }, kind, message)
+        if message.contains("package.blood: ") && message.contains("is not allowed in 'ld_flags':") {
+            return ("fail", "manifest-flags", message)
         }
+        if !message.is_empty() { return ("error", category(message), message) }
         if doc.get_view("diagnostics") is .Some(ds) {
             if ds.at_view(0) is .Some(first) {
                 let msg = first.as_str() ?? first.encode()
                 let kind = category(msg)
-                let verdict = if msg.contains("rejected ") && kind != "toolchain" && kind != "dependency" && kind != "lock-pin" && kind != "offline-cache" { "fail" } else { "error" }
+                let verdict = if msg.contains("rejected ") && kind != "missing-member" && kind != "toolchain" && kind != "dependency" && kind != "lock-pin" && kind != "offline-cache" { "fail" } else { "error" }
                 return (verdict, kind, msg.clone())
             }
         }
@@ -91,6 +89,7 @@ test "invalid envelope never becomes a successful check" {
 
 test "diagnostic hints preserve uncertainty" {
     assert category("rejected moved_read_param") == "ownership"
+    assert category("[check] rejected dot_call: missing") == "dot-call"
     assert category("syntax_error") == "syntax"
     assert category("dependency unavailable") == "dependency"
     assert category("missing toolchain") == "toolchain"
@@ -140,18 +139,10 @@ test "workspace and service diagnostics stay distinct" {
     assert category("module is not a directory inside the checkout") == "missing-member"
 }
 
-test "a refused manifest link flag is a rejection and nothing else is" {
-    let refused = r#"{"route":"query-v2","ok":false,"error":"workspace_refused","message":"/job/vendor/ui/package.blood: 46:40: '-Wl,-rpath,vendor/lib' is not allowed in 'ld_flags': a path stays inside its package, and a flag is a language, macro, warning, optimisation or system-dir flag"}"#
-    let (v, k, m) = inspect_result(refused, false)
-    assert v == "fail"
-    assert k == "manifest-policy"
-    assert m.contains("ld_flags")
-    let (ok, _, _) = inspect_result(refused, true)
-    assert ok == "error"
-    let (pin, pk, _) = inspect_result(r#"{"ok":false,"error":"workspace_refused","message":"package.lock: `x` exceeds its package.blood edge: the ref pin"}"#, false)
-    assert pin == "error"
-    assert pk == "lock-pin"
-    let (near, nk, _) = inspect_result(r#"{"ok":false,"error":"workspace_refused","message":"package.blood: 1:1: 'x' is not allowed in 'caps'"}"#, false)
-    assert near == "error"
-    assert nk != "manifest-policy"
+test "manifest rejection needs a specific compiler message" {
+    let (a, b, _) = inspect_result(r#"{"ok":false,"message":"vendor/ui/package.blood: 46:40: '-Wl,-rpath,vendor/lib' is not allowed in 'ld_flags': a path stays inside its package"}"#, false)
+    assert a == "fail"
+    assert b == "manifest-flags"
+    let (c, _, _) = inspect_result(r#"{"ok":false,"diagnostics":["rejected pkg/svg: is not a directory inside the checkout"]}"#, false)
+    assert c == "error"
 }

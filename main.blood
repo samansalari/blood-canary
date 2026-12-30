@@ -36,7 +36,8 @@ priv fn one(dir: str, bin: str, root: str, ns: u64) -> Row needs { std.sys.Proce
     }
 }
 
-priv fn matrix(dir: str, a: Vec<str>, root: str, ns: u64) -> Report needs { std.sys.Process, std.tasks.Tasks } {
+priv fn matrix(dir: str, a: Vec<str>, root: str) -> Report needs { std.sys.Process, std.sys.Env, std.tasks.Tasks } {
+    let ns = budget_ns(std.sys.Env.var_non_empty("CANARY_TIMEOUT"))
     let rows: Vec<Row> = []
     let changes: Vec<str> = []
     let code: u8 = 0
@@ -72,14 +73,14 @@ priv fn discover(dir: str) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoEr
     paths
 }
 
-priv fn batch(keep: bool, a: Vec<str>, root: str, ns: u64) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.tasks.Tasks } fails { std.sys.IoError } {
+priv fn batch(keep: bool, a: Vec<str>, root: str) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio, std.tasks.Tasks } fails { std.sys.IoError } {
     let paths = discover(a[1])?
     if paths.is_empty() { std.sys.Stdio.eprintln("No child manifests"); return 2 }
     let code: u8 = 0
     for i in 0..paths.len() {
         let store = "$root/${key(std.sys.Fs.resolve(paths[i])?)}"
         std.sys.Fs.make_dir_all(store)?
-        let report = matrix(paths[i], a, store, ns)
+        let report = matrix(paths[i], a, store)
         if !keep { std.sys.Fs.remove_tree(store)? }
         std.sys.Stdio.write_out("${std.json.encode(report)}\n")?
         if report.exit_code > code { code = report.exit_code }
@@ -87,10 +88,10 @@ priv fn batch(keep: bool, a: Vec<str>, root: str, ns: u64) -> u8 needs { std.sys
     code
 }
 
-priv fn dispatch(keep: bool, a: Vec<str>, root: str, ns: u64) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.tasks.Tasks } fails { std.sys.IoError } {
-    if a[0] == "migrate" { return migrate(a, root, ns)? }
+priv fn dispatch(keep: bool, a: Vec<str>, root: str) -> u8 needs { std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio, std.tasks.Tasks } fails { std.sys.IoError } {
+    if a[0] == "migrate" { return migrate(a, root)? }
     if a[0] == "diff" { return compare(a, root)? }
-    if a[0] == "scan" { return batch(keep, a, root, ns)? }
+    if a[0] == "scan" { return batch(keep, a, root)? }
     if a[0] == "preview" {
         let from = version_of(a[1], a[2], "$root/base")?
         let to = version_of(a[1], a[3], "$root/target")?
@@ -100,7 +101,7 @@ priv fn dispatch(keep: bool, a: Vec<str>, root: str, ns: u64) -> u8 needs { std.
         if !r.stderr.is_empty() { std.sys.Stdio.eprintln(r.stderr) }
         return if success(r) { 0 } else { 2 }
     }
-    let report = matrix(a[1], a, root, ns)
+    let report = matrix(a[1], a, root)
     let text = if a[0] == "json" { std.json.encode(report) } else { render(report) }
     std.sys.Stdio.write_out("$text\n")?
     report.exit_code
@@ -108,6 +109,11 @@ priv fn dispatch(keep: bool, a: Vec<str>, root: str, ns: u64) -> u8 needs { std.
 
 pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs, std.sys.Process } fails { std.sys.IoError } {
     let a = std.os.args()
+    if a.len() == 2 && a[0] == "mirror-key" {
+        let hash = std.hash.blake3_derive_key("blood.pkg.git-mirror.v1", a[1])
+        std.sys.Stdio.write_out("${std.enc.hex_str(hash)}\n")?
+        return 0
+    }
     if a.len() == 1 && a[0] == "--version" { std.sys.Stdio.write_out("blood-canary 1.0.0\n")?; return 0 }
     if a.len() == 0 || a[0] == "--help" {
         std.sys.Stdio.write_out("Blood Canary 1.0.0\ncanary check|json DIR /absolute/blood [MORE ...]\ncanary preview DIR OLD_BIN NEW_BIN\ncanary scan PARENT /absolute/blood [MORE ...]\ncanary discover DIR\ncanary mcp REPORT.json\ncanary dashboard|badge|plan REPORT\ncanary migrate DIR OLD_BIN NEW_BIN NEW_DIR\ncanary diff OLD_DIR NEW_DIR BIN\nCANARY_CACHE=/absolute/path enables persistent compiler stores.\nCANARY_TIMEOUT=SECONDS (10-1800, default 60) bounds each compiler check.\n")?
@@ -136,18 +142,16 @@ pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs, std.sys.Proc
         if !a[i].starts_with("/") { std.sys.Stdio.eprintln("Expected absolute compiler path"); return 2 }
     }
     if a[0] != "scan" && !manifest(a[1])? { std.sys.Stdio.eprintln("No Blood manifest at project root"); return 2 }
-    // Read once here: task workers cannot reach the environment.
-    let ns = budget_ns(std.sys.Env.var_non_empty("CANARY_TIMEOUT"))
     provide { std.tasks.PoolTasks } {
         if std.sys.Env.var_non_empty("CANARY_CACHE") is .Some(cache) {
             if !cache.starts_with("/") { std.sys.Stdio.eprintln("Cache must be absolute"); return 2 }
             let storage = "$cache/${key(std.sys.Fs.resolve(a[1])?)}"
             std.sys.Fs.make_dir_all(storage)?
-            return dispatch(true, a, storage, ns)?
+            return dispatch(true, a, storage)?
         }
         let root = "${std.sys.temp_dir()}/canary-${std.sys.Process.pid()}"
         std.sys.Fs.create_dir_mode(root, 448)?
-        let code = dispatch(false, a, root, ns) catch { _ => { std.sys.Stdio.eprintln("Operation failed"); 2 } }
+        let code = dispatch(false, a, root) catch { _ => { std.sys.Stdio.eprintln("Operation failed"); 2 } }
         std.sys.Fs.remove_tree(root)?
         code
     }
