@@ -1,0 +1,9 @@
+namespace repro
+
+pub fn main() {
+    let wrap: fn(str) -> str = { inner => "x" }
+    let own = ""
+    own.push("a")
+    let xs = [wrap(own)]
+    let _ = xs.len()
+}
