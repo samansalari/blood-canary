@@ -128,11 +128,11 @@ def worker(tools, repo, commit, versions):
             raise
 
 
-def shard(index, versions):
+def shard(index, versions, cohort=None, stride=SHARDS):
     tools = Path(tempfile.mkdtemp()).resolve()
     tools.chmod(0o755)
     prepare(tools, versions)
-    repos = list(sources().items())[index::SHARDS]
+    repos = list((sources() if cohort is None else cohort).items())[index::stride]
     def job(pair):
         repo,sha = pair
         for attempt in range(2):

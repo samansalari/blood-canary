@@ -1,0 +1,121 @@
+name: Live ecosystem index
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 3 * * *'
+  workflow_run:
+    workflows: [Blood release scan]
+    branches: [main]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: canary-pages
+  cancel-in-progress: false
+jobs:
+  detect:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-24.04
+    outputs:
+      versions: ${{ steps.plan.outputs.versions }}
+      cohort: ${{ steps.plan.outputs.cohort }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 automation/live.py prepare >> "$GITHUB_OUTPUT"
+  scan:
+    needs: detect
+    if: needs.detect.outputs.cohort != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check discovery snapshot
+        env:
+          COHORT: ${{ needs.detect.outputs.cohort }}
+          VERSIONS: ${{ needs.detect.outputs.versions }}
+        run: python3 automation/live.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: matrix-${{ matrix.part }}
+          path: part-*.json
+          retention-days: 1
+  render:
+    needs: [detect, scan]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: matrix-*
+          merge-multiple: true
+      - name: Validate and render live index
+        env:
+          COHORT: ${{ needs.detect.outputs.cohort }}
+          VERSIONS: ${{ needs.detect.outputs.versions }}
+        run: |
+          set -eu
+          mkdir "$RUNNER_TEMP/builder"
+          curl --retry 3 -fsSL https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-x86_64.tar.gz -o compiler.tgz
+          echo "48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6  compiler.tgz" | sha256sum -c -
+          tar -xzf compiler.tgz -C "$RUNNER_TEMP/builder"
+          "$RUNNER_TEMP/builder/blood" build -o canary
+          python3 automation/live.py render
+          cat site/live/latest.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/upload-artifact@v7
+        with:
+          name: public-snapshot
+          path: site/
+          retention-days: 7
+  publish:
+    needs: render
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+  record:
+    needs: publish
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@v8
+        with:
+          name: public-snapshot
+          path: site
+      - name: Save history only after deployment succeeds
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/live
+          git diff --cached --quiet && exit 0
+          git commit -m "Record live index from run $GITHUB_RUN_ID"
+          git push origin HEAD:main
