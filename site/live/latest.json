@@ -7617,5 +7617,6 @@
     "revision": 114,
     "retry": 2
   },
-  "retry_pending": 0
+  "retry_pending": 0,
+  "badges": "badge/{original,trial}/OWNER/REPOSITORY.svg"
 }
