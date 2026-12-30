@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import threading
 
 SCAR = ('OxFrancesco/blotion','0ceb18a1d53da0a4cc0bb6bebe21515fe48d23ac')
 BLADE = ('ryuzcorp/blade','f37fc78488e11eeb4e1d333d63848a1352f41073')
@@ -14,14 +15,53 @@ RECIPES = {
 PATCHES = '482c89215f7a8de37f17a6467c8fa2430d22c60d25b52f142a8982d949e42e08'
 
 
+def archive(sha, paths, folder, store=None):
+    """members.tgz with `paths` of the official repository at `sha`. False if a path is no package there."""
+    repo = (store or folder)/('official-'+sha)
+    if not repo.exists():
+        try:
+            subprocess.run(['git','init','--bare','-q','--template=',repo],check=True)
+            subprocess.run(['git','-C',repo,'fetch','--depth=1','-q',
+                            'https://github.com/anomalyco/blood.git',sha],check=True,timeout=180)
+        except subprocess.SubprocessError:
+            shutil.rmtree(repo,ignore_errors=True)  # never read an empty store as "no such package"
+            raise
+    for path in paths:
+        if subprocess.run(['git','-C',repo,'cat-file','-e',f'{sha}:{path}/package.blood'],
+                          capture_output=True).returncode:
+            return False
+    subprocess.run(['git','-C',repo,'archive','--format=tar.gz','--prefix=blood/',
+                    '-o',folder/'members.tgz',sha,*paths],check=True,timeout=60)
+    return True
+
+
 def stage(pair, folder):
     sha, packages = RECIPES[pair]
-    repo = folder/'official'
-    subprocess.run(['git','init','--bare','-q',repo],check=True)
-    subprocess.run(['git','-C',repo,'fetch','--depth=1','-q',
-                    'https://github.com/anomalyco/blood.git',sha],check=True,timeout=180)
-    subprocess.run(['git','-C',repo,'archive','--format=tar.gz','--prefix=blood/',
-                    '-o',folder/'members.tgz',sha,*['pkg/'+n for n in packages.split()]],check=True,timeout=60)
+    archive(sha,['pkg/'+n for n in packages.split()],folder)
+
+
+_official = threading.Lock()
+
+
+def official(sha, paths, folder, store):
+    """Stage absent members that are packages at the same paths in an official release."""
+    try:
+        with _official:  # one download of a release per shard
+            return 'staged' if archive(sha,paths,folder,store) else 'not-official-packages'
+    except subprocess.SubprocessError:
+        return 'unavailable'
+
+
+def restore_official(source, project):
+    """Copy staged members into a disposable checkout. Never replaces a file the project ships."""
+    for item in sorted(source.rglob('*')):
+        target = project/item.relative_to(source)
+        if item.is_dir():
+            target.mkdir(exist_ok=True)
+        elif target.exists():
+            raise ValueError('staged member overlaps the checkout')
+        else:
+            shutil.copyfile(item,target)
 
 
 def prepare_blade(project):

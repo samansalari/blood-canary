@@ -347,7 +347,10 @@ def toolchains(benchmark):
 
 # Change the epoch when the measurement contract (not the dashboard) changes.
 MEASUREMENT = "linux-x86_64/offline-v1"
-RETRY = {"worker-error", "resource", "timeout", "process", "invalid-output"}
+RETRY = {
+    "worker-error", "resource", "timeout", "process", "invalid-output",
+    "mirror-unavailable", "member-unavailable",
+}
 
 
 def fingerprints(projects, versions):
@@ -355,7 +358,7 @@ def fingerprints(projects, versions):
     for line in Path("automation/mirrors.tsv").read_text().splitlines():
         mirrors.setdefault(line.split()[0], []).append(line)
     # Hash the code that produces verdicts. Presentation-only changes need no workers.
-    files = [Path("automation") / f for f in ("worker.py", "scan.py", "report.py")]
+    files = [Path("automation") / f for f in ("worker.py", "scan.py", "report.py", "members.py")]
     files += sorted(p for p in Path(".").glob("*.blood") if p.name != "publish.blood")
     code = [(str(p), hashlib.sha256(p.read_bytes()).hexdigest()) for p in files]
     base = [MEASUREMENT, code, scan.BUILDER, scan.IMAGE, list(versions.items())]
@@ -633,6 +636,12 @@ def render():
         with (ROOT / "changes.jsonl").open("a") as log:
             log.writelines(json.dumps(dict(c, mode=mode), separators=(",", ":")) + "\n" for c in moved)
     (ROOT / "index.json").write_text(json.dumps(index, indent=1) + "\n")
+    # What each project was given. A reused row keeps the record of the run that measured it.
+    given = load(ROOT / "inputs.json") or {}
+    given = {n: v for n, v in given.items() if n not in plan["pending"]}
+    given.update(report.provenance({n: c for part in parts for n, c in part.items()}))
+    given = {n: given[n] for n in sorted(given) if n in index["projects"]}
+    (ROOT / "inputs.json").write_text(json.dumps(given, indent=1) + "\n")
     # The first keys are the contract of the earlier rolling sample: paths resolve relative to live/.
     meta = dict(
         schema=1,
@@ -654,6 +663,8 @@ def render():
         data="original.jsonl",
         trial=dict(metrics=report.stats(records["trial"]), data="trial.jsonl"),
         index="index.json",
+        provenance="inputs.json",
+        badges="badge/{original,trial}/OWNER/REPOSITORY.svg",
         changes="changes.jsonl",
         history="history.jsonl",
         discovery=dict(sources=index["sources"], candidates=index["candidates"], skipped=index["skipped"]),
@@ -703,8 +714,18 @@ def render():
             "refreshed lock. A pass here does not certify the shipped lock.",
         ),
     ):
-        html = subprocess.check_output(["./canary", "dashboard", ROOT / f"{mode}.jsonl"], text=True)
+        html = subprocess.check_output(
+            [
+                "./canary",
+                "dashboard",
+                ROOT / f"{mode}.jsonl",
+                f"{report.PAGES}/live/badge/{mode}",
+                f"{report.PAGES}/live/{filename}",
+            ],
+            text=True,
+        )
         (ROOT / filename).write_text(decorate(html, mode, title, note, meta, plan))
+    report.badges(ROOT)
     link_benchmark(ROOT.parent)
 
 

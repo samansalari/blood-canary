@@ -53,9 +53,15 @@ document.addEventListener('DOMContentLoaded',()=>{
    }
    box.querySelector('output').value=count+' of '+cards.length
  }
+ function reveal(){
+   const card=document.getElementById(decodeURIComponent(location.hash.slice(1)))
+   if(card&&card.matches('main details')){card.hidden=false;card.open=true;card.scrollIntoView()}
+ }
+ addEventListener('hashchange',reveal)
  box.hidden=false
  document.addEventListener('input',update)
  document.addEventListener('change',update)
  update()
+ reveal()
 })
 </script>

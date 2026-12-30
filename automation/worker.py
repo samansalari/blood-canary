@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -50,8 +51,25 @@ def seed(cache, official):
     # Blood's Git subprocess ignores caller Git config. Seed only reviewed objects.
     key = subprocess.check_output(['/tools/canary','mirror-key',official],text=True).strip()
     dest = cache / 'git'
-    shutil.copytree('/mirrors', dest)
-    shutil.copytree(official, dest / (key + '.git'))
+    shutil.copytree('/mirrors', dest, ignore=shutil.ignore_patterns('official.git'))
+    release = dest / (key + '.git')
+    shutil.copytree(official, release)
+    extra = Path('/mirrors/official.git')
+    if extra.is_dir():
+        # Official revisions a lock pins, added without replacing any release tag.
+        subprocess.run(['git','-c','safe.directory=*','-C',str(release),'fetch','-q','--update-shallow','--no-tags',
+                        str(extra),'refs/*:refs/*'],capture_output=True,timeout=120)
+
+
+def staged_rejection(row, project):
+    """Whether the first rejection is located in a staged member, so the project's files were not judged."""
+    text = row.get('evidence') or ''
+    # A source diagnostic says ` at FILE:LINE:COL`. A refused manifest starts with `FILE: LINE:COL: `.
+    found = re.search(r' at (\S+?\.blood):\d+:\d+', text) or re.match(r'(\S+?\.blood): \d+:\d+: ', text)
+    if row['verdict'] != 'fail' or not found:
+        return False
+    path = found[1].removeprefix(str(project) + '/')
+    return not path.startswith('/') and '..' not in path and (ROOT/'inputs'/path).is_file()
 
 
 def measure(version):
@@ -77,12 +95,15 @@ def _measure(version):
     if restore:
         # Only a disposable trial copy may contain staged inputs.
         try:
-            shutil.copytree(ROOT/'inputs/pkg', project/('vendor' if restore=='blade' else 'pkg'))
+            if restore=='official':
+                members.restore_official(ROOT/'inputs', project)
+            else:
+                shutil.copytree(ROOT/'inputs/pkg', project/('vendor' if restore=='blade' else 'pkg'))
             if restore=='blade':
                 members.prepare_blade(project)
         except (OSError,ValueError,subprocess.SubprocessError):
             return dict(cold=baseline, original=baseline, trial=baseline, state='resolution-failed',
-                        before=original, after=lock_id(project))
+                        before=original, after=lock_id(project), resolution='member-overlap')
     if restore or (baseline['verdict'] == 'error' and baseline['category'] in ('lock-pin','offline-cache','dependency','unclassified')):
         seed(Path(env['BLOOD_PKG_CACHE']), env['BLOOD_PKG_OFFICIAL_REPO'])
     else:
@@ -111,6 +132,12 @@ def _measure(version):
                 reason = 'official-package-missing'
             elif 'unavailable offline' in detail:
                 reason = 'mirror-missing'
+            elif 'authority approval required' in detail:
+                reason = 'authority-approval'
+            elif any(mark in detail for mark in ('package.blood: ','workspace.blood: ','external dependency ','external FFI dependency ')):
+                reason = 'manifest-refused'
+    if restore=='official' and staged_rejection(trial, project):
+        trial = dict(trial, verdict='error', category='member-rejected')
     final_lock = lock_id(project)
     return dict(cold=baseline, original=shipped, trial=trial, state=state,
                 before=original, after=final_lock, resolution=reason)
@@ -118,6 +145,9 @@ def _measure(version):
 
 if __name__ == '__main__':
     unpack('/source.tgz', ROOT / 'src')
+    if sys.argv[1:] == ['--inputs']:
+        print(run(['/tools/canary', 'inputs', str(ROOT / 'src')], ROOT, dict(os.environ), 30).stdout)
+        sys.exit()
     if os.environ.get('RESTORE'):
         unpack('/members.tgz', ROOT / 'inputs')
     for version in sys.argv[1:]:

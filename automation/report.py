@@ -11,6 +11,30 @@ from scan import sources, SHARDS
 MODES = ('cold', 'original', 'trial')
 STATES = {'unchanged','refreshed','resolution-failed','restored','restored-refreshed','restored-blocked'}
 SITE = Path('site')
+PAGES = 'https://samansalari.github.io/blood-canary'
+# Why a mirror or a workspace member was not supplied, as the published category of the row.
+MIRROR = {'host-not-allowed':'mirror-host','too-many':'mirror-limit','too-large':'mirror-limit',
+          'ref-moved':'mirror-ref-moved','unavailable':'mirror-unavailable','timeout':'mirror-unavailable'}
+MEMBER = {'no-toolchain-pin':'member-unpinned','not-official-packages':'member-not-official',
+          'patched-checkout':'member-patched','unsafe-member-path':'member-not-official',
+          'unavailable':'member-unavailable'}
+BLOCKED = ('official-package-missing','authority-approval','manifest-refused','member-overlap')
+
+
+def cause(cell, category):
+    """The precise blocker of an inconclusive trial row, or None when the record names none."""
+    given = cell.get('inputs') or {}
+    if cell.get('resolution') == 'mirror-missing':
+        for mirror in given.get('mirrors') or []:
+            if mirror.get('status') in MIRROR:
+                return MIRROR[mirror['status']]
+        # Every revision the lock pins was supplied, so the request was for one it does not pin.
+        return 'mirror-unlocked' if given.get('inspected') else 'mirror-missing'
+    if cell.get('resolution') in BLOCKED:
+        return cell['resolution']
+    if category == 'missing-member':
+        return MEMBER.get((given.get('members') or {}).get('status'))
+    return None
 
 
 def clean(raw, version):
@@ -49,18 +73,35 @@ def report(name, versions, cells, mode):
                 row['evidence']='Lock regenerated for this compiler. '+row['evidence']
             if mode=='trial' and cell['state'].startswith('restored'):
                 row['evidence']='Pinned workspace inputs staged. '+row['evidence']
-            if mode=='trial' and cell['state'] in ('resolution-failed','restored-blocked'):
-                reason = cell.get('resolution')
-                if reason in ('official-package-missing','mirror-missing') and row['verdict']=='error':
-                    row['category']=reason
-                    row['evidence']='Upgrade blocked. See the original view for the shipped lock result.'
-                else:
-                    row['evidence']+=' Dependency resolution failed. Previous result retained.'
+            reason = cause(cell,row['category']) if mode=='trial' and row['verdict']=='error' else None
+            if reason:
+                row['category']=reason
+                row['evidence']='Upgrade blocked. See the original view for the shipped lock result.'
+            elif mode=='trial' and cell['state'] in ('resolution-failed','restored-blocked'):
+                row['evidence']+=' Dependency resolution failed. Previous result retained.'
         rows.append(row)
     results=[r['verdict'] for r in rows]
     return dict(schema=1, project=name, rows=rows,
                 transitions=[transition(a,b) for a,b in zip(results,results[1:])],
                 exit_code=2 if 'error' in results else int('fail' in results))
+
+
+def provenance(merged):
+    """Public record of the mirrors and members each project was given. Verdict rows cite it."""
+    found = {}
+    for name, cells in merged.items():
+        given = next((c['inputs'] for c in cells if c and c.get('inputs')), None)
+        if given and (given['mirrors'] or given['members']):
+            found[name] = dict(mirrors=given['mirrors'],members=given['members'])
+    return found
+
+
+def badges(live):
+    """One SVG per live project and view, drawn by the Blood CLI from the published rows."""
+    for mode, note in (('original',[]),('trial',['upgrade trial'])):
+        rows = live/f'{mode}.jsonl'
+        if rows.is_file():
+            subprocess.run(['./canary','badges',rows,live/'badge'/mode,*note],check=True,stdout=subprocess.DEVNULL)
 
 
 def stats(reports):
@@ -117,6 +158,8 @@ def main():
             locks[name].append({k:cell[k] for k in ('state','before','after')} if cell else None)
     meta['locks']=f'history/{v}-locks.json'
     (SITE/meta['locks']).write_text(json.dumps(locks)+'\n')
+    meta['inputs']=f'history/{v}-inputs.json'
+    (SITE/meta['inputs']).write_text(json.dumps(provenance(merged),indent=1)+'\n')
     for p in [SITE/'latest.json', SITE/f'history/{v}.json']:
         p.write_text(json.dumps(meta,indent=2)+'\n')
     counts=[metrics[m]['verdicts'].get('error',0) for m in MODES]
@@ -130,6 +173,7 @@ def main():
         intro='Only cached or fetched dependencies matching the original lock.' if mode=='original' else 'For blocked checks only, retry with refreshed dependencies or reviewed workspace inputs in a separate copy. An upgrade pass does not certify the original lock.'
         html=html.replace('<h1>Compatibility matrix</h1>',f'<h1>{title}</h1>{header}<p>{intro} <a href="{files[mode].relative_to(SITE)}">Download JSONL</a></p>')
         (SITE/filename).write_text(html)
+    badges(SITE/'live')  # not kept in Git, so every deployment draws them again
 
 
 if __name__=='__main__':

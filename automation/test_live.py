@@ -566,12 +566,13 @@ class Publication(unittest.TestCase):
             patch.object(live, "PLAN", site / "plan.json"),
             patch.dict(os.environ, GITHUB_RUN_ID="77", GITHUB_RUN_ATTEMPT="1"),
             patch.object(live.subprocess, "check_output", return_value="<h1>Compatibility matrix</h1>"),
+            patch.object(live.report, "badges"),
         ]
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
 
-    def publish(self, shas, todo, verdict="pass"):
+    def publish(self, shas, todo, verdict="pass", given=None):
         index = dict(
             projects={n: dict(sha=s) for n, s in shas.items()},
             sources={"topic:blood-lang": len(shas)},
@@ -583,6 +584,8 @@ class Publication(unittest.TestCase):
         )
         live.PLAN.write_text(json.dumps(plan))
         cells = [cell(verdict, "none" if verdict == "pass" else "ownership", v) for v in self.versions]
+        if given:
+            cells = [dict(c, inputs=given) for c in cells]
         with tempfile.TemporaryDirectory() as work:
             for i in range(live.SHARDS):
                 (Path(work) / f"part-{i}.json").write_text(
@@ -627,6 +630,29 @@ class Publication(unittest.TestCase):
         for name in ("index.html", "trial.html"):
             self.assertIn("Live ecosystem index", (live.ROOT / name).read_text())
             self.assertEqual((self.site / name).read_text().count('href="live/"'), 1)
+
+    def test_provenance_and_badges_follow_the_rows_that_were_measured(self):
+        mirror = dict(url="https://github.com/o/dep", commit=SHA, ref=None, origin="lock", status="mirrored")
+        given = dict(inspected=True, mirrors=[mirror], members=None)
+        first = self.publish({"a/one": SHA, "b/two": SHA}, ["a/one", "b/two"], given=given)
+        self.assertEqual(first["provenance"], "inputs.json")
+        record = json.loads((live.ROOT / "inputs.json").read_text())
+        self.assertEqual(record, {n: dict(mirrors=[mirror], members=None) for n in ("a/one", "b/two")})
+        # A fresh measurement replaces the record, a reused row keeps it, a departed project loses it.
+        self.publish({"a/one": NEXT, "b/two": SHA}, ["a/one"])
+        self.assertEqual(list(json.loads((live.ROOT / "inputs.json").read_text())), ["b/two"])
+        self.publish({"a/one": NEXT}, [])
+        self.assertEqual(json.loads((live.ROOT / "inputs.json").read_text()), {})
+        live.report.badges.assert_called_with(live.ROOT)
+        asked = [c.args[0][2:] for c in live.subprocess.check_output.call_args_list[-2:]]
+        base = "https://samansalari.github.io/blood-canary/live"
+        self.assertEqual(
+            [[str(a) for a in args] for args in asked],
+            [
+                [str(live.ROOT / "original.jsonl"), base + "/badge/original", base + "/index.html"],
+                [str(live.ROOT / "trial.jsonl"), base + "/badge/trial", base + "/trial.html"],
+            ],
+        )
 
     def test_an_unhealthy_run_leaves_the_published_index_untouched(self):
         self.publish({"a/one": SHA}, ["a/one"])

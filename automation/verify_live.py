@@ -76,6 +76,27 @@ def verify(root):
             labels["Checked"] <= coverage["checked"] and labels["Reused"] <= coverage["reused"],
             f"{mode} inconsistent provenance",
         )
+        if (root / "badge").is_dir():
+            # A badge must say exactly what its row says about the newest compiler.
+            note = "" if mode == "original" else " upgrade trial"
+            words = dict(zip(("pass", "fail", "error"), ("pass", "rejected", "unknown")))
+            for row in rows:
+                last = row["rows"][-1]
+                label = f'aria-label="Blood {last["version"]}{note}: {words[last["verdict"]]}"'
+                svg = root / "badge" / mode / (row["project"] + ".svg")
+                require(svg.is_file() and label in svg.read_text(), f"{mode} badge disagrees with its row")
+            require(
+                sum(1 for _ in (root / "badge" / mode).glob("*/*.svg")) == len(rows), f"{mode} stray badge"
+            )
+    given = json.loads((root / "inputs.json").read_text()) if (root / "inputs.json").is_file() else {}
+    require(given.keys() <= commits.keys(), "provenance outside the published rows")
+    for record in given.values():
+        for mirror in record["mirrors"]:
+            require(
+                re.fullmatch("[0-9a-f]{40}", mirror["commit"])
+                and (mirror["status"] != "mirrored" or re.fullmatch("[0-9a-f]{40}", mirror["tree"])),
+                "mirror without an immutable revision",
+            )
     print(f"Verified {len(commits)} project pairs and {2 * meta['checks']} compiler verdicts")
 
 
