@@ -349,7 +349,7 @@ def toolchains(benchmark):
 MEASUREMENT = "linux-x86_64/offline-v1"
 RETRY = {
     "worker-error", "resource", "timeout", "process", "invalid-output",
-    "mirror-unavailable", "member-unavailable",
+    "mirror-unavailable", "member-unavailable", "compiler-store",
 }
 
 

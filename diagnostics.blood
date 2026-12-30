@@ -11,6 +11,7 @@ pub struct Row {
 }
 
 priv fn category(message: str) -> str {
+    if message == "the compiler store could not be read" { return "compiler-store" }
     if message.contains("rejected dot_call:") { return "dot-call" }
     if message.contains("service_wiring") { return "service-wiring" }
     if message.contains("not a directory inside the checkout") { return "missing-member" }
@@ -199,4 +200,10 @@ test "an unsupported construct is a compiler verdict on the source" {
     assert c == "fail"
     assert d == "ownership"
     assert category("/p/package.blood: no .blood source files found under src") == "no-sources"
+}
+
+test "an unreadable compiler store is inconclusive" {
+    let (verdict, reason, _) = inspect_result(r#"{"ok":false,"message":"the compiler store could not be read"}"#, false, "")
+    assert verdict == "error"
+    assert reason == "compiler-store"
 }

@@ -822,6 +822,9 @@ class Publication(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "measured commits"):
             verify_live.verify(live.ROOT)
 
+    def test_compiler_store_failure_is_retryable(self):
+        self.assertIn("compiler-store", live.RETRY)
+
     def test_links_are_idempotent(self):
         for _ in range(2):
             live.link_benchmark(self.site)

@@ -174,6 +174,7 @@ A reason is a category on the row. It never turns into a pass or a rejection.
 
 | Category | Meaning |
 | --- | --- |
+| `compiler-store` | Blood could not read its compiler store. Eligible for one retry on the next incremental run |
 | `mirror-unlocked` | The package manager asked for a revision the lock does not pin, or there is no lock |
 | `mirror-host` | The lock names a host other than GitHub |
 | `mirror-limit` | More than 24 mirrors, or a download over 96 MB |
