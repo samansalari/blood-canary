@@ -36,7 +36,7 @@ def run(args, cwd, env, timeout=45):
 
 
 def check(project, binary, env):
-    p = run(['/tools/canary', 'json', str(project), binary], project, env, 210)
+    p = run(['/tools/canary', 'json', str(project), binary], project, env, 450)
     return json.loads(p.stdout)['rows'][0]
 
 

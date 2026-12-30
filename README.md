@@ -200,7 +200,7 @@ The experimental stdio adapter supports protocol 2025-06-18 and the zero-argumen
 ## Architecture and limits
 
 - main.blood owns discovery, ordered comparisons, rendering, batch scheduling and cleanup.
-- runner.blood launches argv-based child processes with a 180 second timeout on main per invocation.
+- runner.blood launches argv-based child processes with a 420 second timeout on main per invocation.
 - diagnostics.blood maps evidence to verdicts and adjacent transitions.
 - mcp.blood handles newline-delimited JSON-RPC with a 1 MiB request limit.
 

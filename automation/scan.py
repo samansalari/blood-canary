@@ -111,14 +111,14 @@ def worker(tools, repo, commit, versions):
         mirrors(directory, repo, tools)
         cmd = ['docker','run','--rm','--name',name,'--network=none','--read-only',
                '--user=1001:1001','--cap-drop=ALL','--security-opt=no-new-privileges',
-               '--pids-limit=256','--memory=4g','--cpus=2','--tmpfs=/job:rw,mode=1777,size=3g',
-               '--tmpfs=/tmp:rw,mode=1777,size=1g','-e','HOME=/job','-e','TMPDIR=/tmp',
+               '--pids-limit=256','--memory=6g','--cpus=2','--tmpfs=/job:rw,mode=1777,size=4g',
+               '--tmpfs=/tmp:rw,mode=1777,size=2g','-e','HOME=/job','-e','TMPDIR=/tmp',
                '-v',f'{directory}:/mirrors:ro',
                '-v',f'{tools}:/tools:ro','-v',f'{archive}:/source.tgz:ro',
                '-v',f'{Path("automation/worker.py").resolve()}:/worker.py:ro',
                IMAGE,'python','-B','/worker.py',*versions]
         try:
-            p = subprocess.run(cmd,timeout=900,capture_output=True,text=True,check=True)
+            p = subprocess.run(cmd,timeout=1500,capture_output=True,text=True,check=True)
             cells = [json.loads(line) for line in p.stdout.splitlines()]
             if len(cells)!=len(versions):
                 raise ValueError('wrong matrix width')
