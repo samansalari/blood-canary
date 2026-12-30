@@ -22,7 +22,7 @@ ROOT = Path('site/live')
 PLAN = Path('live-plan.json')
 MODES = ('original', 'trial')
 SHARDS = 16         # runners per run, two projects at a time on each
-BATCH = 960         # projects checked per run. The rest keep their last rows until the next run
+BATCH = 640         # projects checked per run, about 40 on each runner. The rest wait for the next run
 INSPECTIONS = 700   # recursive tree lookups per run, inside the workflow token's hourly quota
 TOPICS = ('blood-lang', 'bloodlang', 'blood-language')
 CATALOG = 'neiii/awesome-blood'
@@ -215,15 +215,15 @@ def load(path):
 
 def published(latest, mode):
     """Rows of the last publication by project."""
-    if not latest:
+    path = (latest or {}).get('data') if mode == 'original' else ((latest or {}).get('trial') or {}).get('data')
+    if not path or not re.fullmatch(r'[\w./-]+', path) or '..' in path:
         return {}
-    key = 'data' if mode == 'original' else mode
-    return {r['project']: r for r in map(json.loads, (ROOT / latest[key]).read_text().splitlines())}
+    return {r['project']: r for r in map(json.loads, (ROOT / path).read_text().splitlines())}
 
 
 def pending(projects, rows):
     """Projects whose published rows do not describe the discovered commit. Never-checked ones go first."""
-    stale = lambda name: (rows[name]['commit'] != projects[name]['sha']
+    stale = lambda name: (rows[name].get('commit') != projects[name]['sha']
                           or any(r['category'] == 'worker-error' for r in rows[name]['rows']))
     todo = [n for n in projects if n not in rows] + [n for n in projects if n in rows and stale(n)]
     return {n: projects[n]['sha'] for n in todo[:BATCH]}
@@ -245,15 +245,19 @@ def toolchains(benchmark):
 def prepare():
     benchmark = json.loads(Path('site/latest.json').read_text())
     latest = load(ROOT / 'latest.json')
-    if (os.getenv('GITHUB_EVENT_NAME') == 'workflow_run' and latest
-            and latest['benchmark_run'] == benchmark['run'] and not latest['coverage']['waiting']):
+    # A release scan that changed nothing needs no new index, unless projects are still queued.
+    queued = not latest or 'coverage' not in latest or latest['coverage']['waiting'] \
+        or latest['discovery']['skipped'].get('inspection-queued')
+    if os.getenv('GITHUB_EVENT_NAME') == 'workflow_run' and not queued and latest['benchmark_run'] == benchmark['run']:
         return
     versions = toolchains(benchmark)
     previous = load(ROOT / 'index.json') or {}
     index = discover(previous, datetime.now(timezone.utc).date())
     # Rows made by another compiler set describe nothing here, so everything is checked again.
     same = latest and latest['versions'] == list(versions)
-    todo = pending(index['projects'], published(latest, 'original') if same else {})
+    trial = published(latest, 'trial')
+    rows = {name: row for name, row in published(latest, 'original').items() if name in trial}
+    todo = pending(index['projects'], rows if same else {})
     PLAN.write_text(json.dumps(dict(index=index, pending=todo, versions=versions)))
     work = bool(todo) or set(index['projects']) != set(previous.get('projects', {}))
     print('versions=' + json.dumps(versions, separators=(',', ':')))
@@ -283,11 +287,11 @@ def changes(before, after, run, day):
         for row in record['rows']:
             was = earlier.get(row['version'])
             if was and was['verdict'] != row['verdict']:
-                moved = old['commit'] != record['commit']
+                moved = old.get('commit') != record['commit']
                 # The same compiler version judged both, so a compiler change is never the cause here.
                 yield dict(run=run, date=day, project=record['project'], version=row['version'],
                            before=[was['verdict'], was['category']], after=[row['verdict'], row['category']],
-                           commits=[old['commit'], record['commit']],
+                           commits=[old.get('commit'), record['commit']],
                            cause='project-revision' if moved else 'recheck-of-same-revision')
 
 
@@ -308,7 +312,7 @@ def assemble(plan, parts, old):
                 records[mode].append(dict(report.report(name, versions, cells[name], mode), commit=todo[name]))
         elif name in old['original'] and name in old['trial']:
             reused += 1
-            waiting['newer-revision-queued'] += old['original'][name]['commit'] != entry['sha']
+            waiting['newer-revision-queued'] += old['original'][name].get('commit') != entry['sha']
             for mode in MODES:
                 records[mode].append(old[mode][name])
         else:
@@ -350,12 +354,17 @@ def render():
         with (ROOT / 'changes.jsonl').open('a') as log:
             log.writelines(json.dumps(dict(c, mode=mode), separators=(',', ':')) + '\n' for c in moved)
     (ROOT / 'index.json').write_text(json.dumps(index, indent=1) + '\n')
-    meta = dict(schema=1, cohort='live', platform='linux-x86_64', run=run, benchmark_run=benchmark['run'],
-                versions=versions, date=now.isoformat(timespec='seconds'), repositories=coverage['published'],
-                checks=coverage['published'] * len(versions), data='original.jsonl', trial='trial.jsonl',
+    # The first keys are the contract of the earlier rolling sample: paths resolve relative to live/.
+    meta = dict(schema=1, cohort='live', mode='original', platform='linux-x86_64',
+                source='GitHub topics ' + ', '.join(TOPICS) + f' and the {CATALOG} catalog: ' + REASON,
+                run=run, benchmark_run=benchmark['run'], versions=versions, repositories=coverage['published'],
+                checks=coverage['published'] * len(versions),
+                commits={r['project']: r['commit'] for r in records['original']},
+                date=now.isoformat(timespec='seconds'), metrics=report.stats(records['original']), data='original.jsonl',
+                trial=dict(metrics=report.stats(records['trial']), data='trial.jsonl'),
                 index='index.json', changes='changes.jsonl', history='history.jsonl',
                 discovery=dict(sources=index['sources'], candidates=index['candidates'], skipped=index['skipped']),
-                coverage=coverage, metrics={mode: report.stats(records[mode]) for mode in MODES})
+                coverage=coverage)
     (ROOT / 'latest.json').write_text(json.dumps(meta, indent=2) + '\n')
     with (ROOT / 'history.jsonl').open('a') as log:
         log.write(json.dumps(dict(run=run, date=meta['date'], versions=versions, coverage=coverage,

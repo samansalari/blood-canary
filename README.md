@@ -86,18 +86,18 @@ A **regression** means a pass followed by a rejection in the order supplied. It 
 | --- | --- | --- |
 | Did a compiler change affect the same source? | [Pinned benchmark](https://samansalari.github.io/blood-canary/) · 100 revisions × 3 compilers | Uses the original lock. Compare adjacent columns. |
 | Could a dependency refresh unblock it? | [Upgrade trial](https://samansalari.github.io/blood-canary/trial.html) · same 300 cells | Retry in a disposable copy with a refreshed lock or [reviewed workspace inputs](docs/AUTOMATION.md#reviewed-workspace-inputs). |
-| What are people building now? | [Live index](https://samansalari.github.io/blood-canary/live/) · 16 recent projects × 3 compilers | A rotating sample of public projects tagged `blood-lang`. Compare columns within a run. |
+| What are people building now? | [Live index](https://samansalari.github.io/blood-canary/live/) · every validated public project × 3 compilers | Discovered daily from GitHub topics and the Awesome Blood catalog. Each project is pinned to a commit and checked again only when it changes. Compare columns within a row. |
 
-The live sample can overlap the benchmark. Adding the two totals would double-count projects. A missing dependency, an incomplete checkout or a worker failure leaves a question open.
+The live index overlaps the benchmark. Adding the two totals would double-count projects. A missing dependency, an incomplete checkout or a worker failure leaves a question open.
 
-[Benchmark JSON](https://samansalari.github.io/blood-canary/latest.json) · [Pinned SHAs](site/sources.tsv) · [Live JSON](https://samansalari.github.io/blood-canary/live/latest.json) · [Original macOS study](docs/FIELD-REPORT.md)
+[Benchmark JSON](https://samansalari.github.io/blood-canary/latest.json) · [Pinned SHAs](site/sources.tsv) · [Live trial](https://samansalari.github.io/blood-canary/live/trial.html) · [Live JSON](https://samansalari.github.io/blood-canary/live/latest.json) · [Original macOS study](docs/FIELD-REPORT.md)
 
 ### Read the latest results from a terminal
 
 ```sh
 base=https://samansalari.github.io/blood-canary
 curl -fsSL "$base/latest.json" | jq '{versions, run, trial: .metrics.trial}'
-curl -fsSL "$base/live/latest.json" | jq '{versions, run, repositories, metrics}'
+curl -fsSL "$base/live/latest.json" | jq '{versions, run, repositories, metrics, coverage, skipped: .discovery.skipped}'
 ```
 
 ## Commands

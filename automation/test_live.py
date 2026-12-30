@@ -192,6 +192,8 @@ class Incremental(unittest.TestCase):
                 'd/flaky': self.record('d/flaky', category='worker-error')}
         self.assertEqual(live.pending(projects, rows), {'c/new': SHA, 'b/moved': NEXT, 'd/flaky': SHA})
         self.assertEqual(list(live.pending(projects, {})), list(projects))
+        unpinned = dict(project='a/same', rows=rows['a/same']['rows'])      # a row of the earlier rolling sample
+        self.assertIn('a/same', live.pending(projects, dict(rows, **{'a/same': unpinned})))
         with patch.object(live, 'BATCH', 2):
             self.assertEqual(list(live.pending(projects, rows)), ['c/new', 'b/moved'])
 
@@ -299,6 +301,9 @@ class Publication(unittest.TestCase):
         self.assertEqual((first['cohort'], first['repositories'], first['checks'], first['run']), ('live', 2, 6, '77-1'))
         self.assertEqual(first['coverage'], dict(indexed=2, published=2, checked=2, reused=0, waiting={}))
         self.assertEqual(first['discovery']['skipped'], {'no-root-manifest': 2})
+        self.assertEqual((first['mode'], first['data'], first['trial']['data'], first['commits']),
+                         ('original', 'original.jsonl', 'trial.jsonl', {'a/one': SHA, 'b/two': SHA}))
+        self.assertEqual(first['metrics'].keys(), first['trial']['metrics'].keys())
         second = self.publish({'a/one': NEXT, 'b/two': SHA, 'c/three': SHA}, ['a/one', 'c/three'], 'fail')
         self.assertEqual(second['coverage'], dict(indexed=3, published=3, checked=2, reused=1, waiting={}))
         self.assertEqual([(r['project'], r['commit'], r['exit_code']) for r in self.lines('original.jsonl')],
@@ -324,12 +329,30 @@ class Publication(unittest.TestCase):
         run = json.loads(self.benchmark)['run']
         with patch.dict(os.environ, GITHUB_EVENT_NAME='workflow_run'), patch.object(live, 'discover') as fetch, \
                 patch.object(live, 'toolchains', side_effect=ValueError('reached discovery')):
-            (live.ROOT / 'latest.json').write_text(json.dumps(dict(benchmark_run=run, coverage=dict(waiting={}))))
+            def latest(waiting={}, **skipped):
+                (live.ROOT / 'latest.json').write_text(json.dumps(dict(
+                    benchmark_run=run, coverage=dict(waiting=waiting), discovery=dict(skipped=skipped))))
+            latest()
             live.prepare()
             fetch.assert_not_called()
-            (live.ROOT / 'latest.json').write_text(json.dumps(dict(benchmark_run=run, coverage=dict(waiting={'first-check-queued': 4}))))
-            with self.assertRaisesRegex(ValueError, 'reached discovery'):
-                live.prepare()
+            for queued in (dict(waiting={'first-check-queued': 4}), {'inspection-queued': 9}):
+                latest(**queued)
+                with self.assertRaisesRegex(ValueError, 'reached discovery'):
+                    live.prepare()
+
+    def test_the_earlier_rolling_sample_is_read_and_fully_rechecked(self):
+        folder = live.ROOT / 'history' / '5-1'
+        folder.mkdir(parents=True)
+        row = dict(project='a/one', rows=[dict(version=v, verdict='pass', category='none') for v in self.versions])
+        (folder / 'original.jsonl').write_text(json.dumps(row) + '\n')
+        latest = dict(versions=self.versions, data='history/5-1/original.jsonl', benchmark_run='1')
+        self.assertEqual(list(live.published(latest, 'original')), ['a/one'])
+        self.assertEqual(live.published(latest, 'trial'), {})
+        self.assertEqual(live.published(dict(data='../../etc/passwd'), 'original'), {})
+        (live.ROOT / 'latest.json').write_text(json.dumps(latest))
+        second = self.publish({'a/one': SHA}, ['a/one'])
+        self.assertEqual((second['coverage']['checked'], self.lines('changes.jsonl')), (1, []))
+        self.assertTrue((folder / 'original.jsonl').is_file())
 
     def test_links_are_idempotent(self):
         for _ in range(2):

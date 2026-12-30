@@ -90,6 +90,21 @@ class LockProvenance(unittest.TestCase):
 
 
 class Scan(unittest.TestCase):
+    def test_workflow_shard_preserves_release_checksums(self):
+        import json
+        import runpy
+        import sys
+        import scan
+        with tempfile.TemporaryDirectory() as tmp:
+            versions = plan([release(n) for n in (24,25,26)],[])
+            # Exercise the actual Actions entry point up to the first network operation.
+            with patch.dict(scan.os.environ,VERSIONS=json.dumps(versions)), patch.object(
+                    sys,'argv',['automation/scan.py','0']), patch('tempfile.mkdtemp',return_value=tmp), patch(
+                    'subprocess.run',side_effect=InterruptedError('download boundary')) as download:
+                with self.assertRaisesRegex(InterruptedError,'download boundary'):
+                    runpy.run_path('automation/scan.py',run_name='__main__')
+                self.assertIn('v0.0.24',str(download.call_args))
+
     def test_backlog_and_noop(self):
         releases=[release(n) for n in range(28,23,-1)]
         self.assertEqual(list(plan(releases,[])),['0.0.24','0.0.25','0.0.26'])

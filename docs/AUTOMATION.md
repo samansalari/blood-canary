@@ -42,11 +42,61 @@ No new eligible release means no scan or deployment. Missing shards, invalid ver
 
 [Workflow](../.github/workflows/live.yml) · [Dashboard](https://samansalari.github.io/blood-canary/live/) · [Machine-readable index](https://samansalari.github.io/blood-canary/live/latest.json)
 
-At 03:43 UTC each day and after a new benchmark snapshot, discovery queries GitHub for recently updated public repositories tagged `blood-lang`. The first 16 distinct non-fork, non-archived projects with a root package or workspace manifest are selected from at most two pages of 25 candidates. Each manifest and commit ID come from the same default-branch Git tree. Topic coverage and recency bias the sample. This is neither a census nor a ranking.
+The live index lists every public Blood project that discovery can validate. It is separate from the 100 pinned benchmark revisions, which stay the reproducible control. Never merge the two sets of counts: many projects are in both.
 
-Four shards use the benchmark's three compiler versions. Each live run publishes original-lock results at `live/history/RUN-ATTEMPT/original.jsonl` with a sibling `summary.json` containing the commit map. Resolve the latest data URL relative to `live/`. Compare compilers within the same run. A project may change between runs or leave the sample. Never merge these counts with the fixed cohort.
+### Discovery
 
-Incomplete discovery, mismatched shards, a column with no conclusive results or more than two worker errors in one column stop deployment. A duplicate release event skips an already indexed benchmark run. Manual runs on main force a new sample. Deployments share a queue with the pinned benchmark.
+At 03:43 UTC each day and after each release scan, [live.py](../automation/live.py) reads two kinds of source:
+
+- GitHub repository search for the topics `blood-lang`, `bloodlang` and `blood-language`. GitHub returns at most 1,000 results for one query, so a range of creation dates with more results is split until each part fits.
+- The project list of the [neiii/awesome-blood](https://github.com/neiii/awesome-blood) catalog. Only links to `github.com` repositories are read.
+
+A repository is identified by its GitHub numeric ID, so a renamed repository or a different spelling of its name is counted once. A project enters the index only when all of these hold:
+
+- It is public, not a fork, not archived and not listed in [live-exclude.tsv](../automation/live-exclude.tsv).
+- Its default branch has a commit, and `package.blood` or `workspace.blood` is a file at the root of that commit.
+- GitHub's disk estimate is at most 40,000 KiB.
+- The recursive tree of the same commit is completely listed, has fewer than 30,000 entries and at most 38 MB of file content, has no symlinks or submodules, and contains at least one `.blood` file other than a manifest.
+
+Discovery reads GitHub metadata only. It runs no code from a project. Each accepted project is pinned to the 40-character commit ID that discovery saw, and the worker downloads exactly that commit. `index.json` gives, for each project, the commit, the sources that named it, the date it was first seen and the reason it was accepted. `latest.json` counts every excluded candidate by reason under `discovery.skipped`.
+
+### Incremental checks
+
+A run checks only projects that are new, whose default branch moved to another commit, or whose last row was a worker failure. Rows of the other projects are carried over unchanged. A new compiler set makes every row stale, so all projects are checked again.
+
+Each run checks at most 640 projects on 16 runners, two projects at a time on each runner, and inspects at most 700 new source trees. The rest wait for the next run: a waiting project keeps its last row, or stays out of the dashboard if it has never been checked. `coverage` in `latest.json` reports `indexed`, `published`, `checked`, `reused` and the number `waiting` by reason. While projects wait, each hourly release scan starts another live run, so a backlog clears in a few hours without manual work.
+
+Workers are the same sandboxed workers as the benchmark, with the same three compilers and the same original and trial modes.
+
+### Published files
+
+All paths are relative to `live/`. Resolve `data` and `trial.data` from `latest.json` instead of assuming a file name.
+
+| File | Contents |
+| --- | --- |
+| `latest.json` | Run, date, compiler versions, commit map, totals for both modes, discovery counts and coverage |
+| `original.jsonl`, `trial.jsonl` | One schema 1 record per project with the `commit` that was checked |
+| `index.json` | The discovery index described above |
+| `history.jsonl` | One line per run: coverage and verdict counts per compiler for both modes |
+| `changes.jsonl` | One line per verdict that changed between two runs, with both commits |
+| `index.html`, `trial.html` | The two dashboards. Each project name links to the checked commit |
+
+`changes.jsonl` gives a cause for each change. `project-revision` means the project moved to another commit. `recheck-of-same-revision` means the same commit and the same compiler gave another verdict, which points at dependencies or infrastructure. The same compiler version judged both rows, so a change in this file is never evidence of a compiler regression. Compare compilers within one row, and use the pinned benchmark for trends across releases.
+
+The folder `live/history/` holds the first runs of the earlier 16-project rolling sample. Later runs do not add to it.
+
+### Publication safeguards
+
+Any of these stops a run before deployment, and the last published index stays in place:
+
+- A GitHub answer that is incomplete: an API error, a search that returns under 90% of the count it reports, an empty answer for the main topic, a catalog with fewer than 20 repositories, or more than 5% of tree lookups failing.
+- An index that would shrink below 60% of the previous one.
+- A missing shard, or a shard that reports projects it was not given.
+- Worker failures for more than 5% of the projects checked in the run (more than two when under 60 were checked) for any compiler.
+- No conclusive result in the whole index.
+- A compiler set that differs from the benchmark's.
+
+History is committed to main only after the deployment succeeds. Deployments share a queue with the pinned benchmark. GitHub keeps one waiting run per queue, so a live run that waits behind a benchmark scan can be replaced by a newer one. The next scheduled or hourly run does the work.
 
 ## Offline recovery
 
@@ -54,7 +104,7 @@ The builder derives the Git mirror directory name with Blood's `blood.pkg.git-mi
 
 For an audit, compare the same versioned file at two Git revisions. A forced run refreshes the release paths. Git retains the prior snapshot. Historical lock digests recorded before the worker cleanup fix may be null even when a lock was present.
 
-Live discovery skips repositories whose GitHub disk estimate exceeds 40,000 KiB. Before selecting a head it checks the recursive tree for actual Blood source, complete enumeration, fewer than 30,000 entries, at most 38 MB of file content, and no symlinks or submodules. The downloader independently enforces a 40 MB compressed limit.
+The downloader enforces a 40 MB compressed limit on every source archive, independent of the limits that live discovery applies.
 
 Use [Replay pinned project](../.github/workflows/replay.yml) on main with the exact owner/repository from the source list to rerun a single project. Three independent jobs report the compiler, commit, mode, lock hashes and result without publishing or updating benchmark statistics.
 
