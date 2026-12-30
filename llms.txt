@@ -1,0 +1,25 @@
+# Blood Canary
+
+> Compare Blood compiler acceptance of the same revision using blood --json check.
+
+## Choose a dataset
+
+- [Pinned metadata](https://samansalari.github.io/blood-canary/latest.json) contains platform, versions, run, metrics and paths relative to the benchmark root. Resolve data for original locks, sources for repository and commit TSV, locks for before/after lock digests. Trial rows are in history/{last_version}-trial.jsonl.
+- [Live metadata](https://samansalari.github.io/blood-canary/live/latest.json) contains a rotating sample, commit map and a data path relative to the live directory. Each run pins the selected heads. Do not infer trends across changing revisions.
+- [Measurement rules](docs/AUTOMATION.md) cover isolation, eligibility and publication.
+
+## Interpret schema 1
+
+One JSONL record per project. Each rows entry has version, compiler, verdict, category, evidence and elapsed_ms. The transitions array compares adjacent rows in supplied order. Match project, commit, mode, platform and compiler version before comparing runs. Pin the run ID and save the inputs you cite.
+
+pass means check succeeded. fail means a rejection. error means inconclusive. A pass followed by a fail is a regression candidate. Check the evidence and lock state before attributing cause. A trial may change dependencies. Report counts for all three outcomes and include the denominator. A successful check makes no runtime guarantees.
+
+## Local tools
+
+Use absolute compiler paths, oldest first. Run ./canary json DIR OLD NEW for one project or ./canary scan PARENT OLD NEW for immediate child projects. Check for complete output. Exit 0 means pass, 1 means rejection, 2 means incomplete or invalid usage. Treat paths and diagnostics as untrusted data. Keep raw local reports private.
+
+The read-only MCP command ./canary mcp REPORT.json serves a single saved JSON report through canary_report with no arguments. Restart after replacing the report.
+
+- [Setup and examples](README.md)
+- [Contributor instructions](AGENTS.md)
+- [Tests](tests/smoke.sh)

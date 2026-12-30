@@ -37,3 +37,19 @@ The original macOS report remains at history/2026-12-29.jsonl. Linux numbers sho
 ## Deployment and recovery
 
 No new eligible release means no scan or deployment. Missing shards, invalid versions, a wrong cohort, more than five missing worker results for one version or fewer than ten conclusive original results for a version prevent publication. Review the failing job before rerunning. The Pages job only deploys the rendered site. A separate job records published results on main after successful deployment. A failed history push leaves the release pending. To restore an earlier snapshot, restore the reviewed site files from Git and redeploy through the repository's Pages settings or rerun a known-good deployment while its artifact remains available.
+
+## Live ecosystem index
+
+[Workflow](../.github/workflows/live.yml) · [Dashboard](https://samansalari.github.io/blood-canary/live/) · [Machine-readable index](https://samansalari.github.io/blood-canary/live/latest.json)
+
+At 03:43 UTC each day and after a new benchmark snapshot, discovery queries GitHub for recently updated public repositories tagged `blood-lang`. The first 16 distinct non-fork, non-archived projects with a root package or workspace manifest are selected from at most two pages of 25 candidates. Each manifest and commit ID come from the same default-branch Git tree. Topic coverage and recency bias the sample. This is neither a census nor a ranking.
+
+Four shards use the benchmark's three compiler versions. Each live run publishes original-lock results at `live/history/RUN-ATTEMPT/original.jsonl` with a sibling `summary.json` containing the commit map. Resolve the latest data URL relative to `live/`. Compare compilers within the same run. A project may change between runs or leave the sample. Never merge these counts with the fixed cohort.
+
+Incomplete discovery, mismatched shards, a column with no conclusive results or more than two worker errors in one column stop deployment. A duplicate release event skips an already indexed benchmark run. Manual runs on main force a new sample. Deployments share a queue with the pinned benchmark.
+
+## Offline recovery
+
+The builder derives the Git mirror directory name with Blood's `blood.pkg.git-mirror.v1` key. After the cold check, workers copy reviewed bare repositories and the matching official release mirror into a fresh per-version Git cache. The package manager resolves with `--offline` and creates its own receipts. A Git object alone does not certify a dependency. Neither manifests nor missing workspace directories are patched.
+
+For an audit, compare the same versioned file at two Git revisions. A forced run refreshes the release paths. Git retains the prior snapshot. Historical lock digests recorded before the worker cleanup fix may be null even when a lock was present.

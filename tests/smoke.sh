@@ -65,3 +65,7 @@ rc=0
 test "$rc" = 1
 grep -q 'unresolved-symbol' "$tmp/changed"
 echo 'PASS dashboard, badge, plan, migration, diff and cache invalidation'
+
+# Known cache directory from Blood 0.0.25, independent of the implementation.
+test "$(./canary mirror-key https://github.com/adonm/blood-data.git)" = 73b6e65035ae984377f9e3f5be458c2f0fd01bed0c1e4a98dce1cf5935d9db2a
+echo "PASS native mirror key"

@@ -38,3 +38,7 @@ class Discovery(unittest.TestCase):
             with patch.object(live,'discover') as fetch:
                 live.prepare()
                 fetch.assert_not_called()
+
+
+if __name__ == '__main__':
+    unittest.main()

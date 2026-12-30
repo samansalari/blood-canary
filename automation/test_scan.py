@@ -40,6 +40,30 @@ class LockProvenance(unittest.TestCase):
                 self.assertFalse((root / PIN).exists())
 
 
+    def test_cleanup_on_exception(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/'src').mkdir()
+            with patch.object(worker,'ROOT',root), patch.object(worker,'check',side_effect=ValueError):
+                with self.assertRaises(ValueError):
+                    worker.measure(PIN)
+            self.assertEqual(list(root.iterdir()),[root/'src'])
+
+    def test_worker_refuses_changed_shipped_lock(self):
+        def fetch(args, project, env):
+            self.assertEqual(args[-2:],['fetch','--offline'])
+            (project/'package.lock').write_text('changed')
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/'src').mkdir()
+            (root/'src'/'package.lock').write_text('original')
+            with patch.object(worker,'ROOT',root), patch.object(worker,'seed'), patch.object(
+                    worker,'check',return_value=dict(verdict='error',category='offline-cache')), patch.object(worker,'run',side_effect=fetch):
+                with self.assertRaisesRegex(ValueError,'fetch changed original lock'):
+                    worker.measure(PIN)
+            self.assertEqual((root/'src'/'package.lock').read_text(),'original')
+
+
 class Scan(unittest.TestCase):
     def test_backlog_and_noop(self):
         releases=[release(n) for n in range(28,23,-1)]
