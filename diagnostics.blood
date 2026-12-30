@@ -38,12 +38,15 @@ priv fn inspect_result(text: str, success: bool) -> (str, str, str) {
         if value && success { return ("pass", "none", "") }
         if value || success { return ("error", "invalid-output", "Exit status conflicts with JSON") }
         let message = field(doc, "message")
+        if message.contains("package.blood: ") && message.contains("is not allowed in 'ld_flags':") {
+            return ("fail", "manifest-flags", message)
+        }
         if !message.is_empty() { return ("error", category(message), message) }
         if doc.get_view("diagnostics") is .Some(ds) {
             if ds.at_view(0) is .Some(first) {
                 let msg = first.as_str() ?? first.encode()
                 let kind = category(msg)
-                let verdict = if msg.contains("rejected ") && kind != "toolchain" && kind != "dependency" && kind != "lock-pin" && kind != "offline-cache" { "fail" } else { "error" }
+                let verdict = if msg.contains("rejected ") && kind != "missing-member" && kind != "toolchain" && kind != "dependency" && kind != "lock-pin" && kind != "offline-cache" { "fail" } else { "error" }
                 return (verdict, kind, msg.clone())
             }
         }
@@ -132,4 +135,12 @@ test "report values cannot add HTML tags" {
 test "workspace and service diagnostics stay distinct" {
     assert category("rejected service_wiring: missing Host") == "service-wiring"
     assert category("module is not a directory inside the checkout") == "missing-member"
+}
+
+test "manifest rejection needs a specific compiler message" {
+    let (a, b, _) = inspect_result(r#"{"ok":false,"message":"vendor/ui/package.blood: 46:40: '-Wl,-rpath,vendor/lib' is not allowed in 'ld_flags': a path stays inside its package"}"#, false)
+    assert a == "fail"
+    assert b == "manifest-flags"
+    let (c, _, _) = inspect_result(r#"{"ok":false,"diagnostics":["rejected pkg/svg: is not a directory inside the checkout"]}"#, false)
+    assert c == "error"
 }

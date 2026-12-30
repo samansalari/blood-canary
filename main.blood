@@ -108,6 +108,11 @@ priv fn dispatch(keep: bool, a: Vec<str>, root: str) -> u8 needs { std.sys.Fs, s
 
 pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs, std.sys.Process } fails { std.sys.IoError } {
     let a = std.os.args()
+    if a.len() == 2 && a[0] == "mirror-key" {
+        let hash = std.hash.blake3_derive_key("blood.pkg.git-mirror.v1", a[1])
+        std.sys.Stdio.write_out("${std.enc.hex_str(hash)}\n")?
+        return 0
+    }
     if a.len() == 1 && a[0] == "--version" { std.sys.Stdio.write_out("blood-canary 1.0.0\n")?; return 0 }
     if a.len() == 0 || a[0] == "--help" {
         std.sys.Stdio.write_out("Blood Canary 1.0.0\ncanary check|json DIR /absolute/blood [MORE ...]\ncanary preview DIR OLD_BIN NEW_BIN\ncanary scan PARENT /absolute/blood [MORE ...]\ncanary discover DIR\ncanary mcp REPORT.json\ncanary dashboard|badge|plan REPORT\ncanary migrate DIR OLD_BIN NEW_BIN NEW_DIR\ncanary diff OLD_DIR NEW_DIR BIN\nCANARY_CACHE=/absolute/path enables persistent compiler stores.\n")?

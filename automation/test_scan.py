@@ -21,7 +21,7 @@ class LockProvenance(unittest.TestCase):
         accepted = {'verdict': 'pass', 'category': 'none'}
 
         def resolve(args, project, env):
-            if args[-1] == 'update':
+            if args[-2:] == ['update','--offline']:
                 (project / 'package.lock').write_bytes(b'updated')
             return CompletedProcess(args, 0)
 
@@ -32,7 +32,7 @@ class LockProvenance(unittest.TestCase):
                 (root / 'src').mkdir()
                 lock = root / 'src/package.lock'
                 lock.write_bytes(b'original')
-                with patch.object(worker, 'ROOT', root), patch.object(worker, 'check', side_effect=outcomes), patch.object(worker, 'run', side_effect=resolve):
+                with patch.object(worker, 'seed'), patch.object(worker, 'ROOT', root), patch.object(worker, 'check', side_effect=outcomes), patch.object(worker, 'run', side_effect=resolve):
                     cell = worker.measure(PIN)
                 self.assertEqual(cell['before'], hashlib.sha256(b'original').hexdigest())
                 self.assertEqual(cell['after'], hashlib.sha256(expected).hexdigest())

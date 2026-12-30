@@ -36,7 +36,7 @@ def run(args, cwd, env, timeout=45):
 
 
 def check(project, binary, env):
-    p = run(['/tools/canary', 'json', str(project), binary], project, env, 95)
+    p = run(['/tools/canary', 'json', str(project), binary], project, env, 210)
     return json.loads(p.stdout)['rows'][0]
 
 
@@ -45,7 +45,24 @@ def lock_id(directory):
     return hashlib.sha256(lock.read_bytes()).hexdigest() if lock.is_file() else None
 
 
+def seed(cache, official):
+    # Blood's Git subprocess ignores caller Git config. Seed only reviewed objects.
+    key = subprocess.check_output(['/tools/canary','mirror-key',official],text=True).strip()
+    dest = cache / 'git'
+    shutil.copytree('/mirrors', dest)
+    shutil.copytree(official, dest / (key + '.git'))
+
+
 def measure(version):
+    try:
+        return _measure(version)
+    finally:
+        for path in (ROOT/version, ROOT/('cache-'+version)):
+            if path.exists():
+                shutil.rmtree(path)
+
+
+def _measure(version):
     project = ROOT / version
     shutil.copytree(ROOT / 'src', project)
     binary = '/tools/' + version + '/blood'
@@ -55,8 +72,13 @@ def measure(version):
     original = lock_id(project)
     baseline = check(project, binary, env)
     shipped = baseline
-    if baseline['verdict'] == 'error' and original:
-        run([binary, 'pkg', 'fetch'], project, env)
+    if baseline['verdict'] == 'error' and baseline['category'] not in ('missing-member','toolchain','timeout','manifest-flags'):
+        seed(Path(env['BLOOD_PKG_CACHE']), env['BLOOD_PKG_OFFICIAL_REPO'])
+    else:
+        return dict(cold=baseline, original=baseline, trial=baseline, state='unchanged',
+                    before=original, after=lock_id(project))
+    if original:
+        run([binary, 'pkg', 'fetch', '--offline'], project, env)
         if lock_id(project) != original:
             raise ValueError('fetch changed original lock')
         shipped = check(project, binary, env)
@@ -64,15 +86,13 @@ def measure(version):
     state = 'unchanged'
     if shipped['verdict'] == 'error' and shipped['category'] not in ('missing-member','toolchain','timeout'):
         command = 'update' if original else 'lock'
-        result = run([binary, 'pkg', command], project, env)
+        result = run([binary, 'pkg', command, '--offline'], project, env)
         if result.returncode == 0:
             state = 'refreshed'
             trial = check(project, binary, env)
         else:
             state = 'resolution-failed'
     final_lock = lock_id(project)
-    shutil.rmtree(project)
-    shutil.rmtree(env["BLOOD_PKG_CACHE"], ignore_errors=True)
     return dict(cold=baseline, original=shipped, trial=trial, state=state,
                 before=original, after=final_lock)
 

@@ -4,7 +4,7 @@ namespace blood_canary
 priv fn invoke(dir: str, bin: str, db: str, args: Vec<str>) -> std.sys.Output needs { std.sys.Process } fails { std.sys.IoError } {
     let c = std.sys.command("/usr/bin/env")
     std.sys.in_dir(mut c, dir)
-    std.sys.timeout(mut c, 60000000000)
+    std.sys.timeout(mut c, 180000000000)
     std.sys.arg(mut c, "BLOOD_TOOLCHAIN=local")
     std.sys.arg(mut c, "BLOOD_TOOLCHAIN_AUTO=0")
     std.sys.arg(mut c, "BLOOD_OFFLINE=1")

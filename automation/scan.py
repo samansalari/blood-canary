@@ -69,18 +69,25 @@ def prepare(tools, versions):
     subprocess.run(['docker','pull',IMAGE],check=True,stdout=subprocess.DEVNULL)
 
 
-def mirrors(directory, repo):
+def mirrors(directory, repo, tools):
     # Network access is restricted to this reviewed list, never URLs from archives.
-    config = []
+    seen = set()
     for line in Path('automation/mirrors.tsv').read_text().splitlines():
         owner, url, sha, ref = line.split()
         if repo != owner:
             continue
-        if not (re.fullmatch(r'https://github.com/[\w.-]+/[\w.-]+',url)
+        if not ((re.fullmatch(r'https://github.com/[\w.-]+/[\w.-]+',url)
+                 or url == 'https://knot1.tangled.sh/did:plc:uvswugzpidf7go6hapeyoqgn')
                 and re.fullmatch('[0-9a-f]{40}',sha)
                 and (ref=='-' or re.fullmatch(r'refs/tags/[\w.-]+',ref))):
             raise ValueError('bad mirror manifest')
-        d = directory/sha
+        if (url,sha,ref) in seen:
+            continue
+        seen.add((url,sha,ref))
+        key = subprocess.check_output([tools/'canary','mirror-key',url],text=True).strip()
+        if not re.fullmatch('[a-f0-9]{64}',key):
+            raise ValueError('invalid cache key')
+        d = directory/(key+'.git')
         try:
             subprocess.run(['git','init','--bare','-q',d],check=True)
             subprocess.run(['git','-C',d,'fetch','-q','--depth=1',url,sha],
@@ -92,10 +99,6 @@ def mirrors(directory, repo):
         except subprocess.SubprocessError:
             print('Mirror unavailable',repo,sha,flush=True)
             continue
-        n=len(config)//4+1
-        config.extend(['-e',f'GIT_CONFIG_KEY_{n}=url.file:///mirrors/{sha}.insteadOf',
-                       '-e',f'GIT_CONFIG_VALUE_{n}={url}'])
-    return ['-e','GIT_CONFIG_COUNT='+str(1+len(config)//4),*config]
 
 
 def worker(tools, repo, commit, versions):
@@ -105,17 +108,17 @@ def worker(tools, repo, commit, versions):
         name = 'canary-'+archive.parent.name.lower()
         directory = Path(t)/'mirrors'
         directory.mkdir()
-        git_env = mirrors(directory, repo)
+        mirrors(directory, repo, tools)
         cmd = ['docker','run','--rm','--name',name,'--network=none','--read-only',
                '--user=1001:1001','--cap-drop=ALL','--security-opt=no-new-privileges',
                '--pids-limit=256','--memory=4g','--cpus=2','--tmpfs=/job:rw,mode=1777,size=3g',
                '--tmpfs=/tmp:rw,mode=1777,size=1g','-e','HOME=/job','-e','TMPDIR=/tmp',
-               *git_env,'-v',f'{directory}:/mirrors:ro','-e','GIT_CONFIG_KEY_0=safe.directory','-e','GIT_CONFIG_VALUE_0=*',
+               '-v',f'{directory}:/mirrors:ro',
                '-v',f'{tools}:/tools:ro','-v',f'{archive}:/source.tgz:ro',
                '-v',f'{Path("automation/worker.py").resolve()}:/worker.py:ro',
                IMAGE,'python','-B','/worker.py',*versions]
         try:
-            p = subprocess.run(cmd,timeout=300,capture_output=True,text=True,check=True)
+            p = subprocess.run(cmd,timeout=900,capture_output=True,text=True,check=True)
             cells = [json.loads(line) for line in p.stdout.splitlines()]
             if len(cells)!=len(versions):
                 raise ValueError('wrong matrix width')
@@ -135,7 +138,7 @@ def shard(index, versions):
         for attempt in range(2):
             try:
                 cells = worker(tools,repo,sha,versions)
-                if any(c is None for c in cells) and not attempt:
+                if not attempt and any(c is None or c['trial']['version']=='unknown' for c in cells):
                     continue
                 print(repo,[c and (c['original']['category'],c['trial']['category']) for c in cells],flush=True)
                 return repo,cells
