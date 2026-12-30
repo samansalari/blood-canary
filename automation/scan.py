@@ -1,0 +1,123 @@
+"""Download immutable inputs and run Blood Canary in disposable Linux workers."""
+import concurrent.futures
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+UPSTREAM = 'https://github.com/anomalyco/blood'
+PIN = '0.0.26'
+BUILDER = '48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6'
+IMAGE = 'python:3.12-bookworm'
+
+
+def sources():
+    items = dict(line.split() for line in Path('site/sources.tsv').read_text().splitlines())
+    if len(items) != 100 or any(not re.fullmatch(r'[\w.-]+/[\w.-]+', k) or not re.fullmatch('[a-f0-9]{40}', v) for k,v in items.items()):
+        raise ValueError('invalid pinned cohort')
+    return items
+
+
+def plan(releases, completed, force=False):
+    versions = {}
+    for r in releases:
+        tag = r['tag_name']
+        if r['draft'] or r['prerelease'] or not re.fullmatch(r'v\d+\.\d+\.\d+', tag):
+            continue
+        for asset in r['assets']:
+            if asset['name'] == 'blood-'+tag[1:]+'-linux-x86_64.tar.gz':
+                digest = asset.get('digest') or ''
+                if re.fullmatch('sha256:[a-f0-9]{64}', digest):
+                    versions[tag[1:]] = digest[7:]
+    order = sorted(versions, key=lambda s: tuple(map(int,s.split('.'))))
+    start = order.index(PIN)
+    pending = [v for v in order[start:] if v not in completed]
+    if not pending and force:
+        pending = order[-1:]
+    if not pending:
+        return {}
+    end = min(order.index(pending[0])+1, len(order))
+    if end < 3:
+        raise ValueError('missing comparison releases')
+    return {v:versions[v] for v in order[end-3:end]}
+
+
+def download(url, path, limit):
+    subprocess.run(['curl','-fsSL','--retry','3','--max-time','120',
+                    '--max-filesize',str(limit),url,'-o',path], check=True)
+
+
+def prepare(tools, versions):
+    for v, sha in {**versions, PIN:BUILDER}.items():
+        d = tools/v
+        d.mkdir()
+        tar = tools/'release.tgz'
+        download(f'{UPSTREAM}/releases/download/v{v}/blood-{v}-linux-x86_64.tar.gz',tar,600_000_000)
+        if hashlib.sha256(tar.read_bytes()).hexdigest() != sha:
+            raise ValueError('release checksum mismatch')
+        subprocess.run(['tar','xzf',tar,'-C',d], check=True)
+        tar.unlink()
+        if v in versions:
+            subprocess.run(['git','clone','-q','--bare','--depth=1','--branch','v'+v,
+                            UPSTREAM+'.git',d/'upstream.git'],check=True)
+    subprocess.run([tools/PIN/'blood','build','-o',tools/'canary'],check=True)
+    subprocess.run(['docker','pull',IMAGE],check=True,stdout=subprocess.DEVNULL)
+
+
+def worker(tools, repo, commit, versions):
+    with tempfile.TemporaryDirectory() as t:
+        archive = Path(t)/'source.tgz'
+        download(f'https://codeload.github.com/{repo}/tar.gz/{commit}',archive,40_000_000)
+        name = 'canary-'+archive.parent.name.lower()
+        cmd = ['docker','run','--rm','--name',name,'--network=none','--read-only',
+               '--user=1001:1001','--cap-drop=ALL','--security-opt=no-new-privileges',
+               '--pids-limit=256','--memory=4g','--cpus=2','--tmpfs=/job:rw,mode=1777,size=2g',
+               '--tmpfs=/tmp:rw,mode=1777,size=1g','-e','HOME=/job','-e','TMPDIR=/tmp',
+               '-e','GIT_CONFIG_COUNT=1','-e','GIT_CONFIG_KEY_0=safe.directory','-e','GIT_CONFIG_VALUE_0=*',
+               '-v',f'{tools}:/tools:ro','-v',f'{archive}:/source.tgz:ro',
+               '-v',f'{Path("automation/worker.py").resolve()}:/worker.py:ro',
+               IMAGE,'python','-B','/worker.py',*versions]
+        try:
+            p = subprocess.run(cmd,timeout=300,capture_output=True,text=True,check=True)
+            cells = [json.loads(line) for line in p.stdout.splitlines()]
+            if len(cells)!=len(versions):
+                raise ValueError('wrong matrix width')
+            return cells
+        except subprocess.TimeoutExpired:
+            subprocess.run(['docker','rm','-f',name],capture_output=True)
+            raise
+
+
+def shard(index, versions):
+    tools = Path(tempfile.mkdtemp()).resolve()
+    tools.chmod(0o755)
+    prepare(tools, versions)
+    repos = list(sources().items())[index::4]
+    def job(pair):
+        repo,sha = pair
+        for attempt in range(2):
+            try:
+                cells = worker(tools,repo,sha,versions)
+                if any(c is None for c in cells) and not attempt:
+                    continue
+                print(repo,[c and (c['original']['category'],c['trial']['category']) for c in cells],flush=True)
+                return repo,cells
+            except (ValueError,OSError,subprocess.SubprocessError,KeyError,TypeError) as e:
+                print(repo,type(e).__name__,flush=True)
+        return repo,[None]*len(versions)
+    with concurrent.futures.ThreadPoolExecutor(2) as pool:
+        results = dict(pool.map(job,repos))
+    Path(f'part-{index}.json').write_text(json.dumps(results))
+
+
+if __name__=='__main__':
+    if sys.argv[1]=='plan':
+        seen = {p.stem for p in Path('site/history').glob('*.jsonl')}
+        selected = plan(json.load(sys.stdin),seen,os.getenv('FORCE')=='true')
+        print('versions='+json.dumps(selected,separators=(',',':')))
+    else:
+        shard(int(sys.argv[1]),json.loads(os.environ['VERSIONS']))
