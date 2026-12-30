@@ -64,7 +64,7 @@ sh tests/smoke.sh "$OLD" "$NEW"
 
 A **regression** means a pass followed by a rejection in the order supplied. It can reflect an intentional compiler change. Canary labels a pair **inconclusive** if either check could not complete. An unknown takes precedence over a rejection in the aggregate exit code. A process or I/O failure may leave an incomplete output stream.
 
-## Field results
+## Initial field results · macOS, December 2026
 
 In a [sample of 100 repositories](docs/FIELD-REPORT.md), 33 produced conclusive results across all three releases. Four passed on 0.0.25 and were rejected on 0.0.26. All four transitions repeated in fresh stores. Of the 196 inconclusive cells, 146 involved a lock reference for another toolchain. The sample cannot establish an ecosystem-wide failure rate.
 
@@ -136,9 +136,11 @@ After checking out a trusted project and installing both toolchains, add this st
 
 Outputs are report and directory. The latter contains report.json, index.html and badge.svg. By default any rejection fails the step. Set fail-on-rejection to "false" to allow rejections. Unknowns still fail. Do not expose unreviewed artifacts from private checkouts.
 
-### Static site and history
+### Automatic release scans
 
-Open site/index.html directly or publish the reviewed site/ tree via the manual Pages workflow. latest.json points to the current JSONL snapshot and sources.tsv. Retain dated snapshots under history/. Sanitize compiler paths and diagnostic snippets before sharing. The workflow deploys existing files and never downloads outside projects.
+[Scan status](https://github.com/samansalari/blood-canary/actions/workflows/pages.yml) · [Original locks](https://samansalari.github.io/blood-canary/) · [Upgrade trial](https://samansalari.github.io/blood-canary/trial.html) · [Statistics](https://samansalari.github.io/blood-canary/latest.json)
+
+Every hour GitHub Actions checks for new stable Blood releases with verified Linux x86-64 assets. Each new matrix compares the same 100 pinned projects on three compilers. An offline worker first checks a cold cache, then fetches matching dependencies from a local mirror. A separate upgrade trial can regenerate a blocked lockfile. The original verdict remains visible. The workflow publishes the dashboard and records versioned history after validation. [Methodology and manual reruns](docs/AUTOMATION.md).
 
 ## Agent integration
 
@@ -177,7 +179,8 @@ Analysis, migration and publishing live in analysis.blood, migration.blood and p
 "$NEW" build -o canary
 sh tests/smoke.sh "$OLD" "$NEW"
 ./canary dashboard site/history/2026-12-29.jsonl > rebuilt.html
-cmp rebuilt.html site/index.html
+grep -q "All 100" rebuilt.html
+python3 automation/test_scan.py
 ```
 
 Tested on macOS ARM64. The initial survey included 0.0.24 through 0.0.26. The build and smoke suite target 0.0.25 and 0.0.26. GitHub Actions exercises the build, smoke suite and composite action on Ubuntu 24.04 x86-64. Requires /usr/bin/env. Windows is unsupported. This CLI does not operate a hosted registry or submit automatic PRs.

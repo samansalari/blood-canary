@@ -1,0 +1,39 @@
+# Release-driven compatibility scans
+
+[Workflow runs](https://github.com/samansalari/blood-canary/actions/workflows/pages.yml) · [Production matrix](https://samansalari.github.io/blood-canary/) · [Upgrade trials](https://samansalari.github.io/blood-canary/trial.html)
+
+## Trigger and scope
+
+At minute 17 each hour, the default branch checks all public releases of anomalyco/blood. It selects the oldest unrecorded stable vX.Y.Z release starting at v0.0.26 with a Linux x86-64 tarball and a SHA-256 digest. It includes the preceding two eligible versions. A backlog drains one release per invocation. Drafts, prereleases and missing assets are skipped. Delayed assets are reconsidered at the next poll. A recorded version is not automatically rescanned if a tarball is replaced.
+
+The scheduled check uses GitHub Actions, which can delay runs or disable schedules after 60 days of public repository inactivity. Run the workflow manually from main to catch up. Select **force** to refresh the latest release if no release is pending. There is no upstream webhook or polling daemon to configure.
+
+## Inputs and recovery
+
+The same 100 public repositories and pinned revision IDs in site/sources.tsv are used on every run. This measures compiler changes against a fixed cohort. It says nothing about an untested later revision of a package. Update the cohort through code review. Keep the source list aligned with the coverage checks.
+
+The CLI and dashboard are built from this repository in Blood 0.0.26. Python orchestrates GitHub, Docker, checksums, temporary directories and aggregation. Four runners split the cohort, each running at most two independent projects concurrently. Only the Blood compiler checks the project. No third-party tests, applications or setup scripts run.
+
+1. **Cold** starts with the checked-in files and a per-version empty package cache.
+2. **Original** retries inconclusive checks after fetching locked packages. A changed lock invalidates the result. The source archive is never rewritten.
+3. **Trial** tries package update or lock generation only for eligible unresolved cells, inside the disposable project copy. Completed verdicts are reused. A failed resolution retains the original result. Regenerated rows are marked individually. Comparing these rows can reflect dependency changes as well as compiler differences.
+
+Every project has its own network-disabled, resource-limited Linux container. The runner downloads pinned public source archives, verified toolchains and official tagged package mirrors before starting the worker. The worker has a read-only root, scratch filesystems and no publishing token. Arbitrary remote Git dependencies, submodules, missing manifests and unsupported platforms can still leave unknowns. Each project is retried once on worker failure.
+
+## Reading the data
+
+Open latest.json for the selected versions, date, run ID, repository count and per-mode totals. The 300 cells in each view represent the same project/compiler pairs. Do not add the views as independent samples. History paths are relative to the site root.
+
+| File under history/ | Contents |
+| --- | --- |
+| VERSION.json | Summary for this release |
+| VERSION.jsonl | Original-lock results |
+| VERSION-cold.jsonl | Empty-cache control |
+| VERSION-trial.jsonl | Results with dependency recovery |
+| VERSION-locks.json | Per-cell recovery state and SHA-256 of lockfiles before and after, in version order |
+
+The original macOS report remains at history/2026-12-29.jsonl. Linux numbers should be compared within the same run before drawing conclusions about recovery. Local paths and compiler excerpts are excluded from automated publication. A rejection is an explicit compiler verdict. Missing prerequisites stay inconclusive.
+
+## Deployment and recovery
+
+No new eligible release means no scan or deployment. Missing shards, invalid versions, a wrong cohort, more than five missing worker results for one version or fewer than ten conclusive original results for a version prevent publication. Review the failing job before rerunning. The Pages job only deploys the rendered site. A separate job records published results on main after successful deployment. A failed history push leaves the release pending. To restore an earlier snapshot, restore the reviewed site files from Git and redeploy through the repository's Pages settings or rerun a known-good deployment while its artifact remains available.

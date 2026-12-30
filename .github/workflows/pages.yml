@@ -52,3 +52,68 @@ jobs:
           name: matrix-${{ matrix.part }}
           path: part-*.json
           retention-days: 1
+  render:
+    needs: [detect, scan]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: matrix-*
+          merge-multiple: true
+      - name: Validate coverage and render both reports
+        env:
+          VERSIONS: ${{ needs.detect.outputs.versions }}
+        run: |
+          set -eu
+          mkdir "$RUNNER_TEMP/builder"
+          curl --retry 3 -fsSL https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-x86_64.tar.gz -o compiler.tgz
+          echo "48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6  compiler.tgz" | sha256sum -c -
+          tar -xzf compiler.tgz -C "$RUNNER_TEMP/builder"
+          "$RUNNER_TEMP/builder/blood" build -o canary
+          python3 automation/report.py
+          cat site/latest.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/upload-artifact@v7
+        with:
+          name: public-snapshot
+          path: site/
+          retention-days: 7
+  publish:
+    needs: render
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+  record:
+    needs: publish
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@v8
+        with:
+          name: public-snapshot
+          path: site
+      - name: Save history only after deployment succeeds
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/history site/latest.json site/index.html site/trial.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Record Blood compatibility snapshot from run $GITHUB_RUN_ID"
+          git push origin HEAD:main
