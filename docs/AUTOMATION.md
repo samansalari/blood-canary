@@ -11,6 +11,7 @@ python3 automation/manual.py verify
 python3 automation/manual.py plan
 python3 automation/manual.py project Winterus20/bloodextract
 python3 automation/manual.py dashboard --output ../redrawn
+python3 automation/manual.py triage --output ../triaged
 python3 automation/manual.py benchmark --output ../benchmark
 python3 automation/manual.py live --output ../rolling
 ```
@@ -239,3 +240,34 @@ Two exact repository revisions declare required workspace directories that Git d
 Lock metadata marks staged trials as `restored`, `restored-refreshed` when the lock was also regenerated, or `restored-blocked` when dependency resolution failed. A rejection in a staged checkout does not identify which component caused it. Automatic recovery never applies these recipes to a newer revision.
 
 Use `live --replay` for a controlled comparison on the measured commits. It records `replay_of` and prioritizes inconclusive results within the 3,200-project limit.
+
+## Regression triage
+
+Run `python3 automation/manual.py triage --output ../triaged` to regenerate the report from the four current JSONL files in a scratch directory. This builds the [Blood reader](../triage/) locally. It uses no Docker, network, project compiler checks or GitHub Actions. Open `../triaged/triage/index.html` or read `../triaged/triage/report.md`. New benchmark, live and dashboard snapshots include updated triage. The benchmark may advance before Live. Each report uses its own cohort’s release window.
+
+To inspect a single snapshot or check the published results locally, run the following from the repository root with `BLOOD_BIN` set to an absolute path.
+
+```sh
+(cd triage && "$BLOOD_BIN" test && "$BLOOD_BIN" build -o ../canary-triage)
+./canary-triage site/live/trial.jsonl > /tmp/live-trial.json
+./canary-triage ../sample-report live/trial site/live/trial.jsonl
+python3 tests/triage.py ./canary-triage
+python3 automation/triage.py ./canary-triage --check
+python3 automation/manual.py verify
+```
+
+The single-file command emits JSON to stdout after validating the full input. The second form writes combined `report.json` and `report.md` from one or more name and file pairs. Use a disposable output directory. Both forms reject invalid matrices and unpinned local reports. The combined form retains a bounded file buffer (128 MiB per file) to hash the exact bytes it decodes. The single-file form reads one line at a time. Both limit lines to 1 MiB.
+
+### Input and ordering
+
+- Use schema 1 rows from a single platform, cohort and mode. Every project needs one GitHub name, one nonzero 40-character lowercase commit SHA and 2–64 ordered compiler rows. The file must have one common window. Repository and owner identities ignore ASCII case. A syntactically valid pin does not prove checkout provenance. The manual command also verifies the published source lists.
+- Use consecutive stable releases. Within a series the patch must increase by one. The next minor or major starts at patch zero. Compiler names must match `blood-{version}`. The reader rejects mixed, repeated, reversed or skipped patch versions. It never sorts a malformed window into validity.
+- Recompute transitions from verdicts. Count an `error` on either side as one inconclusive pair. When both sides are unknown, record the later category. Never bridge a gap. A `pass` followed by `fail` is a regression and the reverse is a recovery.
+- Group each direction separately by version pair, failing category and public rule code. Strip the two known workspace and lock prefixes. Only lowercase rule identifiers and underscores, up to 64 bytes, are retained. An empty rule means category-only evidence. Rank by project count, then distinct owners, then the version strings, category and code. Order members by project name.
+- Prefer a representative without lock regeneration at either end, then the fastest passing check, then the first project name. A missing regeneration marker does not guarantee identical dependency trees. The `refreshed` count refers to the target compiler. `reason` explains the group’s label. The reader keeps identities, event records and counters in memory, then sorts the events. It never mutates the measured matrix.
+
+### Output and verification
+
+The [combined report](../site/triage/report.json) contains sections with source hashes and stable group IDs. The four per-view JSON files include all affected commit pins in `groups[].items`, recoveries, per-pair totals and counts of unknown transitions by category. [Checksums](../site/triage/SHA256SUMS) cover both metadata files, all four inputs and the rendered reports. The manual verifier recounts transitions independently. The integration test compares every group and reruns the reader in reverse file order.
+
+Triage is a separate Blood package outside the measurement fingerprint. Changing its code or rendering the pages does not invalidate verdicts. Run the [replay guide](triage/README.md) before attributing a compiler change to a specific cause.

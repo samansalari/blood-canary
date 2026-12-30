@@ -1,0 +1,4 @@
+Package {
+    name: "canary_triage"
+    entry: "canary_triage.main"
+}

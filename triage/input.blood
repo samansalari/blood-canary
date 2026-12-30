@@ -1,0 +1,154 @@
+namespace canary_triage
+
+// Only consume the measured rows. Transition labels and exit codes are derived data.
+@derive(std.Json)
+pub struct Row {
+    compiler: str,
+    version: str,
+    verdict: str,
+    category: str,
+    evidence: str,
+    elapsed_ms: u64,
+}
+
+@derive(std.Json)
+pub struct Report {
+    schema: u64,
+    project: str,
+    commit: str,
+    rows: Vec<Row>,
+}
+
+priv fn folded(name: str) -> str {
+    std.text.ascii_lower_str(name)
+}
+
+// The publisher adds staging notes in this order. Never copy free-form messages.
+priv fn signature(raw: str) -> str {
+    let note = raw.strip_prefix("Pinned workspace inputs staged. ") catch { NotFound { .. } => raw.clone() }
+    let code = note.strip_prefix("Lock regenerated for this compiler. ") catch { NotFound { .. } => note.clone() }
+    if code.len() > 64 { return "" }
+    for i in 0..code.len() {
+        let b = code.byte(i)
+        if !std.text.is_ascii_lower(b) && b != 95 { return "" }
+    }
+    code
+}
+
+test "only public codes survive staging notes" {
+    assert signature("Pinned workspace inputs staged. Lock regenerated for this compiler. view_escapes") == "view_escapes"
+    assert signature("Lock regenerated for this compiler. ") == ""
+    assert signature("private user text") == ""
+    assert signature("é") == ""
+    assert folded("Ab-C/Repo.One") == "ab-c/repo.one"
+}
+
+priv fn repository(name: str) -> bool {
+    if name.len() > 140 { return false }
+    let parts = name.split("/")
+    if parts.len() != 2 { return false }
+    let owner = parts[0]
+    let repo = parts[1]
+    // Existing GitHub accounts can end with a hyphen (wink-/blood-forge).
+    if owner.is_empty() || owner.len() > 39 || owner.starts_with("-") { return false }
+    if repo.is_empty() || repo.len() > 100 || repo == "." || repo == ".." { return false }
+    for i in 0..name.len() {
+        let b = name.byte(i)
+        if std.text.is_ascii_alpha(b) || std.text.is_ascii_digit(b) || b == 45 || b == 47 { continue }
+        if i < owner.len() || (b != 46 && b != 95) { return false }
+    }
+    true
+}
+
+priv fn revision(sha: str) -> bool {
+    if sha.len() != 40 || sha == "0000000000000000000000000000000000000000" { return false }
+    for i in 0..40 {
+        if !std.text.is_ascii_hexdigit(sha.byte(i)) || std.text.is_ascii_upper(sha.byte(i)) { return false }
+    }
+    true
+}
+
+@derive(Copy)
+priv struct Release { major: u64, minor: u64, patch: u64 }
+
+priv fn component(s: str) -> Option<u64> {
+    let n = std.num.parse_u64(s) catch {
+        std.Malformed { .. } => return .None,
+        std.Overflow { .. } => return .None,
+    }
+    .Some(n)
+}
+
+priv fn release(s: str) -> Option<Release> {
+    if s.len() > 62 { return .None }
+    let parts = s.split(".")
+    if parts.len() != 3 { return .None }
+    let .Some(major) = component(parts[0]) else { return .None }
+    let .Some(minor) = component(parts[1]) else { return .None }
+    let .Some(patch) = component(parts[2]) else { return .None }
+    if s != "$major.$minor.$patch" { return .None }
+    .Some(Release { major, minor, patch })
+}
+
+priv fn consecutive(a: Release, b: Release) -> bool {
+    if b.major != a.major { return b.major > a.major && b.major - a.major == 1 && b.minor == 0 && b.patch == 0 }
+    if b.minor != a.minor { return b.minor > a.minor && b.minor - a.minor == 1 && b.patch == 0 }
+    b.patch > a.patch && b.patch - a.patch == 1
+}
+
+// Worker and dependency failures never establish a compiler rejection.
+// Reject contradictory records instead of silently rewriting their verdicts.
+priv fn blocked(category: str) -> bool {
+    match category {
+        "timeout" | "resource" | "worker-error" | "process" | "invalid-output" | "compiler-store" |
+        "missing-member" | "toolchain" | "dependency" | "lock-pin" | "offline-cache" |
+        "official-package-missing" | "authority-approval" | "manifest-refused" => true,
+        _ => category.starts_with("mirror-") || category.starts_with("member-"),
+    }
+}
+
+priv fn valid(r: Report) -> bool {
+    if r.schema != 1 || !repository(r.project) || !revision(r.commit) || r.rows.len() < 2 || r.rows.len() > 64 { return false }
+    let previous: Option<Release> = .None
+    for row in r.rows {
+        let .Some(current) = release(row.version) else { return false }
+        if row.compiler != "blood-${row.version}" { return false }
+        if previous is .Some(last) {
+            if !consecutive(last, current) { return false }
+        }
+        previous = .Some(current)
+        if row.verdict != "pass" && row.verdict != "fail" && row.verdict != "error" { return false }
+        if row.category.is_empty() || row.category.len() > 40 { return false }
+        if row.category.starts_with("-") || row.category.ends_with("-") || row.category.contains("--") { return false }
+        if (row.verdict == "pass") != (row.category == "none") { return false }
+        if row.verdict == "fail" && blocked(row.category) { return false }
+        for i in 0..row.category.len() {
+            let b = row.category.byte(i)
+            if !std.text.is_ascii_lower(b) && b != 45 { return false }
+        }
+    }
+    true
+}
+
+test "stable releases are adjacent numerically and canonical" {
+    let .Some(a) = release("0.0.9") else { assert false; return }
+    let .Some(b) = release("0.0.10") else { assert false; return }
+    let .Some(c) = release("0.1.0") else { assert false; return }
+    assert consecutive(a, b)
+    assert consecutive(b, c)
+    assert !consecutive(b, a)
+    assert !consecutive(a, a)
+    assert release("0.0.09").is_none()
+    assert release("0.0.18446744073709551616").is_none()
+}
+
+test "full pins and unambiguous owner and repository names" {
+    assert repository("Ab-c/.github")
+    assert repository("wink-/blood-forge")
+    assert !repository("org/..")
+    assert !repository("org/x/y")
+    assert !repository("/repo")
+    assert !repository("org/نام")
+    assert revision("0123456789abcdef0123456789abcdef01234567")
+    assert !revision("0123456789abcdef0123456789abcdef0123456x")
+}

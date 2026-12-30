@@ -1,0 +1,5 @@
+Package {
+    name: "repro"
+    version: "0.1.0"
+    entry: "repro.main"
+}

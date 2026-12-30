@@ -1,0 +1,87 @@
+namespace canary_triage
+
+priv fn sample(version: str, verdict: str, evidence: str, cost: u64) -> Row {
+    let category = match verdict { "pass" => "none", "fail" => "ownership", _ => "timeout" }
+    Row { compiler: "blood-$version", version: version.clone(), verdict: verdict.clone(), category,
+        evidence: evidence.clone(), elapsed_ms: cost }
+}
+
+priv fn pinned(name: str, move rows: Vec<Row>) -> Report {
+    Report { schema: 1, project: name.clone(), commit: "0123456789abcdef0123456789abcdef01234567", rows }
+}
+
+test "an inconclusive check breaks the chain in both directions" {
+    let index = empty_index()
+    let r = pinned("org/project", [
+        sample("0.0.26", "pass", "", 1), sample("0.0.27", "error", "", 0), sample("0.0.28", "fail", "", 0),
+    ])
+    assert ingest(mut index, r)
+    let summary = finish(move index)
+    assert summary.pairs == 2
+    assert summary.unknown_pairs == 2
+    assert summary.inconclusive.len() == 2
+    assert summary.groups.is_empty() && summary.recoveries.is_empty()
+}
+
+test "adjacent pass to fail changes stay separate across windows" {
+    let index = empty_index()
+    let r = pinned("org/r", [
+        sample("0.0.25", "pass", "", 1), sample("0.0.26", "fail", "view_escapes", 0),
+        sample("0.0.27", "pass", "", 2), sample("0.0.28", "fail", "view_escapes", 0),
+    ])
+    assert ingest(mut index, r)
+    let result = finish(move index)
+    assert result.regressions == 2 && result.groups.len() == 2
+    assert result.recoveries.len() == 1
+    assert result.recoveries[0].cost_ms == 2
+    assert result.groups[0].items[0].commit == r.commit
+    assert result.groups[1].before == "0.0.27"
+}
+
+test "case-folded owners count once and both locks affect representative choice" {
+    let index = empty_index()
+    let changed = pinned("ABC/one", [
+        sample("0.0.26", "pass", "Pinned workspace inputs staged. Lock regenerated for this compiler. ", 1),
+        sample("0.0.27", "fail", "", 0),
+    ])
+    let same = pinned("abc/two", [sample("0.0.26", "pass", "", 8), sample("0.0.27", "fail", "", 0)])
+    assert ingest(mut index, changed)
+    assert ingest(mut index, same)
+    let result = finish(move index)
+    let g = result.groups[0]
+    assert g.projects == 2 && g.owners == 1
+    assert g.refreshed == 0 && g.label == "lock-changed"
+    assert g.representative == same.project
+    let entry = section_group(g, "regression")
+    assert entry.members.len() == 2 && entry.commit.is_some()
+    assert entry.id.len() == 12
+}
+
+test "a recovery can have a regenerated lock on the older compiler" {
+    let index = empty_index()
+    let r = pinned("org/project", [
+        sample("0.0.26", "fail", "Lock regenerated for this compiler. view_escapes", 0),
+        sample("0.0.27", "pass", "", 1),
+    ])
+    assert ingest(mut index, r)
+    let result = finish(move index)
+    assert result.groups.is_empty()
+    assert result.recoveries[0].label == "lock-changed"
+    assert result.recoveries[0].code == "view_escapes"
+    assert result.recoveries[0].refreshed == 0
+}
+
+test "hints follow release-specific evidence and expire" {
+    let w = Window { before: "0.0.26", after: "0.0.27" }
+    let next = Window { before: "0.0.27", after: "0.0.28" }
+    let (migration, why) = explain(w, "manifest-schema", "", false)
+    assert migration == "migration-likely" && why.contains("Grant.source")
+    let (candidate, evidence) = explain(w, "ownership", "view_escapes", true)
+    assert candidate == "compiler-candidate" && evidence.contains("#3109")
+    let (mixed, _) = explain(w, "service-wiring", "service_wiring", true)
+    assert mixed == "needs-review"
+    let (later, _) = explain(next, "ownership", "view_escapes", false)
+    assert later == "needs-review"
+    let (later_schema, _) = explain(next, "manifest-schema", "", true)
+    assert later_schema == "lock-changed"
+}

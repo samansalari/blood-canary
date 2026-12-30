@@ -1,7 +1,7 @@
 """One explicit local run. No schedule, publishing credentials, commits or pushes."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import contextlib
 from datetime import datetime, timezone
 import hashlib
@@ -15,6 +15,7 @@ import tempfile
 import live
 import report
 import scan
+import triage as triage_dashboard
 import verify_live
 
 
@@ -118,55 +119,95 @@ def verify_benchmark():
 
 def triage_inputs():
     """The published row files the triage report is built from, benchmark and live."""
-    pinned = Path("site") / live.load(Path("site/latest.json"))["data"]
     return [
-        ("live/trial", "site/live/trial.jsonl"),
-        ("live/original", "site/live/original.jsonl"),
-        ("benchmark/trial", str(pinned.with_name(pinned.stem + "-trial.jsonl"))),
-        ("benchmark/original", str(pinned)),
+        (key.replace("-", "/"), str(Path("site") / source))
+        for key, _, source, _ in triage_dashboard.inputs(Path("site"))
     ]
 
 
 def triage():
-    """Group verdict changes in the published rows. Reads rows and runs no compiler."""
+    """Group changes and render the dashboard without running any project checks."""
     names = [part for pair in triage_inputs() for part in pair]
     subprocess.run(["./canary-triage", "site/triage", *names], check=True)
     verify_triage()
+    triage_dashboard.publish("./canary-triage", Path("site"))
+    triage_dashboard.verify_manifest(Path("site"))
+
+
+def verify_section(section, rows):
+    """Check pair totals and membership against votes, independent of stored transition labels."""
+    name = section["name"]
+    require = verify_live.require
+    require(section["projects"] == len(rows), f"{name} project count disagrees")
+    pairs, changes, unknown = defaultdict(Counter), Counter(), Counter()
+    for row in rows:
+        cells = row["rows"]
+        for a, b in zip(cells, cells[1:]):
+            pair = a["version"], b["version"]
+            before, after = a["verdict"], b["verdict"]
+            kind = report.transition(before, after)
+            pairs[pair][kind.replace("-", "_")] += 1
+            if kind == "inconclusive":
+                reason = b if after == "error" else a
+                unknown[pair, before, after, reason["category"]] += 1
+            elif kind in ("regression", "recovered"):
+                failed = b if after == "fail" else a
+                changes[pair, kind, failed["category"], row["project"]] += 1
+
+    columns = ("regression", "recovered", "stable", "still_failing", "inconclusive")
+    reported = {
+        (p["from"], p["to"]): {k: p[k] for k in columns} for p in section["pairs"]
+    }
+    expected = {pair: {k: counts[k] for k in columns} for pair, counts in pairs.items()}
+    require(
+        reported == expected and len(reported) == len(section["pairs"]),
+        f"{name} pair totals disagree with the measured rows",
+    )
+
+    actual = Counter()
+    for group in section["groups"]:
+        kind = group["kind"]
+        require(
+            kind in ("regression", "recovery")
+            and group["projects"] == len(group["members"]),
+            f"{name} {kind} groups disagree with member counts",
+        )
+        column = "recovered" if kind == "recovery" else "regression"
+        pair = group["from"], group["to"]
+        for project in group["members"]:
+            actual[pair, column, group["category"], project] += 1
+    require(actual == changes, f"{name} change groups disagree with the measured rows")
+
+    blocked = Counter()
+    for item in section["inconclusive"]:
+        before, after = item["before"], item["after"]
+        require("error" in (before, after), f"{name} counts an unknown as a verdict")
+        pair = item["from"], item["to"]
+        blocked[pair, before, after, item["category"]] += item["count"]
+    require(
+        blocked == unknown,
+        f"{name} inconclusive changes disagree with the measured rows",
+    )
 
 
 def verify_triage():
     """The report must describe the rows beside it, and its totals must match a recount."""
     require = verify_live.require
-    stale = "triage report is stale: run python3 automation/manual.py triage --output DIR"
+    stale = (
+        "triage report is stale: run python3 automation/manual.py triage --output DIR"
+    )
     sections = live.load(Path("site/triage/report.json"))["sections"]
     require(Path("site/triage/report.md").is_file(), stale)
-    require(len(sections) == len(triage_inputs()), stale)
-    for section, (name, path) in zip(sections, triage_inputs()):
+    inputs = triage_inputs()
+    require(len(sections) == len(inputs), stale)
+    for section, (name, path) in zip(sections, inputs):
         data = Path(path).read_bytes()
         require(
             (section["name"], section["source"], section["sha256"])
             == (name, path, hashlib.sha256(data).hexdigest()),
             stale,
         )
-        rows = [json.loads(line) for line in data.decode().splitlines()]
-        seen = Counter(change for row in rows for change in row["transitions"])
-        for kind, column in (("regression", "regression"), ("recovery", "recovered")):
-            grouped = sum(
-                len(g["members"]) for g in section["groups"] if g["kind"] == kind
-            )
-            require(
-                grouped == sum(p[column] for p in section["pairs"]) == seen[column],
-                f"{name} {kind} groups disagree with the measured rows",
-            )
-        require(
-            sum(u["count"] for u in section["inconclusive"]) == seen["inconclusive"],
-            f"{name} inconclusive changes disagree with the measured rows",
-        )
-        require(
-            all(u["before"] == "error" or u["after"] == "error" for u in section["inconclusive"])
-            and all(g["projects"] == len(g["members"]) for g in section["groups"]),
-            f"{name} counts an unknown as a verdict",
-        )
+        verify_section(section, [json.loads(line) for line in data.splitlines()])
     print(f"Verified triage of {len(sections)} row files")
 
 
@@ -178,10 +219,14 @@ def run(args):
         verify_benchmark()
         verify_live.verify(live.ROOT)
         verify_triage()
+        triage_dashboard.verify_manifest(Path("site"))
         return
     os.environ["DOCKER_DEFAULT_PLATFORM"] = "linux/amd64"
     os.environ["CANARY_RUN_ID"] = datetime.now(timezone.utc).strftime("%Y%m%d%H%M%S%f")
-    if args.command == "dashboard":
+    if args.command == "triage":
+        verify_benchmark()
+        verify_live.verify(live.ROOT)
+    elif args.command == "dashboard":
         verify_live.verify(live.ROOT, check_badges=False)
         live.redraw()
         verify_live.verify(live.ROOT)
@@ -250,10 +295,14 @@ def main():
         for directory in ("site", "automation", "triage"):
             shutil.copytree(directory, root / directory)
         with contextlib.chdir(root):
-            subprocess.run([binary, "build", "-o", "canary"], check=True)
+            if args.command != "triage":
+                subprocess.run([binary, "build", "-o", "canary"], check=True)
             if args.command != "project":
-                entry = "blood_canary.triage.main"
-                subprocess.run([binary, "build", entry, "-o", "canary-triage"], check=True)
+                subprocess.run(
+                    [binary, "build", "-o", "../canary-triage"],
+                    cwd="triage",
+                    check=True,
+                )
             run(args)
 
 

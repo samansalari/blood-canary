@@ -85,7 +85,10 @@ class LocalManager(unittest.TestCase):
 
 def measured(project, *verdicts):
     """A published row whose transitions follow from its verdicts."""
-    rows = [dict(version=f"0.0.{i}", verdict=v, category="x") for i, v in enumerate(verdicts)]
+    rows = [
+        dict(version=f"0.0.{8 + i}", verdict=v, category="x")
+        for i, v in enumerate(verdicts)
+    ]
     changes = [manual.report.transition(a, b) for a, b in zip(verdicts, verdicts[1:])]
     return dict(project=project, rows=rows, transitions=changes)
 
@@ -96,7 +99,8 @@ class Triage(unittest.TestCase):
         Path("site/live").mkdir(parents=True)
         Path("site/history").mkdir()
         Path("site/triage").mkdir()
-        Path("site/latest.json").write_text('{"data": "history/0.0.9.jsonl"}')
+        for folder in (Path("site"), Path("site/live")):
+            (folder / "latest.json").write_text('{"versions": ["0.0.8", "0.0.9"]}')
         rows = [
             measured("a/p", "pass", "fail"),
             measured("a/q", "pass", "fail"),
@@ -107,16 +111,37 @@ class Triage(unittest.TestCase):
         sections = []
         for name, path in manual.triage_inputs():
             Path(path).write_text(text)
-            group = dict(kind="regression", projects=2, members=["a/p", "a/q"])
-            back = dict(kind="recovery", projects=1, members=["b/r"])
+            pair = {"from": "0.0.8", "to": "0.0.9"}
+            group = dict(
+                pair,
+                kind="regression",
+                category="x",
+                projects=2,
+                members=["a/p", "a/q"],
+            )
+            back = dict(
+                pair, kind="recovery", category="x", projects=1, members=["b/r"]
+            )
             sections.append(
                 dict(
                     name=name,
                     source=path,
                     sha256=hashlib.sha256(text.encode()).hexdigest(),
-                    pairs=[dict(regression=2, recovered=1)],
+                    projects=4,
+                    pairs=[
+                        dict(
+                            pair,
+                            regression=2,
+                            recovered=1,
+                            stable=0,
+                            still_failing=0,
+                            inconclusive=1,
+                        )
+                    ],
                     groups=[group, back],
-                    inconclusive=[dict(before="pass", after="error", count=1)],
+                    inconclusive=[
+                        dict(pair, before="pass", after="error", category="x", count=1)
+                    ],
                 )
             )
         Path("site/triage/report.md").write_text("report")
@@ -146,6 +171,8 @@ class Triage(unittest.TestCase):
             # A member dropped from a group, or an unknown counted as a verdict, is refused.
             sections[0]["groups"][0]["members"] = ["a/p"]
             self.refused(sections, "regression groups disagree")
+            sections[0]["groups"][0]["members"] = ["a/p", "c/s"]
+            self.refused(sections, "change groups disagree")
             sections[0]["groups"][0]["members"] = ["a/p", "a/q"]
             sections[1]["inconclusive"][0]["after"] = "fail"
             self.refused(sections, "counts an unknown as a verdict")
@@ -158,31 +185,97 @@ class Triage(unittest.TestCase):
                 rows.write(json.dumps(measured("d/t", "pass", "pass")) + "\n")
             self.refused(sections, "stale")
 
-    def test_triage_command_reads_published_rows_and_runs_no_scan(self):
+    def test_transition_recount_uses_verdicts(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
-            Path("site").mkdir()
+            section = self.published()[0]
+            rows = [
+                json.loads(line)
+                for line in Path(section["source"]).read_bytes().splitlines()
+            ]
+            # Leave all transition strings unchanged. Correct totals must reflect the new verdict.
+            rows[0]["rows"][1]["verdict"] = "error"
+            with self.assertRaisesRegex(ValueError, "pair totals disagree"):
+                manual.verify_section(section, rows)
+
+    def test_triage_command_reads_published_rows_and_runs_no_scan(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            contextlib.chdir(tmp),
+            patch.dict(os.environ),
+        ):
+            self.published()
             Path("automation").mkdir()
             Path("triage").mkdir()
-            Path("site/latest.json").write_text('{"data": "history/0.0.9.jsonl"}')
             with (
                 patch("sys.argv", ["manual.py", "triage", "--output", "out"]),
                 patch("subprocess.run") as run,
+                patch.object(manual, "verify_benchmark") as benchmark,
+                patch.object(manual.verify_live, "verify") as live,
                 patch.object(manual, "verify_triage") as verify,
+                patch.object(manual.triage_dashboard, "publish") as render,
+                patch.object(manual.triage_dashboard, "verify_manifest") as manifest,
                 patch.object(manual, "measure") as measure,
                 contextlib.redirect_stdout(io.StringIO()),
             ):
                 manual.main()
             commands = [call.args[0] for call in run.call_args_list]
-            self.assertEqual(commands[0][1:], ["build", "-o", "canary"])
+            self.assertEqual(commands[0][1:], ["build", "-o", "../canary-triage"])
+            self.assertEqual(run.call_args_list[0].kwargs["cwd"], "triage")
             self.assertEqual(
-                commands[1][1:],
-                ["build", "blood_canary.triage.main", "-o", "canary-triage"],
+                commands[1][:4],
+                [
+                    "./canary-triage",
+                    "site/triage",
+                    "live/trial",
+                    "site/live/trial.jsonl",
+                ],
             )
-            self.assertEqual(
-                commands[2][:4],
-                ["./canary-triage", "site/triage", "live/trial", "site/live/trial.jsonl"],
-            )
-            self.assertEqual(len(commands), 3)
+            self.assertEqual(len(commands), 2)
+            benchmark.assert_called_once()
+            live.assert_called_once_with(manual.live.ROOT)
             verify.assert_called_once()
+            render.assert_called_once_with("./canary-triage", Path("site"))
+            manifest.assert_called_once_with(Path("site"))
             measure.assert_not_called()
             self.assertTrue(Path("out/latest.json").is_file())
+
+    def test_verify_checks_the_manifest_without_building(self):
+        with (
+            patch("sys.argv", ["manual.py", "verify"]),
+            patch("subprocess.run") as run,
+            patch.object(manual, "verify_benchmark"),
+            patch.object(manual.verify_live, "verify"),
+            patch.object(manual, "verify_triage") as verify,
+            patch.object(
+                manual.triage_dashboard,
+                "verify_manifest",
+                side_effect=ValueError("stale"),
+            ),
+            self.assertRaisesRegex(ValueError, "stale"),
+        ):
+            manual.main()
+        verify.assert_called_once()
+        run.assert_not_called()
+
+    def test_invalid_live_pins_stop_before_rendering(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            contextlib.chdir(tmp),
+            patch.dict(os.environ),
+        ):
+            self.published()
+            Path("automation").mkdir()
+            Path("triage").mkdir()
+            with (
+                patch("sys.argv", ["manual.py", "triage", "--output", "out"]),
+                patch("subprocess.run"),
+                patch.object(manual, "verify_benchmark"),
+                patch.object(
+                    manual.verify_live, "verify", side_effect=ValueError("bad pins")
+                ),
+                patch.object(manual, "triage") as render,
+                self.assertRaisesRegex(ValueError, "bad pins"),
+            ):
+                manual.main()
+            render.assert_not_called()
+            self.assertFalse(Path("out").exists())

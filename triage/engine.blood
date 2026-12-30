@@ -1,0 +1,211 @@
+namespace canary_triage
+
+@derive(std.Json)
+pub struct Item { project: str, commit: str }
+
+@derive(std.Json)
+pub struct Group {
+    before: str,
+    after: str,
+    category: str,
+    code: str,
+    label: str,
+    reason: str,
+    projects: u64,
+    owners: u64,
+    refreshed: u64,
+    representative: str,
+    cost_ms: u64,
+    items: Vec<Item>,
+}
+
+@derive(std.Json)
+pub struct Window {
+    before: str,
+    after: str,
+    pairs: u64 = 0,
+    unknown_pairs: u64 = 0,
+    regressions: u64 = 0,
+    recoveries: u64 = 0,
+    stable: u64 = 0,
+    still_failing: u64 = 0,
+}
+
+@derive(std.Json)
+pub struct Summary {
+    schema: u64 = 1,
+    projects: u64,
+    pairs: u64,
+    unknown_pairs: u64,
+    regressions: u64,
+    versions: Vec<str>,
+    windows: Vec<Window>,
+    groups: Vec<Group>,
+    recoveries: Vec<Group>,
+    inconclusive: Vec<TriageUnknown>,
+}
+
+// The window index identifies both versions within one validated matrix.
+// Retain a pin for each hit, never the raw diagnostic or a whole input row.
+struct Hit {
+    window: u64,
+    category: str,
+    code: str,
+    project: str,
+    commit: str,
+    refreshed: bool,
+    changed_lock: bool,
+    cost: u64,
+}
+
+struct Index {
+    seen: Set<str>,
+    versions: Vec<str>,
+    windows: Vec<Window>,
+    hits: Vec<Hit>,
+    recoveries: Vec<Hit>,
+    unknowns: Map<str, u64>,
+}
+
+priv fn empty_index() -> Index {
+    Index { seen: Set.new(), versions: [], windows: [], hits: [], recoveries: [], unknowns: Map.new() }
+}
+
+priv fn regenerated(row: Row) -> bool {
+    row.evidence.starts_with("Lock regenerated for this compiler. ") ||
+        row.evidence.starts_with("Pinned workspace inputs staged. Lock regenerated for this compiler. ")
+}
+
+priv fn hit(i: u64, report: Report, bad: Row, good: Row) -> Hit {
+    Hit {
+        window: i, category: bad.category.clone(), code: signature(bad.evidence),
+        project: report.project.clone(), commit: report.commit.clone(),
+        refreshed: regenerated(report.rows[i + 1]), changed_lock: regenerated(bad) || regenerated(good),
+        cost: good.elapsed_ms,
+    }
+}
+
+priv fn ingest(mut index: Index, report: Report) -> bool {
+    if !valid(report) || !index.seen.insert(folded(report.project)) { return false }
+    if index.versions.is_empty() {
+        for row in report.rows { index.versions.push(row.version.clone()) }
+        for i in 1..report.rows.len() {
+            index.windows.push(Window { before: report.rows[i - 1].version.clone(), after: report.rows[i].version.clone() })
+        }
+    } else {
+        if report.rows.len() != index.versions.len() { return false }
+        for i in 0..report.rows.len() {
+            if report.rows[i].version != index.versions[i] { return false }
+        }
+    }
+    // Always advance one row. An unknown breaks the chain in both directions.
+    for i in 0..index.windows.len() {
+        let a = report.rows[i]
+        let b = report.rows[i + 1]
+        index.windows[i].pairs += 1
+        if a.verdict == "error" || b.verdict == "error" {
+            index.windows[i].unknown_pairs += 1
+            let why = if b.verdict == "error" { b.category.clone() } else { a.category.clone() }
+            bump(mut index.unknowns, "${a.version}\n${b.version}\n${a.verdict}\n${b.verdict}\n$why")
+        } else if a.verdict == "pass" && b.verdict == "fail" {
+            index.windows[i].regressions += 1
+            index.hits.push(hit(i, report, b, a))
+        } else if a.verdict == "fail" && b.verdict == "pass" {
+            index.windows[i].recoveries += 1
+            index.recoveries.push(hit(i, report, a, b))
+        } else if a.verdict == "pass" {
+            index.windows[i].stable += 1
+        } else {
+            index.windows[i].still_failing += 1
+        }
+    }
+    true
+}
+
+// A release-specific explanation expires with its window. Do not infer an
+// intended change from the category alone or claim a compiler bug from a vote.
+priv fn explain(w: Window, category: str, code: str, touched: bool) -> (str, str) {
+    if w.before == "0.0.26" && w.after == "0.0.27" {
+        if category == "manifest-schema" && code.is_empty() {
+            return ("migration-likely", "0.0.27 requires Grant.source. Confirm the missing field in the original diagnostic.")
+        }
+        if category == "ownership" && code == "view_escapes" {
+            return ("compiler-candidate", "A discarded clone reproduces this code on 0.0.27 and 0.0.28. Compare Blood #3109 before attributing other members.")
+        }
+        if category == "service-wiring" && code == "service_wiring" {
+            return ("needs-review", "This code covers different provider, lifetime and capability checks. Replay each cause separately.")
+        }
+    }
+    if touched {
+        return ("lock-changed", "At least one check regenerated its lock. Compare dependency revisions before attributing a compiler change.")
+    }
+    ("needs-review", "The checker rejected a previously accepted project. Replay the pinned revision and reduce the failing expression.")
+}
+
+priv fn same(a: Hit, b: Hit) -> bool {
+    a.window == b.window && a.category == b.category && a.code == b.code
+}
+
+priv fn cheaper(a: Hit, b: Hit) -> bool {
+    if a.changed_lock != b.changed_lock { return !a.changed_lock }
+    a.cost < b.cost
+}
+
+priv fn rank(a: Group, b: Group) -> Ordering {
+    b.projects.cmp(a.projects).then(b.owners.cmp(a.owners))
+        .then(a.before.cmp(b.before)).then(a.after.cmp(b.after))
+        .then(a.category.cmp(b.category)).then(a.code.cmp(b.code))
+}
+
+priv fn group_hits(mut hits: Vec<Hit>, windows: Vec<Window>, recovery: bool) -> Vec<Group> {
+    hits.sort_by { a, b =>
+        a.window.cmp(b.window).then(a.category.cmp(b.category)).then(a.code.cmp(b.code)).then(a.project.cmp(b.project))
+    }
+    let groups: Vec<Group> = []
+    let i: u64 = 0
+    while i < hits.len() {
+        let first = hits[i]
+        let w = windows[first.window]
+        let items: Vec<Item> = []
+        let owners: Set<str> = Set.new()
+        let refreshed: u64 = 0
+        let touched = false
+        let best = i
+        while i < hits.len() && same(first, hits[i]) {
+            let h = hits[i]
+            items.push(Item { project: h.project.clone(), commit: h.commit.clone() })
+            let _ = owners.insert(folded(h.project.split("/")[0]))
+            if h.refreshed { refreshed += 1 }
+            if h.changed_lock { touched = true }
+            if cheaper(h, hits[best]) { best = i }
+            i += 1
+        }
+        let (label, reason) = if recovery {
+            if touched { ("lock-changed", "The check recovered with regenerated inputs. Compare the two locks.") }
+            else { ("recovered", "The next compiler accepted the same revision.") }
+        } else { explain(w, first.category, first.code, touched) }
+        groups.push(Group {
+            before: w.before.clone(), after: w.after.clone(), category: first.category.clone(), code: first.code.clone(),
+            label, reason, projects: items.len(), owners: owners.len(), refreshed,
+            representative: hits[best].project.clone(), cost_ms: hits[best].cost, items,
+        })
+    }
+    groups.sort_by { a, b => rank(a, b) }
+    groups
+}
+
+priv fn finish(move index: Index) -> Summary {
+    let pairs: u64 = 0
+    let unknown_pairs: u64 = 0
+    for w in index.windows {
+        pairs += w.pairs
+        unknown_pairs += w.unknown_pairs
+    }
+    let groups = group_hits(mut index.hits, index.windows, false)
+    let recoveries = group_hits(mut index.recoveries, index.windows, true)
+    let inconclusive = unknown_pairs_by_cause(index.unknowns)
+    Summary {
+        projects: index.seen.len(), pairs, unknown_pairs, regressions: index.hits.len(),
+        versions: move index.versions, windows: move index.windows, groups, recoveries, inconclusive,
+    }
+}

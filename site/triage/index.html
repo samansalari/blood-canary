@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regression triage · Blood Canary</title>
+<style>
+body{margin:auto;max-width:1050px;padding:24px 4% 80px;background:#f7f6f1;color:#191918;
+font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px}
+nav,.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+header{background:#171716;color:#faf8ec;padding:clamp(18px,4vw,40px);border-radius:12px;margin:16px 0}
+header strong{color:#f5d547;font:700 13px monospace;letter-spacing:2px}
+header strong:before{content:"";display:inline-block;width:9px;height:9px;background:#d64036;margin-right:10px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.1;margin:12px 0}
+header p{max-width:74ch;margin-bottom:0}
+section{margin-top:32px;scroll-margin-top:12px;border-top:4px solid #191918}
+h2{margin:12px 0 4px}
+section p,.links{margin:6px 0 12px}
+table{width:100%;text-align:right;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #d2d0c7;padding:8px 3px}
+th:first-child{text-align:left}
+td:last-child{font-weight:bold;background:#f5d547}
+ol{padding-left:24px}
+li{padding:10px 0;border-bottom:1px solid #d2d0c7}
+li p{font-size:14px;margin:5px 0}
+summary{cursor:pointer;margin-top:1em;font-weight:600}
+li span{display:inline-block;font-size:14px}
+mark{display:inline-block;padding:1px 5px;border-radius:3px;background:#e5e3d6;color:#191918}
+mark.compiler-candidate{background:#f5d547}
+mark.migration-likely{background:#d7e7de}
+@media(max-width:360px){table{font-size:12px}}
+small{display:block;font:13px/1.6 monospace;color:#55544a}
+</style></head>
+<body><nav aria-label="Project"><a href="https://github.com/samansalari/blood-canary#readme">Blood Canary</a>
+<a href="../live/index.html">Live index</a><a href="../index.html">Pinned benchmark</a>
+<a href="https://github.com/samansalari/blood-canary/tree/main/docs/triage/trim-end-view">Reproduction · view_escapes</a>
+<a href="report.md">Full report (Markdown)</a>
+<a href="report.json">All transitions (JSON)</a>
+<a href="SHA256SUMS">SHA-256 checksums</a></nav>
+<header><strong>BLOOD CANARY / ANALYSIS</strong><h1>Regression triage</h1>
+<p>A regression means the same commit passed on one compiler and failed on the next.
+Pairs with an unknown result never count as regressions. A rejection alone does not establish a compiler bug.</p></header>
+<p>Read each report separately. Projects can overlap, and the upgrade trial may regenerate locks.
+Groups are ranked by affected projects, then distinct owners.</p>
+<nav aria-label="Reports"><a href="#live-trial">Live index · Upgrade trial</a><a href="#live-original">Live index · Original locks</a><a href="#benchmark-trial">Benchmark · Upgrade trial</a><a href="#benchmark-original">Benchmark · Original locks</a></nav><main><section id="live-trial"><h2>Live index · Upgrade trial</h2>
+<small>2026-12-30T18:30:27+00:00 · linux-x86_64</small>
+<p>3,753 projects · 601 regressions · 9 groups</p>
+<div class="links"><a href="live-trial.json">All affected commits (JSON)</a>
+<a href="../live/trial.jsonl">Source rows (JSONL)</a></div>
+<table aria-label="Live index · Upgrade trial transitions"><thead><tr><th>Compiler pair</th><th>Pairs</th>
+<th>Unknown</th><th>Regressions</th></tr></thead><tbody><tr><th scope="row">0.0.26 → 0.0.27</th>
+<td>3,753</td><td>200</td><td>601</td></tr><tr><th scope="row">0.0.27 → 0.0.28</th>
+<td>3,753</td><td>172</td><td>0</td></tr></tbody></table>
+<ol><li><strong>manifest-schema</strong> <span>· 527 projects · 412 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="migration-likely">migration-likely</mark></small>
+<p>0.0.27 requires Grant.source. Confirm the missing field in the original diagnostic.</p>
+Representative · <a href="https://github.com/AzrielTheHellrazor/bwatch/tree/b56d72924893bb0b6543a37c627776be128a3476">AzrielTheHellrazor/bwatch @ b56d729</a></li><li><strong>ownership</strong> <span>· 36 projects · 31 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="lock-changed">lock-changed</mark></small>
+<p>At least one check regenerated its lock. Compare dependency revisions before attributing a compiler change.</p>
+Representative · <a href="https://github.com/Bernardxu123/sudu/tree/3408ea986a9a6075620315358b2a96e7f0aa0e9b">Bernardxu123/sudu @ 3408ea9</a></li><li><strong>service-wiring / service_wiring</strong> <span>· 24 projects · 20 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="needs-review">needs-review</mark></small>
+<p>This code covers different provider, lifetime and capability checks. Replay each cause separately.</p>
+Representative · <a href="https://github.com/sxndmxn/deadlock-build-sync/tree/41ce292b82999605f41efc78fa6680f1a40e2dd5">sxndmxn/deadlock-build-sync @ 41ce292</a></li><li><strong>unclassified / non_exhaustive_match</strong> <span>· 4 projects · 3 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="lock-changed">lock-changed</mark></small>
+<p>At least one check regenerated its lock. Compare dependency revisions before attributing a compiler change.</p>
+Representative · <a href="https://github.com/amscotti/gb.blood/tree/673dab1c3811b60fb7e4421fb0da9710e8c9b081">amscotti/gb.blood @ 673dab1</a></li><li><strong>unclassified / trait_impl</strong> <span>· 3 projects · 3 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="lock-changed">lock-changed</mark></small>
+<p>At least one check regenerated its lock. Compare dependency revisions before attributing a compiler change.</p>
+Representative · <a href="https://github.com/one-raven/bloodtorch/tree/22710ab971ea93f75f6a7e99496062d130b42a89">one-raven/bloodtorch @ 22710ab</a></li><li><strong>unclassified / type_mismatch</strong> <span>· 3 projects · 3 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="lock-changed">lock-changed</mark></small>
+<p>At least one check regenerated its lock. Compare dependency revisions before attributing a compiler change.</p>
+Representative · <a href="https://github.com/ZeroSkere/blood-mcp/tree/9aa9e525c22918671510c5f347ddabf534290f9e">ZeroSkere/blood-mcp @ 9aa9e52</a></li><li><strong>ownership / view_escapes</strong> <span>· 2 projects · 2 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="compiler-candidate">compiler-candidate</mark></small>
+<p>A discarded clone reproduces this code on 0.0.27 and 0.0.28. Compare Blood #3109 before attributing other members.</p>
+Representative · <a href="https://github.com/JUVOJustin/mail-body-structure/tree/119c83c1ab08f667ea09f0123268a77548580109">JUVOJustin/mail-body-structure @ 119c83c</a></li><li><strong>unclassified / type_argument</strong> <span>· 1 project · 1 owner</span>
+<small>0.0.26 → 0.0.27 · <mark class="lock-changed">lock-changed</mark></small>
+<p>At least one check regenerated its lock. Compare dependency revisions before attributing a compiler change.</p>
+Representative · <a href="https://github.com/Cameron-Lyons/heme/tree/dcd82229b65b3b4f91b266cf5c7f2bb1a3aa73cd">Cameron-Lyons/heme @ dcd8222</a></li><li><strong>unclassified / unhandled_failure</strong> <span>· 1 project · 1 owner</span>
+<small>0.0.26 → 0.0.27 · <mark class="lock-changed">lock-changed</mark></small>
+<p>At least one check regenerated its lock. Compare dependency revisions before attributing a compiler change.</p>
+Representative · <a href="https://github.com/osmund-os/osmund-wm/tree/651c8ed3ca364590188e984ab795819557e851a8">osmund-os/osmund-wm @ 651c8ed</a></li></ol><details><summary>Recovery groups (3)</summary><ol><li><strong>manifest-schema</strong> <span>· 6 projects · 5 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="recovered">recovered</mark></small>
+<p>The next compiler accepted the same revision.</p>
+Representative · <a href="https://github.com/c17r/hibp/tree/20900f0dd2592715e224378df6ba63f2d5cfc281">c17r/hibp @ 20900f0</a></li><li><strong>unresolved-symbol / unbound_name</strong> <span>· 2 projects · 1 owner</span>
+<small>0.0.26 → 0.0.27 · <mark class="lock-changed">lock-changed</mark></small>
+<p>The check recovered with regenerated inputs. Compare the two locks.</p>
+Representative · <a href="https://github.com/phren0logy/blood-avidity/tree/097ae37c7702836772c39ed7bd216b42b67fb956">phren0logy/blood-avidity @ 097ae37</a></li><li><strong>service-wiring / service_wiring</strong> <span>· 1 project · 1 owner</span>
+<small>0.0.26 → 0.0.27 · <mark class="recovered">recovered</mark></small>
+<p>The next compiler accepted the same revision.</p>
+Representative · <a href="https://github.com/JorgeDelgadillo/jd-portfolio/tree/fbdf52ecf7ab56a0a6978813e28c57b7023b5462">JorgeDelgadillo/jd-portfolio @ fbdf52e</a></li></ol></details></section>
+<section id="live-original"><h2>Live index · Original locks</h2>
+<small>2026-12-30T18:30:27+00:00 · linux-x86_64</small>
+<p>3,753 projects · 244 regressions · 3 groups</p>
+<div class="links"><a href="live-original.json">All affected commits (JSON)</a>
+<a href="../live/original.jsonl">Source rows (JSONL)</a></div>
+<table aria-label="Live index · Original locks transitions"><thead><tr><th>Compiler pair</th><th>Pairs</th>
+<th>Unknown</th><th>Regressions</th></tr></thead><tbody><tr><th scope="row">0.0.26 → 0.0.27</th>
+<td>3,753</td><td>1,953</td><td>244</td></tr><tr><th scope="row">0.0.27 → 0.0.28</th>
+<td>3,753</td><td>1,334</td><td>0</td></tr></tbody></table>
+<ol><li><strong>manifest-schema</strong> <span>· 232 projects · 193 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="migration-likely">migration-likely</mark></small>
+<p>0.0.27 requires Grant.source. Confirm the missing field in the original diagnostic.</p>
+Representative · <a href="https://github.com/AzrielTheHellrazor/bwatch/tree/b56d72924893bb0b6543a37c627776be128a3476">AzrielTheHellrazor/bwatch @ b56d729</a></li><li><strong>ownership</strong> <span>· 10 projects · 10 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="needs-review">needs-review</mark></small>
+<p>The checker rejected a previously accepted project. Replay the pinned revision and reduce the failing expression.</p>
+Representative · <a href="https://github.com/Bernardxu123/sudu/tree/3408ea986a9a6075620315358b2a96e7f0aa0e9b">Bernardxu123/sudu @ 3408ea9</a></li><li><strong>service-wiring / service_wiring</strong> <span>· 2 projects · 2 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="needs-review">needs-review</mark></small>
+<p>This code covers different provider, lifetime and capability checks. Replay each cause separately.</p>
+Representative · <a href="https://github.com/sxndmxn/deadlock-build-sync/tree/41ce292b82999605f41efc78fa6680f1a40e2dd5">sxndmxn/deadlock-build-sync @ 41ce292</a></li></ol><details><summary>Recovery groups (2)</summary><ol><li><strong>manifest-schema</strong> <span>· 6 projects · 5 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="recovered">recovered</mark></small>
+<p>The next compiler accepted the same revision.</p>
+Representative · <a href="https://github.com/c17r/hibp/tree/20900f0dd2592715e224378df6ba63f2d5cfc281">c17r/hibp @ 20900f0</a></li><li><strong>service-wiring / service_wiring</strong> <span>· 1 project · 1 owner</span>
+<small>0.0.26 → 0.0.27 · <mark class="recovered">recovered</mark></small>
+<p>The next compiler accepted the same revision.</p>
+Representative · <a href="https://github.com/JorgeDelgadillo/jd-portfolio/tree/fbdf52ecf7ab56a0a6978813e28c57b7023b5462">JorgeDelgadillo/jd-portfolio @ fbdf52e</a></li></ol></details></section>
+<section id="benchmark-trial"><h2>Benchmark · Upgrade trial</h2>
+<small>2026-12-30 · linux-x86_64</small>
+<p>100 projects · 17 regressions · 2 groups</p>
+<div class="links"><a href="benchmark-trial.json">All affected commits (JSON)</a>
+<a href="../history/0.0.28-trial.jsonl">Source rows (JSONL)</a></div>
+<table aria-label="Benchmark · Upgrade trial transitions"><thead><tr><th>Compiler pair</th><th>Pairs</th>
+<th>Unknown</th><th>Regressions</th></tr></thead><tbody><tr><th scope="row">0.0.26 → 0.0.27</th>
+<td>100</td><td>5</td><td>17</td></tr><tr><th scope="row">0.0.27 → 0.0.28</th>
+<td>100</td><td>4</td><td>0</td></tr></tbody></table>
+<ol><li><strong>manifest-schema</strong> <span>· 16 projects · 13 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="migration-likely">migration-likely</mark></small>
+<p>0.0.27 requires Grant.source. Confirm the missing field in the original diagnostic.</p>
+Representative · <a href="https://github.com/OneNoted/blood-lode/tree/b966b3094d71b58f399d867228cc0e5eed0e7f41">OneNoted/blood-lode @ b966b30</a></li><li><strong>service-wiring / service_wiring</strong> <span>· 1 project · 1 owner</span>
+<small>0.0.26 → 0.0.27 · <mark class="needs-review">needs-review</mark></small>
+<p>This code covers different provider, lifetime and capability checks. Replay each cause separately.</p>
+Representative · <a href="https://github.com/infinitytmbots/mongo.blood/tree/5a46bb70756787908fb8c202eae2ae34c50527b9">infinitytmbots/mongo.blood @ 5a46bb7</a></li></ol></section>
+<section id="benchmark-original"><h2>Benchmark · Original locks</h2>
+<small>2026-12-30 · linux-x86_64</small>
+<p>100 projects · 5 regressions · 1 group</p>
+<div class="links"><a href="benchmark-original.json">All affected commits (JSON)</a>
+<a href="../history/0.0.28.jsonl">Source rows (JSONL)</a></div>
+<table aria-label="Benchmark · Original locks transitions"><thead><tr><th>Compiler pair</th><th>Pairs</th>
+<th>Unknown</th><th>Regressions</th></tr></thead><tbody><tr><th scope="row">0.0.26 → 0.0.27</th>
+<td>100</td><td>61</td><td>5</td></tr><tr><th scope="row">0.0.27 → 0.0.28</th>
+<td>100</td><td>42</td><td>0</td></tr></tbody></table>
+<ol><li><strong>manifest-schema</strong> <span>· 5 projects · 5 owners</span>
+<small>0.0.26 → 0.0.27 · <mark class="migration-likely">migration-likely</mark></small>
+<p>0.0.27 requires Grant.source. Confirm the missing field in the original diagnostic.</p>
+Representative · <a href="https://github.com/OneNoted/blood-lode/tree/b966b3094d71b58f399d867228cc0e5eed0e7f41">OneNoted/blood-lode @ b966b30</a></li></ol></section>
+</main></body></html>

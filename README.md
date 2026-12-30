@@ -8,6 +8,7 @@ Check one revision against several <a href="https://github.com/anomalyco/blood">
 
 <p align="center">
   <a href="#open-the-dashboard"><b>Open dashboard</b></a> &nbsp; · &nbsp;
+  <a href="#regression-triage"><b>Regression triage</b></a> &nbsp; · &nbsp;
   <a href="site/latest.json"><b>Pinned benchmark</b></a> &nbsp; · &nbsp;
   <a href="site/live/latest.json"><b>Live index</b></a>
 </p>
@@ -84,6 +85,27 @@ A **regression** means a pass followed by a rejection in the order supplied. It 
 Download the [repository ZIP](https://github.com/samansalari/blood-canary/archive/refs/heads/main.zip), extract it and open **`site/index.html`**. Select **Live index** to search by repository, filter results and copy a badge. Keep the `site/` directory together for offline use. External source links need a connection.
 
 The current reports live in Git. Each snapshot records the measurement time, checked commits and compiler versions. Scans and publication are manual. The old GitHub Pages site is frozen.
+
+## Regression triage
+
+[Read the ranked report](site/triage/report.md) · [Review the replays](docs/triage/README.md) · [Download the live trial groups](site/triage/live-trial.json) · [Run the minimal reproduction](docs/triage/trim-end-view/README.md)
+
+**Which projects broke on upgrade?** The [Blood reader](triage/) compares adjacent compilers at one commit per project. It groups pass-to-rejection changes by diagnostic, ranks by affected projects and distinct owners, and picks a revision to replay. Unknown checks stay separate.
+
+| Live upgrade trial · 3,753 projects | Regressions | Recoveries | Unknown pairs |
+| --- | ---: | ---: | ---: |
+| 0.0.26 → 0.0.27 | 601 | 9 | 200 |
+| 0.0.27 → 0.0.28 | 0 | 0 | 172 |
+
+Of the 601 regressions, 527 came from the [new Grant.source requirement](https://github.com/anomalyco/blood/blob/v0.0.27/releases/pending/v0.0.27.upgrade.md#L22). A much smaller group led to a [nine-line example](docs/triage/trim-end-view/main.blood) that reproduces a possible ownership diagnostic issue on macOS and Linux. Rejections can reflect intended changes.
+
+Open **Regression triage** from any local dashboard, or open `site/triage/index.html` directly. Rebuild all four views from the saved measurements without running a scan.
+
+```sh
+python3 automation/manual.py triage --output ../triaged
+```
+
+See [input rules, group ordering and verification](docs/AUTOMATION.md#regression-triage). The analysis tool builds from source separately from the v1.0.0 CLI.
 
 ## Three views of compatibility
 
@@ -273,6 +295,8 @@ Analysis, migration and publishing live in analysis.blood, migration.blood and p
 "$NEW" check
 "$NEW" lint
 "$NEW" build -o canary
+(cd triage && "$NEW" test && "$NEW" build -o ../canary-triage)
+python3 tests/triage.py ./canary-triage
 sh tests/smoke.sh "$OLD" "$NEW"
 ./canary dashboard site/history/2026-12-29.jsonl > rebuilt.html
 grep -q "All 100" rebuilt.html

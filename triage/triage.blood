@@ -1,9 +1,7 @@
-namespace blood_canary
+namespace canary_triage
 
-// Regression triage: which verdicts changed between adjacent compilers, for how many
-// projects and owners, and what the row says about why. It reads measured rows only.
-// It never runs a compiler and never changes a verdict, so it is its own program and
-// is not part of the scan binary.
+// Combined reports retain the original CLI's section layout and group IDs.
+// Both CLI forms use the same input checks, aggregation and ranking.
 
 /// Projects whose verdict changed the same way at the same compiler.
 @derive(std.Json)
@@ -15,6 +13,7 @@ pub struct TriageGroup {
     category: str,
     signature: str,
     label: str,
+    reason: str,
     owners: u64,
     projects: u64,
     /// Members whose lock was regenerated for the compiler that changed the verdict.
@@ -66,181 +65,6 @@ pub struct Triage {
     sections: Vec<TriageSection>,
 }
 
-struct Change {
-    key: str,
-    kind: str,
-    from: str,
-    to: str,
-    category: str,
-    signature: str,
-    project: str,
-    commit: Option<str>,
-    cost_ms: u64,
-    refreshed: bool,
-}
-
-priv fn digit(b: u8) -> bool { b >= 48 && b <= 57 }
-
-/// A lowercase hexadecimal run long enough to be a revision or a content hash.
-priv fn hash_like(s: str) -> bool {
-    if s.len() < 7 { return false }
-    let digits: u64 = 0
-    for i in 0..s.len() {
-        let b = s.byte(i)
-        if digit(b) { digits += 1 } else if b < 97 || b > 102 { return false }
-    }
-    digits > 0
-}
-
-/// `s` without the punctuation a diagnostic wraps around a name.
-priv fn bare(s: str) -> str {
-    let from: u64 = 0
-    let to = s.len()
-    while from < to && "'\"`(),.:;[]".contains(s[from..from + 1]) { from += 1 }
-    while to > from && "'\"`(),.:;[]".contains(s[to - 1..to]) { to -= 1 }
-    s[from..to].clone()
-}
-
-/// One word of a diagnostic with what differs between projects taken out.
-priv fn scrub(word: str, repo: str) -> str {
-    for i in 0..word.len() {
-        if word.byte(i) >= 128 { return "<text>" }
-    }
-    if word.contains("/") { return if word.ends_with(":") { "<path>:" } else { "<path>" } }
-    let name = bare(word)
-    if !repo.is_empty() && name == repo { return "<project>" }
-    if hash_like(name) { return "<hash>" }
-    let out = ""
-    let run = false
-    for i in 0..word.len() {
-        if digit(word.byte(i)) {
-            if !run { out.push("N") }
-            run = true
-        } else {
-            out.push(word[i..i + 1])
-            run = false
-        }
-    }
-    out
-}
-
-/// The rule a compiler names as `rejected RULE:`. Published rows carry only this.
-priv fn rule(text: str) -> Option<str> {
-    let at = text.find("rejected ") catch { NotFound { .. } => return .None }
-    let end = text.find_from(":", at + 9) catch { NotFound { .. } => return .None }
-    let word = text[at + 9..end].clone()
-    if plain(word, "_", 64) { return .Some(word) }
-    .None
-}
-
-/// What recurs across projects in a row's evidence: the compiler's rule name when it gives one,
-/// else the text without paths, numbers, hashes and the project's own name.
-priv fn signature(evidence: str, repo: str) -> str {
-    let text = evidence.replace("Lock regenerated for this compiler. ", "").replace("Pinned workspace inputs staged. ", "").replace(" Dependency resolution failed. Previous result retained.", "")
-    text = text.replace("\n", " ").replace("\t", " ").replace("\r", " ").trim()
-    if text.is_empty() { return "" }
-    if plain(text, "_", 64) { return text }
-    if rule(text) is .Some(word) { return word }
-    let out = ""
-    for word in text.split(" ") {
-        if word.is_empty() { continue }
-        if out.len() > 160 { out.push(" ..."); break }
-        if !out.is_empty() { out.push(" ") }
-        out.push(scrub(word, repo))
-    }
-    out
-}
-
-/// A hint from the row's category, with the evidence beside it. Never a finding.
-priv fn triage_label(category: str, same_inputs: bool) -> str {
-    match category {
-        "manifest-schema" | "manifest-flags" | "no-sources" => "manifest-rule",
-        "api-rename" => "announced-rename",
-        _ => if same_inputs { "source-rejection" } else { "source-or-dependency" },
-    }
-}
-
-priv fn triage_hint(label: str) -> str {
-    match label {
-        "manifest-rule" => "The compiler refuses a manifest in the checkout at a stated position. Usually an intended rule change: read the release notes before reporting it.",
-        "announced-rename" => "The compiler names the replacement, so the change is announced.",
-        "source-or-dependency" => "Every member had its lock regenerated for this compiler, so the rejected code may be in a package fetched at the new release, not in the project.",
-        _ => "At least one member was checked with the same source and lock on both compilers. A candidate compiler regression or an intended tightening: rerun the representative for the full diagnostic.",
-    }
-}
-
-/// Text before the first slash: a GitHub owner, or the whole name when there is none.
-priv fn owner_of(project: str) -> str {
-    let at = project.find("/") catch { NotFound { .. } => return project.clone() }
-    project[0..at].clone()
-}
-
-priv fn repo_of(project: str) -> str {
-    let parts = project.split("/")
-    parts[parts.len() - 1].clone()
-}
-
-/// The better project to reproduce on: same inputs on both compilers first, then the quicker check.
-priv fn cheaper(a: Change, b: Change) -> bool {
-    if a.refreshed != b.refreshed { return !a.refreshed }
-    a.cost_ms < b.cost_ms
-}
-
-/// Regressions first, then the widest signal. Owners outrank projects because forty
-/// repositories from one template are one report, not forty.
-priv fn rank(a: TriageGroup, b: TriageGroup) -> Ordering {
-    b.kind.cmp(a.kind).then(b.owners.cmp(a.owners)).then(b.projects.cmp(a.projects)).then(a.to.cmp(b.to)).then(a.category.cmp(b.category)).then(a.signature.cmp(b.signature)).then(a.from.cmp(b.from))
-}
-
-priv fn grouped(mut changes: Vec<Change>) -> Vec<TriageGroup> {
-    changes.sort_by { x, y => x.key.cmp(y.key).then(x.project.cmp(y.project)) }
-    let out: Vec<TriageGroup> = []
-    let i: u64 = 0
-    while i < changes.len() {
-        let members: Vec<str> = []
-        let owners: u64 = 0
-        let refreshed: u64 = 0
-        let owner = ""
-        let best = i
-        let j = i
-        while j < changes.len() && changes[j].key == changes[i].key {
-            let c = changes[j]
-            if members.is_empty() || members[members.len() - 1] != c.project {
-                members.push(c.project.clone())
-                if c.refreshed { refreshed += 1 }
-                let who = owner_of(c.project)
-                if owners == 0 || who != owner {
-                    owners += 1
-                    owner = who
-                }
-            }
-            if cheaper(c, changes[best]) { best = j }
-            j += 1
-        }
-        let first = changes[i]
-        let rep = changes[best]
-        out.push(TriageGroup {
-            id: key(first.key)[0..12].clone(),
-            kind: first.kind.clone(),
-            from: first.from.clone(),
-            to: first.to.clone(),
-            category: first.category.clone(),
-            signature: first.signature.clone(),
-            label: triage_label(first.category, refreshed < members.len()),
-            owners,
-            projects: members.len(),
-            refreshed,
-            representative: rep.project.clone(),
-            commit: rep.commit.clone(),
-            cost_ms: rep.cost_ms,
-            members,
-        })
-        i = j
-    }
-    out.sort_by { x, y => rank(x, y) }
-    out
-}
-
 priv fn bump(mut counts: Map<str, u64>, name: str) {
     let n = counts.lookup(name) ?? 0
     counts.insert(name.clone(), n + 1)
@@ -253,80 +77,74 @@ priv fn sorted_keys(counts: Map<str, u64>) -> Vec<str> {
     names
 }
 
-/// One row file as a section, or None when a line is not a valid report.
-priv fn triage_section(name: str, source: str, text: str) -> Option<TriageSection> {
-    let changes: Vec<Change> = []
-    let counts: Map<str, u64> = Map.new()
-    let seen: Map<str, u64> = Map.new()
-    let unknown: Map<str, u64> = Map.new()
-    let projects: u64 = 0
-    for line in text.lines() {
-        if line.trim().is_empty() { continue }
-        let r = std.json.decode<Report>(line) catch { std.json.Bad { .. } => return .None }
-        if !valid(r) { return .None }
-        for row in r.rows {
-            if !plain(row.version, ".-_+", 40) || !plain(row.category, "-_", 40) { return .None }
-        }
-        projects += 1
-        let repo = repo_of(r.project)
-        for i in 1..r.rows.len() {
-            let a = r.rows[i - 1]
-            let b = r.rows[i]
-            let change = r.transitions[i - 1]
-            let pair = "${a.version}\n${b.version}"
-            bump(mut seen, pair)
-            bump(mut counts, "$pair\n$change")
-            if change == "inconclusive" {
-                let why = if b.verdict == "error" { b.category.clone() } else { a.category.clone() }
-                bump(mut unknown, "$pair\n${a.verdict}\n${b.verdict}\n$why")
-            } else if change == "regression" || change == "recovered" {
-                let down = change == "regression"
-                let bad = if down { b } else { a }
-                let good = if down { a } else { b }
-                let kind = if down { "regression" } else { "recovery" }
-                let mark = signature(bad.evidence, repo)
-                changes.push(Change {
-                    key: "$kind\n${b.version}\n${a.version}\n${bad.category}\n$mark",
-                    kind: kind.clone(),
-                    from: a.version.clone(),
-                    to: b.version.clone(),
-                    category: bad.category.clone(),
-                    signature: mark,
-                    project: r.project.clone(),
-                    commit: r.commit.clone(),
-                    cost_ms: good.elapsed_ms,
-                    refreshed: b.evidence.starts_with("Lock regenerated for this compiler."),
-                })
-            }
-        }
-    }
-    let pairs: Vec<TriagePair> = []
-    for pair in sorted_keys(seen) {
-        let ends = pair.split("\n")
-        pairs.push(TriagePair {
-            from: ends[0].clone(),
-            to: ends[1].clone(),
-            regression: counts.lookup("$pair\nregression") ?? 0,
-            recovered: counts.lookup("$pair\nrecovered") ?? 0,
-            stable: counts.lookup("$pair\nstable") ?? 0,
-            still_failing: counts.lookup("$pair\nstill-failing") ?? 0,
-            inconclusive: counts.lookup("$pair\ninconclusive") ?? 0,
-        })
-    }
+priv fn unknown_pairs_by_cause(unknown: Map<str, u64>) -> Vec<TriageUnknown> {
     let inconclusive: Vec<TriageUnknown> = []
     for entry in sorted_keys(unknown) {
         let f = entry.split("\n")
         inconclusive.push(TriageUnknown { from: f[0].clone(), to: f[1].clone(), before: f[2].clone(), after: f[3].clone(), category: f[4].clone(), count: unknown.lookup(entry) ?? 0 })
     }
+    inconclusive
+}
+
+priv fn section_group(g: Group, kind: str) -> TriageGroup {
+    let key = "$kind\n${g.after}\n${g.before}\n${g.category}\n${g.code}"
+    let members: Vec<str> = []
+    let commit: Option<str> = .None
+    for item in g.items {
+        members.push(item.project.clone())
+        if item.project == g.representative { commit = .Some(item.commit.clone()) }
+    }
+    TriageGroup {
+        id: std.enc.hex_str(std.hash.blake3(key))[0..12].clone(),
+        kind: kind.clone(), from: g.before.clone(), to: g.after.clone(), category: g.category.clone(),
+        signature: g.code.clone(), label: g.label.clone(), reason: g.reason.clone(),
+        owners: g.owners, projects: g.projects, refreshed: g.refreshed,
+        representative: g.representative.clone(), commit, cost_ms: g.cost_ms, members,
+    }
+}
+
+// The aggregate format includes a digest of the input including line endings.
+// Hash and decode the same bounded buffer, even if the path changes meanwhile.
+priv fn triage_section(name: str, source: str) -> Option<TriageSection> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let data = std.sys.Fs.read_regular_bounded(source, 134217728)?
+    let text = std.bytes.Bytes.into_str(move data) catch { std.Malformed { .. } => return .None }
+    let index = empty_index()
+    let at: u64 = 0
+    while at < text.len() {
+        let end = text.find_from("\n", at) catch { NotFound { .. } => text.len() }
+        if end - at > 1048576 { return .None }
+        let line = text[at..end].clone()
+        at = end + 1
+        if line.trim().is_empty() { continue }
+        let row = std.json.decode<Report>(line) catch { std.json.Bad { .. } => return .None }
+        if !ingest(mut index, row) { return .None }
+    }
+    if index.seen.is_empty() { return .None }
+    let result = finish(move index)
+    let pairs: Vec<TriagePair> = []
+    for w in result.windows {
+        pairs.push(TriagePair {
+            from: w.before.clone(), to: w.after.clone(), regression: w.regressions, recovered: w.recoveries,
+            stable: w.stable, still_failing: w.still_failing, inconclusive: w.unknown_pairs,
+        })
+    }
+    let groups: Vec<TriageGroup> = []
+    for g in result.groups { groups.push(section_group(g, "regression")) }
+    for g in result.recoveries { groups.push(section_group(g, "recovery")) }
     .Some(TriageSection {
-        name: name.clone(),
-        source: source.clone(),
+        name: name.clone(), source: source.clone(),
         sha256: std.enc.hex_str(std.crypto.sha256(std.bytes.of_str(text))),
-        projects,
-        pairs,
-        groups: grouped(mut changes),
-        inconclusive,
+        projects: result.projects, pairs, groups, inconclusive: move result.inconclusive,
     })
+}
+
+priv fn section_name(name: str) -> bool {
+    if name.is_empty() || name.len() > 40 { return false }
+    for i in 0..name.len() {
+        let b = name.byte(i)
+        if !std.text.is_ascii_alpha(b) && !std.text.is_ascii_digit(b) && b != 45 && b != 46 && b != 47 && b != 95 { return false }
+    }
+    true
 }
 
 priv fn verdict_word(v: str) -> str {
@@ -334,20 +152,17 @@ priv fn verdict_word(v: str) -> str {
 }
 
 priv fn md(s: str) -> str {
-    escape_html(s).replace("|", "&#124;")
+    s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("`", "&#96;").replace("|", "&#124;")
 }
 
 priv fn triage_markdown(t: Triage) -> str {
     let s = "# Regression triage\n\nVerdict changes between adjacent compilers on one pinned commit per project, grouped by the compiler that changed the verdict and by what it reported. Written by `canary-triage` from the published rows. Regenerate it, do not edit it.\n\n"
     s.push("- A regression is a pass followed by a rejection on the same commit. A recovery is the reverse.\n")
     s.push("- A change into or out of unknown is neither. Those are counted under Inconclusive and nowhere else.\n")
-    s.push("- Groups are ranked by distinct owners, then distinct projects: many repositories from one owner are one signal.\n")
+    s.push("- Groups are ranked by affected projects, then distinct owners. Repeated accounts count once per group.\n")
     s.push("- A label is a hint from the row's category. It is not a finding about the compiler.\n")
     s.push("- Published evidence is the compiler's rule name only, so one group can hold several different diagnostics. Rerun the representative for the text.\n\n")
-    s.push("| Label | Reading |\n| --- | --- |\n")
-    for label in ["source-rejection", "source-or-dependency", "manifest-rule", "announced-rename"] {
-        s.push("| `$label` | ${triage_hint(label)} |\n")
-    }
+    s.push("See [interpretation and replay evidence](../../docs/triage/README.md). Lock refreshed counts target rows only. Labels and representative selection consider both versions.\n")
     for sec in t.sections {
         s.push("\n## ${md(sec.name)}\n\n`${md(sec.source)}` · sha256 `${sec.sha256}` · ${sec.projects} projects\n\n")
         s.push("| Compilers | Regressions | Recoveries | Stable | Still rejected | Inconclusive |\n| --- | ---: | ---: | ---: | ---: | ---: |\n")
@@ -360,7 +175,7 @@ priv fn triage_markdown(t: Triage) -> str {
         for g in sec.groups {
             let where = md(g.representative)
             if g.commit is .Some(sha) {
-                if commit_link(g.representative, sha) is .Some(url) { where = "[$where]($url)" }
+                where = "[$where](https://github.com/${g.representative}/tree/$sha)"
             }
             let mark = if g.signature.is_empty() { "" } else { "`${md(g.signature)}`" }
             s.push("| `${g.id}` | ${g.kind} | ${md(g.from)} → ${md(g.to)} | ${md(g.category)} | $mark | `${g.label}` | ${g.owners} | ${g.projects} | ${g.refreshed} | $where | ${g.cost_ms} |\n")
@@ -379,11 +194,11 @@ priv fn triage_markdown(t: Triage) -> str {
 priv fn triage_of(inputs: Vec<str>) -> Option<Triage> needs { std.sys.Fs } fails { std.sys.IoError } {
     if inputs.is_empty() || inputs.len() % 2 != 0 { return .None }
     let sections: Vec<TriageSection> = []
+    let names: Set<str> = Set.new()
     let i: u64 = 0
     while i < inputs.len() {
-        if !plain(inputs[i], "/-_.", 40) { return .None }
-        let .Some(section) = triage_section(inputs[i], inputs[i + 1], load_text(inputs[i + 1])?) else { return .None }
-        if section.projects == 0 { return .None }
+        if !section_name(inputs[i]) || !names.insert(inputs[i].clone()) { return .None }
+        let .Some(section) = triage_section(inputs[i], inputs[i + 1])? else { return .None }
         sections.push(move section)
         i += 2
     }
@@ -401,12 +216,12 @@ priv fn triage_files(out: str, inputs: Vec<str>) -> Option<Triage> needs { std.s
     .Some(t)
 }
 
-pub fn triage_cli(a: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
-    if a.len() < 3 || a[0].starts_with("-") {
-        std.sys.Stdio.write_out("canary-triage OUT_DIR NAME REPORTS.jsonl [NAME REPORTS.jsonl ...]\nWrites OUT_DIR/report.json and OUT_DIR/report.md from measured rows. Runs no compiler.\n")?
-        return if a.len() == 1 && a[0] == "--help" { 0 } else { 2 }
+priv fn triage_cli(a: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    if a[0].starts_with("-") { std.sys.Stdio.eprintln("Invalid output directory"); return 2 }
+    let result = triage_files(a[0], a.slice(1, a.len())) catch {
+        std.sys.IoError { .. } => { std.sys.Stdio.eprintln("Cannot read snapshot or write reports"); return 2 }
     }
-    let .Some(t) = triage_files(a[0], a.slice(1, a.len()))? else { std.sys.Stdio.eprintln("Invalid section name or reports"); return 2 }
+    let .Some(t) = result else { std.sys.Stdio.eprintln("Invalid section name or reports"); return 2 }
     for sec in t.sections {
         let down: u64 = 0
         let up: u64 = 0
@@ -419,160 +234,4 @@ pub fn triage_cli(a: Vec<str>) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails {
         std.sys.Stdio.write_out("${sec.name}: ${sec.projects} projects, $down regressions, $up recoveries, $other inconclusive, ${sec.groups.len()} groups\n")?
     }
     0
-}
-
-priv fn pass(v: str, ms: u64) -> Row {
-    Row { compiler: "blood-$v", version: v.clone(), verdict: "pass", category: "none", evidence: "", elapsed_ms: ms }
-}
-
-priv fn rejected(v: str, category: str, evidence: str) -> Row {
-    Row { compiler: "blood-$v", version: v.clone(), verdict: "fail", category: category.clone(), evidence: evidence.clone(), elapsed_ms: 1 }
-}
-
-priv fn unknown(v: str, category: str) -> Row {
-    Row { compiler: "blood-$v", version: v.clone(), verdict: "error", category: category.clone(), evidence: "", elapsed_ms: 0 }
-}
-
-priv fn measured(project: str, rows: Vec<Row>) -> str {
-    let changes: Vec<str> = []
-    let code: u8 = 0
-    for i in 0..rows.len() {
-        if rows[i].verdict == "error" { code = 2 }
-        if rows[i].verdict == "fail" && code == 0 { code = 1 }
-        if i > 0 { changes.push(transition(rows[i - 1].verdict, rows[i].verdict)) }
-    }
-    std.json.encode(Report { schema: 1, project: project.clone(), rows: rows.clone(), transitions: changes, exit_code: code, commit: .Some("0123456789abcdef0123456789abcdef01234567") })
-}
-
-test "a change into or out of unknown is never a regression" {
-    let text = measured("a/p", [pass("1", 5), unknown("2", "lock-pin"), rejected("3", "syntax", "")])
-    text.push("\n")
-    text.push(measured("b/q", [pass("1", 5), rejected("2", "syntax", "syntax_error"), pass("3", 5)]))
-    let .Some(s) = triage_section("t", "f", text) else { assert false; return }
-    assert s.projects == 2
-    assert s.pairs.len() == 2
-    assert s.pairs[0].regression == 1
-    assert s.pairs[0].inconclusive == 1
-    assert s.pairs[1].regression == 0
-    assert s.pairs[1].recovered == 1
-    assert s.pairs[1].inconclusive == 1
-    assert s.groups.len() == 2
-    assert s.groups[0].kind == "regression"
-    assert s.groups[0].members.len() == 1
-    assert s.groups[0].members[0] == "b/q"
-    assert s.groups[1].kind == "recovery"
-    assert s.groups[1].signature == "syntax_error"
-    assert s.inconclusive.len() == 2
-    assert s.inconclusive[0].before == "pass"
-    assert s.inconclusive[0].category == "lock-pin"
-    assert s.inconclusive[1].after == "fail"
-    assert s.inconclusive[1].category == "lock-pin"
-}
-
-test "a signature keeps the rule and drops what differs between projects" {
-    assert signature("", "p") == ""
-    assert signature("service_wiring", "p") == "service_wiring"
-    assert signature("Lock regenerated for this compiler. view_escapes", "p") == "view_escapes"
-    assert signature("Pinned workspace inputs staged. Lock regenerated for this compiler. ", "p") == ""
-    assert signature("[check] rejected dot_call: no method `get` on Tape at /job/x/src/a.blood:12:5 (expr 222)", "x") == "dot_call"
-    let a = signature("/job/alpha/workspace.blood: 4:9: Grant needs a field 'source'", "alpha")
-    let b = signature("/tmp/w/beta/app/workspace.blood: 118:23: Grant needs a field 'source'", "beta")
-    assert a == "<path>: N:N: Grant needs a field 'source'"
-    assert a == b
-    assert signature("package `alpha` at 0123456789abcdef0123456789abcdef01234567 is 30 files", "alpha") == "package <project> at <hash> is N files"
-    assert signature("caf\u{e9} 12", "") == "<text> N"
-    assert signature("decade", "") == "decade"
-}
-
-test "owners outrank projects and forks of one template count once" {
-    let text = ""
-    for name in ["tpl/a", "tpl/b", "tpl/c", "tpl/d"] {
-        text.push(measured(name, [pass("1", 9), rejected("2", "ownership", "view_escapes")]))
-        text.push("\n")
-    }
-    for name in ["x/one", "y/two"] {
-        text.push(measured(name, [pass("1", 9), rejected("2", "service-wiring", "service_wiring")]))
-        text.push("\n")
-    }
-    let .Some(s) = triage_section("t", "f", text) else { assert false; return }
-    assert s.groups.len() == 2
-    assert s.groups[0].signature == "service_wiring"
-    assert s.groups[0].owners == 2
-    assert s.groups[0].projects == 2
-    assert s.groups[1].signature == "view_escapes"
-    assert s.groups[1].owners == 1
-    assert s.groups[1].projects == 4
-    assert s.groups[0].id != s.groups[1].id
-    assert s.groups[0].id.len() == 12
-}
-
-test "the representative is the cheapest member checked with the same inputs" {
-    let note = "Lock regenerated for this compiler. dot_call"
-    let text = measured("a/slow", [pass("1", 900), rejected("2", "dot-call", "dot_call")])
-    text.push("\n")
-    text.push(measured("b/quick", [pass("1", 40), rejected("2", "dot-call", "dot_call")]))
-    text.push("\n")
-    text.push(measured("c/quickest", [pass("1", 3), rejected("2", "dot-call", note)]))
-    let .Some(s) = triage_section("t", "f", text) else { assert false; return }
-    assert s.groups.len() == 1
-    assert s.groups[0].projects == 3
-    assert s.groups[0].refreshed == 1
-    assert s.groups[0].representative == "b/quick"
-    assert s.groups[0].cost_ms == 40
-    assert s.groups[0].label == "source-rejection"
-    let only = measured("c/quickest", [pass("1", 3), rejected("2", "dot-call", note)])
-    let .Some(d) = triage_section("t", "f", only) else { assert false; return }
-    assert d.groups[0].label == "source-or-dependency"
-    assert d.groups[0].representative == "c/quickest"
-}
-
-test "labels follow the category and stay hints" {
-    assert triage_label("manifest-schema", true) == "manifest-rule"
-    assert triage_label("manifest-flags", false) == "manifest-rule"
-    assert triage_label("api-rename", true) == "announced-rename"
-    assert triage_label("ownership", true) == "source-rejection"
-    assert triage_label("unclassified", false) == "source-or-dependency"
-}
-
-test "the same rows in another order give the same report" {
-    let a = measured("o/a", [pass("1", 7), rejected("2", "manifest-schema", ""), rejected("3", "manifest-schema", "")])
-    let b = measured("p/b", [pass("1", 3), rejected("2", "manifest-schema", ""), pass("3", 2)])
-    let c = measured("o/c", [unknown("1", "timeout"), pass("2", 4), rejected("3", "ownership", "")])
-    provide { std.sys.MemFs } {
-        std.sys.write_text("one.jsonl", "$a\n$b\n$c\n")?
-        std.sys.write_text("two.jsonl", "$c\n\n$a\n$b")?
-        let .Some(x) = triage_files("x", ["live/trial", "one.jsonl"])? else { assert false; return }
-        let .Some(y) = triage_files("y", ["live/trial", "two.jsonl"])? else { assert false; return }
-        assert std.json.encode(x.sections[0].groups) == std.json.encode(y.sections[0].groups)
-        assert std.json.encode(x.sections[0].pairs) == std.json.encode(y.sections[0].pairs)
-        assert std.sys.Fs.read_text("x/report.md")?.replace(x.sections[0].sha256, "") == std.sys.Fs.read_text("y/report.md")?.replace(y.sections[0].sha256, "").replace("two.jsonl", "one.jsonl")
-        let page = std.sys.Fs.read_text("x/report.md")?
-        assert page.contains("| 1 → 2 | 2 | 0 | 0 | 0 | 1 |")
-        assert page.contains("[p/b](https://github.com/p/b/tree/0123456789abcdef0123456789abcdef01234567)")
-        assert std.sys.Fs.read_text("x/report.json")?.contains("\"schema\": 1")
-    }
-}
-
-test "rows that are not valid reports are refused, not skipped" {
-    provide { std.sys.MemFs } {
-        let good = measured("o/a", [pass("1", 7)])
-        std.sys.write_text("good.jsonl", "$good\n")?
-        std.sys.write_text("bad.jsonl", "$good\n{}\n")?
-        std.sys.write_text("lie.jsonl", good.replace("\"exit_code\":0", "\"exit_code\":1"))?
-        std.sys.write_text("odd.jsonl", good.replace("\"version\":\"1\"", "\"version\":\"1 2\""))?
-        std.sys.write_text("none.jsonl", "\n")?
-        assert triage_of(["a", "good.jsonl"])? is .Some(_)
-        assert triage_of(["a", "bad.jsonl"])? is .None
-        assert triage_of(["a", "lie.jsonl"])? is .None
-        assert triage_of(["a", "odd.jsonl"])? is .None
-        assert triage_of(["a", "none.jsonl"])? is .None
-        assert triage_of(["a b", "good.jsonl"])? is .None
-        assert triage_of(["a"])? is .None
-    }
-}
-
-namespace blood_canary.triage
-
-pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
-    blood_canary.triage_cli(std.os.args())?
 }

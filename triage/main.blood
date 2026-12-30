@@ -1,0 +1,44 @@
+namespace canary_triage
+
+// Read one report at a time. Close the reader on every path, and only emit
+// JSON after the entire snapshot and its compiler window have been validated.
+priv fn read_reports(mut reader: std.io.FdLineReader, mut index: Index) -> bool needs { std.sys.Fs, std.sys.Stdio } {
+    let line_no: u64 = 0
+    loop {
+        line_no += 1
+        let next = reader.next_line() catch {
+            _ => { std.sys.Stdio.eprintln("Cannot read line $line_no (I/O, UTF-8 or 1 MiB limit)"); return false }
+        }
+        let .Some(line) = next else { break }
+        if line.trim().is_empty() { continue }
+        let r = std.json.decode<Report>(line) catch {
+            std.json.Bad { .. } => { std.sys.Stdio.eprintln("Invalid schema-1 report at line $line_no"); return false }
+        }
+        if !ingest(mut index, r) {
+            std.sys.Stdio.eprintln("Invalid pin, duplicate project or inconsistent matrix at line $line_no")
+            return false
+        }
+    }
+    if index.seen.is_empty() { std.sys.Stdio.eprintln("Empty snapshot"); return false }
+    true
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let usage = "Usage: canary-triage SNAPSHOT.jsonl\n       canary-triage OUT_DIR NAME SNAPSHOT.jsonl [NAME SNAPSHOT.jsonl ...]\nRead one pinned Canary matrix and write ranked regression groups as JSON.\n"
+    if args.len() == 1 && args[0] == "--help" { std.sys.Stdio.write_out(usage)?; return 0 }
+    if args.len() >= 3 { return triage_cli(args)? }
+    if args.len() != 1 { std.sys.Stdio.eprintln(usage); return 2 }
+    let fd = std.sys.Fs.open(args[0], .ReadNonBlock) catch {
+        _ => { std.sys.Stdio.eprintln("Cannot open snapshot"); return 2 }
+    }
+    let reader = std.io.FdLineReader.new(move fd, args[0], std.io.Options { max_line_bytes: 1048576 })
+    let index = empty_index()
+    let ok = read_reports(mut reader, mut index)
+    std.io.FdLineReader.close(move reader)?
+    if !ok { return 2 }
+    let summary = finish(move index)
+    std.sys.Stdio.write_out(std.json.encode(summary))?
+    std.sys.Stdio.write_out("\n")?
+    0
+}

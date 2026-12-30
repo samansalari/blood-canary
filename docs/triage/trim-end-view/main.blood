@@ -1,0 +1,9 @@
+namespace repro
+
+fn copy(s: str) -> str from {} { s.clone() }
+
+pub fn main() {
+    let line = ""
+    line.push("x ")
+    let _ = copy(line.trim_end_view())
+}

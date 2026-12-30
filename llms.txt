@@ -8,6 +8,10 @@
 - [Live metadata](https://raw.githubusercontent.com/samansalari/blood-canary/main/site/live/latest.json) describes every validated public Blood project found by discovery. Paths are relative to the live directory: data and trial.data for rows, index for accepted projects and their pinned commits, changes for verdict changes between runs, history for per-run totals. Join modes by project and commit. Compare commits[project] with index.projects[project].sha before treating a result as current. Check index.deferred, backlog, coverage.waiting and discovery.skipped for gaps. coverage.checked + coverage.reused equals coverage.published. inputs stores per-project fingerprints. reasons counts work by cause. A cached result retains the original verdict, including unknowns. Projects move between runs, so compare compilers within a row and do not infer release trends.
 - [Measurement rules](docs/AUTOMATION.md) cover isolation, eligibility and publication.
 
+## Regression triage
+
+[Combined report](site/triage/report.json) and [per-view JSON](site/triage/live-trial.json) use distinct layouts. For a pinned project list select site/triage/{live,benchmark}-{trial,original}.json. Read versions, windows, unknown_pairs, groups, recoveries and inconclusive. Each groups entry carries before, after, category, code, label, reason and items with project and commit. An empty code gives category-only evidence. Count events per compiler pair. Cohorts and modes overlap. Never add their results or describe a compiler-candidate as a confirmed defect. Read [replay notes](docs/triage/README.md) before drawing conclusions. Rebuild offline with python3 automation/manual.py triage --output NEW_DIRECTORY.
+
 ## Interpret schema 1
 
 One JSONL record per project. Each rows entry has version, compiler, verdict, category, evidence and elapsed_ms. The transitions array compares adjacent rows in supplied order. Match project, commit, mode, platform and compiler version before comparing runs. Pin the run ID and save the inputs you cite.

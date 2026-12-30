@@ -4,16 +4,11 @@ Verdict changes between adjacent compilers on one pinned commit per project, gro
 
 - A regression is a pass followed by a rejection on the same commit. A recovery is the reverse.
 - A change into or out of unknown is neither. Those are counted under Inconclusive and nowhere else.
-- Groups are ranked by distinct owners, then distinct projects: many repositories from one owner are one signal.
+- Groups are ranked by affected projects, then distinct owners. Repeated accounts count once per group.
 - A label is a hint from the row's category. It is not a finding about the compiler.
 - Published evidence is the compiler's rule name only, so one group can hold several different diagnostics. Rerun the representative for the text.
 
-| Label | Reading |
-| --- | --- |
-| `source-rejection` | At least one member was checked with the same source and lock on both compilers. A candidate compiler regression or an intended tightening: rerun the representative for the full diagnostic. |
-| `source-or-dependency` | Every member had its lock regenerated for this compiler, so the rejected code may be in a package fetched at the new release, not in the project. |
-| `manifest-rule` | The compiler refuses a manifest in the checkout at a stated position. Usually an intended rule change: read the release notes before reporting it. |
-| `announced-rename` | The compiler names the replacement, so the change is announced. |
+See [interpretation and replay evidence](../../docs/triage/README.md). Lock refreshed counts target rows only. Labels and representative selection consider both versions.
 
 ## live/trial
 
@@ -26,18 +21,18 @@ Verdict changes between adjacent compilers on one pinned commit per project, gro
 
 | ID | Change | Compilers | Category | Signature | Label | Owners | Projects | Lock refreshed | Representative | Check ms |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | ---: |
-| `d4adc657da92` | regression | 0.0.26 → 0.0.27 | manifest-schema |  | `manifest-rule` | 412 | 527 | 0 | [AzrielTheHellrazor/bwatch](https://github.com/AzrielTheHellrazor/bwatch/tree/b56d72924893bb0b6543a37c627776be128a3476) | 2951 |
-| `05396ed2f442` | regression | 0.0.26 → 0.0.27 | ownership |  | `source-rejection` | 31 | 36 | 26 | [Bernardxu123/sudu](https://github.com/Bernardxu123/sudu/tree/3408ea986a9a6075620315358b2a96e7f0aa0e9b) | 1788 |
-| `548530173619` | regression | 0.0.26 → 0.0.27 | service-wiring | `service_wiring` | `source-rejection` | 20 | 24 | 22 | [sxndmxn/deadlock-build-sync](https://github.com/sxndmxn/deadlock-build-sync/tree/41ce292b82999605f41efc78fa6680f1a40e2dd5) | 5468 |
-| `5001c30c78d4` | regression | 0.0.26 → 0.0.27 | unclassified | `non_exhaustive_match` | `source-or-dependency` | 3 | 4 | 4 | [amscotti/gb.blood](https://github.com/amscotti/gb.blood/tree/673dab1c3811b60fb7e4421fb0da9710e8c9b081) | 4172 |
-| `a4718e5f5947` | regression | 0.0.26 → 0.0.27 | unclassified | `trait_impl` | `source-or-dependency` | 3 | 3 | 3 | [one-raven/bloodtorch](https://github.com/one-raven/bloodtorch/tree/22710ab971ea93f75f6a7e99496062d130b42a89) | 5570 |
-| `b312df48fde6` | regression | 0.0.26 → 0.0.27 | unclassified | `type_mismatch` | `source-or-dependency` | 3 | 3 | 3 | [ZeroSkere/blood-mcp](https://github.com/ZeroSkere/blood-mcp/tree/9aa9e525c22918671510c5f347ddabf534290f9e) | 4271 |
-| `4b37352e16ec` | regression | 0.0.26 → 0.0.27 | ownership | `view_escapes` | `source-or-dependency` | 2 | 2 | 2 | [JUVOJustin/mail-body-structure](https://github.com/JUVOJustin/mail-body-structure/tree/119c83c1ab08f667ea09f0123268a77548580109) | 7769 |
-| `3efd9dd5b479` | regression | 0.0.26 → 0.0.27 | unclassified | `type_argument` | `source-or-dependency` | 1 | 1 | 1 | [Cameron-Lyons/heme](https://github.com/Cameron-Lyons/heme/tree/dcd82229b65b3b4f91b266cf5c7f2bb1a3aa73cd) | 15749 |
-| `16a175aa5eb0` | regression | 0.0.26 → 0.0.27 | unclassified | `unhandled_failure` | `source-or-dependency` | 1 | 1 | 1 | [osmund-os/osmund-wm](https://github.com/osmund-os/osmund-wm/tree/651c8ed3ca364590188e984ab795819557e851a8) | 4218 |
-| `88a9af9bf43a` | recovery | 0.0.26 → 0.0.27 | manifest-schema |  | `manifest-rule` | 5 | 6 | 0 | [c17r/hibp](https://github.com/c17r/hibp/tree/20900f0dd2592715e224378df6ba63f2d5cfc281) | 12779 |
-| `7c83574ec0c2` | recovery | 0.0.26 → 0.0.27 | unresolved-symbol | `unbound_name` | `source-rejection` | 1 | 2 | 0 | [phren0logy/blood-avidity](https://github.com/phren0logy/blood-avidity/tree/097ae37c7702836772c39ed7bd216b42b67fb956) | 3258 |
-| `b98df0899c90` | recovery | 0.0.26 → 0.0.27 | service-wiring | `service_wiring` | `source-rejection` | 1 | 1 | 0 | [JorgeDelgadillo/jd-portfolio](https://github.com/JorgeDelgadillo/jd-portfolio/tree/fbdf52ecf7ab56a0a6978813e28c57b7023b5462) | 2436 |
+| `d4adc657da92` | regression | 0.0.26 → 0.0.27 | manifest-schema |  | `migration-likely` | 412 | 527 | 0 | [AzrielTheHellrazor/bwatch](https://github.com/AzrielTheHellrazor/bwatch/tree/b56d72924893bb0b6543a37c627776be128a3476) | 2951 |
+| `05396ed2f442` | regression | 0.0.26 → 0.0.27 | ownership |  | `lock-changed` | 31 | 36 | 26 | [Bernardxu123/sudu](https://github.com/Bernardxu123/sudu/tree/3408ea986a9a6075620315358b2a96e7f0aa0e9b) | 1788 |
+| `548530173619` | regression | 0.0.26 → 0.0.27 | service-wiring | `service_wiring` | `needs-review` | 20 | 24 | 22 | [sxndmxn/deadlock-build-sync](https://github.com/sxndmxn/deadlock-build-sync/tree/41ce292b82999605f41efc78fa6680f1a40e2dd5) | 5468 |
+| `5001c30c78d4` | regression | 0.0.26 → 0.0.27 | unclassified | `non_exhaustive_match` | `lock-changed` | 3 | 4 | 4 | [amscotti/gb.blood](https://github.com/amscotti/gb.blood/tree/673dab1c3811b60fb7e4421fb0da9710e8c9b081) | 4172 |
+| `a4718e5f5947` | regression | 0.0.26 → 0.0.27 | unclassified | `trait_impl` | `lock-changed` | 3 | 3 | 3 | [one-raven/bloodtorch](https://github.com/one-raven/bloodtorch/tree/22710ab971ea93f75f6a7e99496062d130b42a89) | 5570 |
+| `b312df48fde6` | regression | 0.0.26 → 0.0.27 | unclassified | `type_mismatch` | `lock-changed` | 3 | 3 | 3 | [ZeroSkere/blood-mcp](https://github.com/ZeroSkere/blood-mcp/tree/9aa9e525c22918671510c5f347ddabf534290f9e) | 4271 |
+| `4b37352e16ec` | regression | 0.0.26 → 0.0.27 | ownership | `view_escapes` | `compiler-candidate` | 2 | 2 | 2 | [JUVOJustin/mail-body-structure](https://github.com/JUVOJustin/mail-body-structure/tree/119c83c1ab08f667ea09f0123268a77548580109) | 7769 |
+| `3efd9dd5b479` | regression | 0.0.26 → 0.0.27 | unclassified | `type_argument` | `lock-changed` | 1 | 1 | 1 | [Cameron-Lyons/heme](https://github.com/Cameron-Lyons/heme/tree/dcd82229b65b3b4f91b266cf5c7f2bb1a3aa73cd) | 15749 |
+| `16a175aa5eb0` | regression | 0.0.26 → 0.0.27 | unclassified | `unhandled_failure` | `lock-changed` | 1 | 1 | 1 | [osmund-os/osmund-wm](https://github.com/osmund-os/osmund-wm/tree/651c8ed3ca364590188e984ab795819557e851a8) | 4218 |
+| `88a9af9bf43a` | recovery | 0.0.26 → 0.0.27 | manifest-schema |  | `recovered` | 5 | 6 | 0 | [c17r/hibp](https://github.com/c17r/hibp/tree/20900f0dd2592715e224378df6ba63f2d5cfc281) | 12779 |
+| `7c83574ec0c2` | recovery | 0.0.26 → 0.0.27 | unresolved-symbol | `unbound_name` | `lock-changed` | 1 | 2 | 0 | [phren0logy/blood-avidity](https://github.com/phren0logy/blood-avidity/tree/097ae37c7702836772c39ed7bd216b42b67fb956) | 3258 |
+| `b98df0899c90` | recovery | 0.0.26 → 0.0.27 | service-wiring | `service_wiring` | `recovered` | 1 | 1 | 0 | [JorgeDelgadillo/jd-portfolio](https://github.com/JorgeDelgadillo/jd-portfolio/tree/fbdf52ecf7ab56a0a6978813e28c57b7023b5462) | 2436 |
 
 Inconclusive, not counted above:
 
@@ -100,11 +95,11 @@ Inconclusive, not counted above:
 
 | ID | Change | Compilers | Category | Signature | Label | Owners | Projects | Lock refreshed | Representative | Check ms |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | ---: |
-| `d4adc657da92` | regression | 0.0.26 → 0.0.27 | manifest-schema |  | `manifest-rule` | 193 | 232 | 0 | [AzrielTheHellrazor/bwatch](https://github.com/AzrielTheHellrazor/bwatch/tree/b56d72924893bb0b6543a37c627776be128a3476) | 2951 |
-| `05396ed2f442` | regression | 0.0.26 → 0.0.27 | ownership |  | `source-rejection` | 10 | 10 | 0 | [Bernardxu123/sudu](https://github.com/Bernardxu123/sudu/tree/3408ea986a9a6075620315358b2a96e7f0aa0e9b) | 1788 |
-| `548530173619` | regression | 0.0.26 → 0.0.27 | service-wiring | `service_wiring` | `source-rejection` | 2 | 2 | 0 | [sxndmxn/deadlock-build-sync](https://github.com/sxndmxn/deadlock-build-sync/tree/41ce292b82999605f41efc78fa6680f1a40e2dd5) | 5468 |
-| `88a9af9bf43a` | recovery | 0.0.26 → 0.0.27 | manifest-schema |  | `manifest-rule` | 5 | 6 | 0 | [c17r/hibp](https://github.com/c17r/hibp/tree/20900f0dd2592715e224378df6ba63f2d5cfc281) | 12779 |
-| `b98df0899c90` | recovery | 0.0.26 → 0.0.27 | service-wiring | `service_wiring` | `source-rejection` | 1 | 1 | 0 | [JorgeDelgadillo/jd-portfolio](https://github.com/JorgeDelgadillo/jd-portfolio/tree/fbdf52ecf7ab56a0a6978813e28c57b7023b5462) | 2436 |
+| `d4adc657da92` | regression | 0.0.26 → 0.0.27 | manifest-schema |  | `migration-likely` | 193 | 232 | 0 | [AzrielTheHellrazor/bwatch](https://github.com/AzrielTheHellrazor/bwatch/tree/b56d72924893bb0b6543a37c627776be128a3476) | 2951 |
+| `05396ed2f442` | regression | 0.0.26 → 0.0.27 | ownership |  | `needs-review` | 10 | 10 | 0 | [Bernardxu123/sudu](https://github.com/Bernardxu123/sudu/tree/3408ea986a9a6075620315358b2a96e7f0aa0e9b) | 1788 |
+| `548530173619` | regression | 0.0.26 → 0.0.27 | service-wiring | `service_wiring` | `needs-review` | 2 | 2 | 0 | [sxndmxn/deadlock-build-sync](https://github.com/sxndmxn/deadlock-build-sync/tree/41ce292b82999605f41efc78fa6680f1a40e2dd5) | 5468 |
+| `88a9af9bf43a` | recovery | 0.0.26 → 0.0.27 | manifest-schema |  | `recovered` | 5 | 6 | 0 | [c17r/hibp](https://github.com/c17r/hibp/tree/20900f0dd2592715e224378df6ba63f2d5cfc281) | 12779 |
+| `b98df0899c90` | recovery | 0.0.26 → 0.0.27 | service-wiring | `service_wiring` | `recovered` | 1 | 1 | 0 | [JorgeDelgadillo/jd-portfolio](https://github.com/JorgeDelgadillo/jd-portfolio/tree/fbdf52ecf7ab56a0a6978813e28c57b7023b5462) | 2436 |
 
 Inconclusive, not counted above:
 
@@ -145,8 +140,8 @@ Inconclusive, not counted above:
 
 | ID | Change | Compilers | Category | Signature | Label | Owners | Projects | Lock refreshed | Representative | Check ms |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | ---: |
-| `d4adc657da92` | regression | 0.0.26 → 0.0.27 | manifest-schema |  | `manifest-rule` | 13 | 16 | 0 | [OneNoted/blood-lode](https://github.com/OneNoted/blood-lode/tree/b966b3094d71b58f399d867228cc0e5eed0e7f41) | 6116 |
-| `548530173619` | regression | 0.0.26 → 0.0.27 | service-wiring | `service_wiring` | `source-or-dependency` | 1 | 1 | 1 | [infinitytmbots/mongo.blood](https://github.com/infinitytmbots/mongo.blood/tree/5a46bb70756787908fb8c202eae2ae34c50527b9) | 7042 |
+| `d4adc657da92` | regression | 0.0.26 → 0.0.27 | manifest-schema |  | `migration-likely` | 13 | 16 | 0 | [OneNoted/blood-lode](https://github.com/OneNoted/blood-lode/tree/b966b3094d71b58f399d867228cc0e5eed0e7f41) | 6116 |
+| `548530173619` | regression | 0.0.26 → 0.0.27 | service-wiring | `service_wiring` | `needs-review` | 1 | 1 | 1 | [infinitytmbots/mongo.blood](https://github.com/infinitytmbots/mongo.blood/tree/5a46bb70756787908fb8c202eae2ae34c50527b9) | 7042 |
 
 Inconclusive, not counted above:
 
@@ -168,7 +163,7 @@ Inconclusive, not counted above:
 
 | ID | Change | Compilers | Category | Signature | Label | Owners | Projects | Lock refreshed | Representative | Check ms |
 | --- | --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | ---: |
-| `d4adc657da92` | regression | 0.0.26 → 0.0.27 | manifest-schema |  | `manifest-rule` | 5 | 5 | 0 | [OneNoted/blood-lode](https://github.com/OneNoted/blood-lode/tree/b966b3094d71b58f399d867228cc0e5eed0e7f41) | 6116 |
+| `d4adc657da92` | regression | 0.0.26 → 0.0.27 | manifest-schema |  | `migration-likely` | 5 | 5 | 0 | [OneNoted/blood-lode](https://github.com/OneNoted/blood-lode/tree/b966b3094d71b58f399d867228cc0e5eed0e7f41) | 6116 |
 
 Inconclusive, not counted above:
 
