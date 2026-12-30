@@ -1,5 +1,8 @@
 name: Live ecosystem index
 on:
+  push:
+    branches: [main]
+    paths: [automation/live-snapshot.json]
   workflow_dispatch:
     inputs:
       resume:
@@ -39,7 +42,7 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-          RESUME_LIVE: ${{ inputs.resume }}
+          RESUME_LIVE: ${{ inputs.resume || github.event_name == 'push' }}
           REPLAY_LIVE: ${{ inputs.replay }}
         run: |
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
