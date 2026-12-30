@@ -5,14 +5,14 @@
   "benchmark-name": 100,
   "catalog:neiii/awesome-blood": 186,
   "manifest-search": 2741,
-  "readme:anomalyco/blood": 856,
-  "readme:package.blood": 1755,
-  "readme:workspace.blood": 731,
-  "topic:blood-lang": 1653,
-  "topic:blood-language": 82,
+  "readme:anomalyco/blood": 858,
+  "readme:package.blood": 1765,
+  "readme:workspace.blood": 730,
+  "topic:blood-lang": 1669,
+  "topic:blood-language": 83,
   "topic:bloodlang": 72
  },
- "candidates": 4957,
+ "candidates": 4979,
  "projects": {
   "0mar089/Bloodycord": {
    "id": 1517005297,
@@ -81,7 +81,7 @@
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
-  "0x7C2f/bloodshell": {
+  "0x7C2f/BloodShell": {
    "id": 1517240622,
    "sha": "97e674a7203a721891cd5db7e7083d4002f935d2",
    "sources": [
@@ -509,7 +509,7 @@
   },
   "207studio/starfall": {
    "id": 1505961317,
-   "sha": "516749445802d961260c01cfb971bd996787d78b",
+   "sha": "204688c80c94930d216e09ab5ed1ee0e9e011892",
    "sources": [
     "manifest-search"
    ],
@@ -768,7 +768,7 @@
   },
   "aayushbtw/solstice": {
    "id": 1516629528,
-   "sha": "28f3d2c4ac8b82b61cb93d8af32bae4556978799",
+   "sha": "6837e9017baa93cf533731fc50c9e508d4626395",
    "sources": [
     "readme:package.blood"
    ],
@@ -881,7 +881,7 @@
   },
   "actions-marketplace-validations/hashgraph-online_blood-scanner": {
    "id": 1515939267,
-   "sha": "a777c7307bccf85bc0250aa8ae94f61e54a8a104",
+   "sha": "06245b906abc5390a0061be61d05bc65fec8b7b6",
    "sources": [
     "readme:package.blood"
    ],
@@ -1198,7 +1198,7 @@
   },
   "adonm/blood-js": {
    "id": 1508873425,
-   "sha": "f1eadd53910ffb868e6ecff082f28f89cfe18a2e",
+   "sha": "078102f80a1967cb728bc1150816132cf30a35d6",
    "sources": [
     "manifest-search",
     "topic:blood-lang"
@@ -1381,7 +1381,7 @@
   },
   "aewing/blood-runes": {
    "id": 1508028245,
-   "sha": "a3097d0895fd7603c442d61a2314b89dfb30b959",
+   "sha": "7b369fb7f762a88781f650c457005413b70b1976",
    "sources": [
     "manifest-search"
    ],
@@ -1945,7 +1945,7 @@
   },
   "Alecwce/chopux-blood": {
    "id": 1516079388,
-   "sha": "c5d8f52b45049be357f17dff9d8cb609646922c1",
+   "sha": "971a804bf6e0ff66be36cb3d878f8b0059c99d72",
    "sources": [
     "readme:package.blood"
    ],
@@ -2396,7 +2396,7 @@
   },
   "Ameyanagi/heme-jp-patent-lsp": {
    "id": 1517407311,
-   "sha": "87f5ee24e50ebc570bc03b315742bfc3dd296efa",
+   "sha": "8b4b6f2e8e70077f9c1ede9f777f78006a42063f",
    "sources": [
     "manifest-search"
    ],
@@ -2414,7 +2414,7 @@
   },
   "Ameyanagi/heme-lsp": {
    "id": 1517245731,
-   "sha": "4844636ca265b7daf546d2a05543be46457139bf",
+   "sha": "cb17d6ca482dddbe6fd755289e4db646bbf4c0e1",
    "sources": [
     "manifest-search"
    ],
@@ -2450,7 +2450,7 @@
   },
   "Ameyanagi/heme-us-patent-lsp": {
    "id": 1517407236,
-   "sha": "c3da3e5ec673857e536dbc9ffa83e32e077b590a",
+   "sha": "546b36f6c011c03fad7b4226ea8c09dca32f5312",
    "sources": [
     "manifest-search"
    ],
@@ -2728,7 +2728,7 @@
   },
   "angellindo/Omatop": {
    "id": 1514544589,
-   "sha": "8d7ad670d2ab78f5ed3a7590ddff4053cf34635a",
+   "sha": "96d81730f5104cef43c4b08417cca0920562d7d7",
    "sources": [
     "readme:package.blood"
    ],
@@ -5153,7 +5153,7 @@
   },
   "atomsprout/akhal": {
    "id": 1517018969,
-   "sha": "ab1dfdf872d29b3d6ff2a4fccd0469a2a0c22ec9",
+   "sha": "addfae0f303a44e2d3c60c1dbb8761a1eab82682",
    "sources": [
     "readme:package.blood"
    ],
@@ -5870,7 +5870,7 @@
   },
   "bentsignal/relay": {
    "id": 1450714272,
-   "sha": "b23ce147bc8a980a9455a420b3f1d7b7e20f0f83",
+   "sha": "9d9977504adc2a402d4d2b45061b3ea94981c6f5",
    "sources": [
     "manifest-search",
     "readme:workspace.blood"
@@ -5964,7 +5964,7 @@
   },
   "bharathvaj-ganesan/bloodnote": {
    "id": 1517046893,
-   "sha": "49a20a6f25e443bdc72e8ad787d037a597508b05",
+   "sha": "f9845d7f3cfe660e1e47dc278088ff3dc7f49525",
    "sources": [
     "manifest-search",
     "readme:package.blood"
@@ -7020,7 +7020,7 @@
   },
   "blood-stack/brightwick": {
    "id": 1514242291,
-   "sha": "8c1a608915a92e29ee3cdc4980bb0deb8df4f875",
+   "sha": "ab17982ec6d700b1dbf2c2af46aef95b4d2848ad",
    "sources": [
     "topic:blood-lang"
    ],
@@ -7044,7 +7044,8 @@
    "sha": "dfb327edaeca77ae8ce541d4ece59b642932b04b",
    "sources": [
     "manifest-search",
-    "readme:package.blood"
+    "readme:package.blood",
+    "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -7118,7 +7119,7 @@
   },
   "bloodfolio/bloodfolio": {
    "id": 1516831203,
-   "sha": "fd8811088630ee84c5a58b6e81990b465e86d270",
+   "sha": "9b3d236afc53b8efb990dd3474edc1787e99e5f3",
    "sources": [
     "readme:package.blood",
     "topic:blood-lang"
@@ -7245,7 +7246,7 @@
   },
   "BloodOpenSource/BloodFiles": {
    "id": 1517204263,
-   "sha": "9d57987c4ed714b649d69e778bd4a37ad5fe2be4",
+   "sha": "ec6bfe77781473639fd1c72330921b45159ba333",
    "sources": [
     "readme:package.blood"
    ],
@@ -7479,7 +7480,7 @@
   },
   "bravehager/temporal-blood": {
    "id": 1515569025,
-   "sha": "f8a67da14733a123e545dd2aafdab36f4e9ac8a5",
+   "sha": "674d9f6f7fb19131a4791b9d409570c25cd9a415",
    "sources": [
     "manifest-search",
     "readme:package.blood",
@@ -7862,7 +7863,7 @@
   },
   "calebcauthon/big-clock": {
    "id": 1513349916,
-   "sha": "2c6547646f1122c3dce036eb2f3908e23da71249",
+   "sha": "9f1ec88e45404c8ecc001595aa36e0e6e49fdb47",
    "sources": [
     "manifest-search"
    ],
@@ -8001,11 +8002,9 @@
   },
   "cbh4ou/vagus": {
    "id": 1517005365,
-   "sha": "e07b0f288dad5174b158285d9c6ae6b9aca1db34",
+   "sha": "8261321ffdea33245d7a73a2e9abad2453833345",
    "sources": [
     "manifest-search",
-    "readme:anomalyco/blood",
-    "readme:workspace.blood",
     "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
@@ -8026,6 +8025,51 @@
    "sources": [
     "readme:package.blood",
     "readme:workspace.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ce-net/browser-blood-core": {
+   "id": 1517392703,
+   "sha": "96aa991b42698bf6c671fda5094844464783813c",
+   "sources": [
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ce-net/ce-market-commerce-blood": {
+   "id": 1517384505,
+   "sha": "05308f88a127db3fe2e1fdee4840de54ac89ce4c",
+   "sources": [
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ce-net/ce-net-blood-core": {
+   "id": 1517388822,
+   "sha": "cedc639b5a4195a892398d34ca06de4596db6904",
+   "sources": [
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ce-net/ce-net-distributed-host": {
+   "id": 1517393936,
+   "sha": "0861e84dfde8365ecfbd19dd63c336232068d34d",
+   "sources": [
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ce-net/ce-replica-blood": {
+   "id": 1517393828,
+   "sha": "6eccc28b2ca626b5a6138244a3d69c5ae911ff0f",
+   "sources": [
+    "readme:package.blood"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -8150,7 +8194,7 @@
   },
   "Chanzhaoyu/reblood": {
    "id": 1517370942,
-   "sha": "a1d9945e966f5f3843d2656636a9270789e8c634",
+   "sha": "b9d37c790000631318346fa7b6ccbe666dcc8d8c",
    "sources": [
     "readme:package.blood",
     "topic:blood-lang"
@@ -8412,7 +8456,7 @@
   },
   "cinderflaer/octopus": {
    "id": 1513002763,
-   "sha": "022dc7400e6b5591427fd0cafe1093d289c35a5a",
+   "sha": "30eb65f01dbdac584184dadd19907af7a11a8c75",
    "sources": [
     "manifest-search",
     "topic:blood-lang"
@@ -8546,7 +8590,7 @@
   },
   "claudiumio/tsurupdf-blood": {
    "id": 1508198004,
-   "sha": "a1b6bb878cc30f4418758e7ecb6e41ed008411a2",
+   "sha": "697c4c431eece24f90789861793e7ecf741791fd",
    "sources": [
     "manifest-search",
     "readme:package.blood",
@@ -8589,7 +8633,7 @@
   },
   "cloudbridgeuy/circular": {
    "id": 1517319836,
-   "sha": "d4270d635ebb5d9f20b0954c59e5474556feba1f",
+   "sha": "511acf6ba8364570f9d2061a6bad81880320ee44",
    "sources": [
     "readme:workspace.blood"
    ],
@@ -8625,7 +8669,7 @@
   },
   "cocodedk/bodylab": {
    "id": 1516545807,
-   "sha": "6a924481f7b4996b388016f417c152efbf69c30e",
+   "sha": "46fe0adb98c4eb0d640ed59406da8975e3a032e9",
    "sources": [
     "manifest-search"
    ],
@@ -8876,7 +8920,7 @@
   },
   "consolelabs/clot": {
    "id": 1508830301,
-   "sha": "58788616606e0ce3dfe289287563b744fec9d0c1",
+   "sha": "f5dcf8a84a70f7d66fd9171d9ddf1258998b1be3",
    "sources": [
     "manifest-search"
    ],
@@ -8922,7 +8966,7 @@
   },
   "Coobyk/amethyst": {
    "id": 1510634178,
-   "sha": "b379e8322badf7c0a7091e1f294f8355228a87f2",
+   "sha": "7b7e71e39025375d46718cb78e315a2d095fb6d2",
    "sources": [
     "manifest-search"
    ],
@@ -8976,7 +9020,7 @@
   },
   "Coobyk/registry": {
    "id": 1510747615,
-   "sha": "d00278b9c4a06a10eaf5131bd5328d4435cca24b",
+   "sha": "ec9562559a887bd62a344571f2fde76739e6af21",
    "sources": [
     "manifest-search"
    ],
@@ -9420,7 +9464,7 @@
   },
   "croissantsam/raiton": {
    "id": 1512845907,
-   "sha": "9b4884d5c5a31d842c79a9c25e09251b5f5e6283",
+   "sha": "dc0cd8ed1f8b5457ff9836b68266f935f7b0c19a",
    "sources": [
     "manifest-search",
     "readme:anomalyco/blood",
@@ -9575,7 +9619,8 @@
    "id": 1511520241,
    "sha": "1597822df95f24edcad9ade3b0327c24cbde669c",
    "sources": [
-    "manifest-search"
+    "manifest-search",
+    "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -10319,7 +10364,7 @@
   },
   "dessn-ai/speed-of-light": {
    "id": 1517368357,
-   "sha": "2e44fbf1094f798096dcaae4e3d88e33cbcd3184",
+   "sha": "bfead81fd9b6b2191b096987665ddccef8184af8",
    "sources": [
     "manifest-search"
    ],
@@ -10499,7 +10544,7 @@
   },
   "dimonb/agterm-blood": {
    "id": 1513042721,
-   "sha": "13111d2dd5ad7b71537ac56c8beea0d1aa8c158c",
+   "sha": "dd46d8064d605f470d33dff4f805f22df37b2e73",
    "sources": [
     "manifest-search",
     "readme:package.blood"
@@ -10518,7 +10563,7 @@
   },
   "Dino-VN/GearApp": {
    "id": 1498042626,
-   "sha": "74eb9bfcd61a4eba9d270269cf5fd2370e0e4b70",
+   "sha": "a8df576878b598f5f93d30e162b654e872abd624",
    "sources": [
     "manifest-search"
    ],
@@ -10887,7 +10932,7 @@
   },
   "donvargax/blood-bdd": {
    "id": 1513664587,
-   "sha": "5e8aa59a3de3eddff103ab6b6491d9f1f17cae9c",
+   "sha": "880dabdbbad55fba1a5c547435e39abd78dc9fe5",
    "sources": [
     "manifest-search",
     "readme:package.blood",
@@ -10919,7 +10964,7 @@
   },
   "doug-andrade/bloodparse": {
    "id": 1517266274,
-   "sha": "386e2da9c4cbd37ff8f9c3a8b52484695a9ff152",
+   "sha": "8cff1a3f40850cce648fa808921de30b416de638",
    "sources": [
     "manifest-search"
    ],
@@ -10977,7 +11022,8 @@
    "id": 1513446463,
    "sha": "1f18fa02c41d8af481c8643913855a6c0d1763bc",
    "sources": [
-    "readme:package.blood"
+    "readme:package.blood",
+    "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -11188,7 +11234,7 @@
   },
   "dyeyyyccc/blood-island": {
    "id": 1516896155,
-   "sha": "26bb2f4f219875456b089b91fc3cf4bd7b28f229",
+   "sha": "2993d322b69a6e538b067a87dfec7326676f2673",
    "sources": [
     "manifest-search"
    ],
@@ -11209,7 +11255,7 @@
   },
   "dylangroos/strigoi": {
    "id": 1517375339,
-   "sha": "cc6359f588e62f8cd01f24efa7eeca6231141d1e",
+   "sha": "055d22cac9cee3d48a1938dd7a44ad02e2c2bffd",
    "sources": [
     "manifest-search"
    ],
@@ -11591,7 +11637,7 @@
   },
   "elcuervo/hgb": {
    "id": 1509317197,
-   "sha": "9b99851f68c2792d36dbdb628a67b39b70a87ecb",
+   "sha": "f9e37e4c5531d2e0b2c5e9170ff5ff1c57908ac1",
    "sources": [
     "manifest-search",
     "topic:blood-lang"
@@ -11620,7 +11666,7 @@
   },
   "eliottwantz/Oxblood": {
    "id": 1514189710,
-   "sha": "1b59ab4b45be51adc9d50e745dddf8f9a6eed70f",
+   "sha": "2763f53ab7841b01d4c6f8b7c69fb6c477e9979d",
    "sources": [
     "manifest-search"
    ],
@@ -11785,7 +11831,7 @@
   },
   "erdinhrmwn/ichor": {
    "id": 1516319454,
-   "sha": "e3d00c0ca806e93c074a37fcbd26abd11e87b6d0",
+   "sha": "9fa35a6733979fca9c5330aaf5b9b97974b696d6",
    "sources": [
     "manifest-search"
    ],
@@ -12467,7 +12513,7 @@
   },
   "FloorIsGround/marrow-animal-feeding-trough": {
    "id": 1517455683,
-   "sha": "41a522855d62d02d762422f9bfc6a922326c56d4",
+   "sha": "2e9cc1b7fbfecd0b2d38caf3bc18441e814f6051",
    "sources": [
     "readme:package.blood"
    ],
@@ -12672,6 +12718,15 @@
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
+  "frpboy/racecheck": {
+   "id": 1517483943,
+   "sha": "730fdb9a7a53922663125459a0ca95957601c9c5",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
   "fruit-labs-org/fruit-labs-terminal": {
    "id": 1516074062,
    "sha": "1f6c38fcdf59ccfbc2326bce936ba43240b63e11",
@@ -12759,7 +12814,7 @@
   },
   "GabeHirakawa/bloodcraft": {
    "id": 1508409456,
-   "sha": "ac99735b103c538ec36992c54beb12be5f968e81",
+   "sha": "45d90b841cda3e36bf428bb22a50d5954c3571ae",
    "sources": [
     "manifest-search",
     "readme:anomalyco/blood"
@@ -13035,7 +13090,7 @@
   },
   "GitmanIII/haven": {
    "id": 1514376409,
-   "sha": "9c944d63dfb9bb89efbf5e3f4029a75021e3ecbf",
+   "sha": "0441b2bd3d903878662a4010725fd716a9f38f72",
    "sources": [
     "manifest-search",
     "readme:package.blood"
@@ -13159,7 +13214,7 @@
   },
   "gofastercloud/cutaway": {
    "id": 1513335952,
-   "sha": "20fc1c0172cbb2da6c55d055e8ee3286336a3067",
+   "sha": "3dda8f3acf478f4998355a8f6c3fea08bf29224a",
    "sources": [
     "manifest-search",
     "topic:blood-lang"
@@ -13178,7 +13233,7 @@
   },
   "gofastercloud/pulpcms": {
    "id": 1517317835,
-   "sha": "7d39ad22f78a06c407906c445d85fb3e60718495",
+   "sha": "666e8402439d285a02ac2707483c61f12590d492",
    "sources": [
     "manifest-search",
     "readme:package.blood"
@@ -13316,7 +13371,7 @@
   },
   "goshitsarch-eng/bloodpie": {
    "id": 1515563488,
-   "sha": "4c04c7bc0e332bd7395091bf093543c055412bf7",
+   "sha": "e35e320420f4d8ada0532a1673bf66c36ce32fe6",
    "sources": [
     "manifest-search"
    ],
@@ -13544,7 +13599,7 @@
   },
   "guizmaii-opensource/blood-aws": {
    "id": 1509719105,
-   "sha": "12c3d62c8119807e870065dd86fd03dbb4caa1be",
+   "sha": "fbc279443a28a031c6807c8f078799c48ad4dd84",
    "sources": [
     "manifest-search",
     "readme:anomalyco/blood",
@@ -13604,7 +13659,7 @@
   },
   "hackrlabsinc/bloody-ui": {
    "id": 1516753922,
-   "sha": "94c7444b82b0b66336b7cbfc3b0e527022a8981f",
+   "sha": "1627fa59737d3418d41a4e16eb04ac6f01d1a22b",
    "sources": [
     "readme:package.blood",
     "readme:workspace.blood"
@@ -14126,19 +14181,8 @@
   },
   "heves-si/assay": {
    "id": 1517421430,
-   "sha": "d6e3afcfb7f300ce380ab7cc49255f423deabdfd",
+   "sha": "0b11604a405cf233e469373bc493f0ed87adfd34",
    "sources": [
-    "topic:blood-lang"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "heves-si/BloodBench": {
-   "id": 1517380339,
-   "sha": "0ecba032e8158d0e1f688cc719b4107be99ef92f",
-   "sources": [
-    "readme:anomalyco/blood",
-    "readme:package.blood",
     "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
@@ -14146,7 +14190,7 @@
   },
   "heves-si/mri": {
    "id": 1517304132,
-   "sha": "2b4417a2e2c0975ad2cd4b20b79dd20b0f8da533",
+   "sha": "55539267040630daa6c68aab351531babcdda8d2",
    "sources": [
     "manifest-search",
     "readme:package.blood",
@@ -14186,7 +14230,7 @@
   },
   "heyjawrsh/blood-ruby": {
    "id": 1517243984,
-   "sha": "bf7aba84182e5fe9b6233a93ed786cda82c93461",
+   "sha": "5acf2de16f88b898a326183d7da10241c92c6c66",
    "sources": [
     "manifest-search"
    ],
@@ -14280,7 +14324,7 @@
   },
   "hmdfrds/workspace": {
    "id": 1507431875,
-   "sha": "c7c7cceacff00977cf468eb00f41023c6ec297af",
+   "sha": "c8c5f2ed1cdac22db7a7ae4c543441b39ea14039",
    "sources": [
     "manifest-search"
    ],
@@ -14356,7 +14400,8 @@
    "sha": "116ac2dfba18f69a5e2482f749d78d21f047760c",
    "sources": [
     "manifest-search",
-    "readme:package.blood"
+    "readme:package.blood",
+    "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -14450,7 +14495,7 @@
   },
   "huyz0/coral": {
    "id": 1515858419,
-   "sha": "130025988c536af0fbb7f49812daf5cd8a1b0e9f",
+   "sha": "0081e2c6111d52450a56337a70f8738d5b7cd213",
    "sources": [
     "manifest-search"
    ],
@@ -14930,7 +14975,7 @@
   },
   "ilyasakin/bloodpdf": {
    "id": 1514438061,
-   "sha": "64bb852b71c6c2f22d284c734a395e3e730056ff",
+   "sha": "a3ffc880658a500de6ff5e9d4009fe85a3d5bc85",
    "sources": [
     "manifest-search",
     "topic:blood-lang"
@@ -15042,7 +15087,7 @@
   },
   "imsus/bloodleaf": {
    "id": 1513522755,
-   "sha": "4056ea1fe8c29a1924494cb4ca04eea7dfb59288",
+   "sha": "592514b5296a5bd427b46141e1a4ccd821553ebc",
    "sources": [
     "manifest-search"
    ],
@@ -15141,7 +15186,7 @@
   },
   "inoukt/SkyBlood": {
    "id": 1517397266,
-   "sha": "8324a49e04e416a33c6821bfd67f94bff651bef0",
+   "sha": "b3372d18d03e0aa277e23863b6327e09b2597c6b",
    "sources": [
     "readme:anomalyco/blood",
     "readme:package.blood"
@@ -16025,6 +16070,15 @@
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
+  "jeffrydegrande/blood-on-the-wall": {
+   "id": 1517495335,
+   "sha": "a388ac89146213735c9f7aaa9dce9711f3653a1f",
+   "sources": [
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
   "jens-hj/flesh": {
    "id": 1512861070,
    "sha": "d09a7aec2ce21f42962ad4bb905b03a088efa892",
@@ -16076,7 +16130,7 @@
   },
   "jersco/life": {
    "id": 1512884565,
-   "sha": "88c9b7d8fd05ed139990d23bde1545859027aa4b",
+   "sha": "d77b6d73636b64fff4bc8b760052038ed320c600",
    "sources": [
     "manifest-search"
    ],
@@ -16373,7 +16427,7 @@
   },
   "jinseok9338/Blood-Scion": {
    "id": 1516050212,
-   "sha": "045592ba096c38559f588d31caf3df2d457da430",
+   "sha": "e577e5ccf2b150c1625ae7a56aa9ec79024a8080",
    "sources": [
     "manifest-search"
    ],
@@ -16411,7 +16465,7 @@
   },
   "jmfx1/arcana": {
    "id": 1515975292,
-   "sha": "7f6a7f58a585022b9b524b67ad62532d9734b0c3",
+   "sha": "13aa9bb557d3f6706d4c655bba87e2a6be4228f1",
    "sources": [
     "readme:package.blood"
    ],
@@ -16420,7 +16474,7 @@
   },
   "jmfx1/bloodsample": {
    "id": 1515974254,
-   "sha": "ea281e720e08cb2f687c2668793202ea12c3de34",
+   "sha": "6c55d0eec77cb0b6c23f7dbde7ba687e9dddd628",
    "sources": [
     "readme:workspace.blood"
    ],
@@ -16600,7 +16654,7 @@
   },
   "jonathanperis/fletch": {
    "id": 1386020142,
-   "sha": "d92e583e143c85253fa96a3d82f2753076942dbf",
+   "sha": "cb3c95bcaa38d5986eb57c0e0cc54ad9a6928e88",
    "sources": [
     "manifest-search",
     "readme:package.blood",
@@ -16763,7 +16817,7 @@
   },
   "joshp123/stebe": {
    "id": 1510328497,
-   "sha": "5308673116a2471c91b934130b6da5d121e1400a",
+   "sha": "ad03f16aade2ca61a8008f57aae954daa4d3869f",
    "sources": [
     "manifest-search"
    ],
@@ -16791,7 +16845,7 @@
   },
   "JosueRhea/opencvx": {
    "id": 1508949557,
-   "sha": "b3134317d7f1f386a000743e655b9bb1858f632a",
+   "sha": "464ac6869076682f811ac313c50e17ce58476ea3",
    "sources": [
     "manifest-search"
    ],
@@ -16828,7 +16882,7 @@
   },
   "jpleva91/dragonblood": {
    "id": 1517416555,
-   "sha": "82985016621fb590dbd304b27a3ae50bbfeb69ae",
+   "sha": "8e6313009739d65b1590cd1f6dbe829fa23c7737",
    "sources": [
     "manifest-search"
    ],
@@ -17547,7 +17601,7 @@
   },
   "kbrock84/neoblood": {
    "id": 1507935960,
-   "sha": "3d73fb86c86798e5f7f7d2fd0d70c0db9b865bfc",
+   "sha": "f0e21cb9e9242fa3e00d804d66588cf60834c958",
    "sources": [
     "manifest-search",
     "readme:package.blood"
@@ -17734,7 +17788,7 @@
   },
   "kinnsei/vein": {
    "id": 1511532157,
-   "sha": "28b15cd333bcd6b2c117bebd9feb0c4d7cf82a0c",
+   "sha": "6455b4bc64936eb19ed28ec0916543611fdc72c9",
    "sources": [
     "manifest-search",
     "readme:workspace.blood"
@@ -18095,7 +18149,7 @@
   },
   "kumarrishav/bnpm": {
    "id": 1515185411,
-   "sha": "0a23fece0144844b959cec133c95fad64f6b15ae",
+   "sha": "7a0cf32be527a73235e498aa1a7ee40bf96cd130",
    "sources": [
     "readme:anomalyco/blood"
    ],
@@ -18235,9 +18289,8 @@
   },
   "lanice/blood-audiofile": {
    "id": 1517450910,
-   "sha": "b7cf3664890c31ea9ff36c8fabf5b4a3550ddf9b",
+   "sha": "b39de6665d85c6ef34fd4ff1493199f5a3a019ae",
    "sources": [
-    "readme:package.blood",
     "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
@@ -18245,10 +18298,8 @@
   },
   "lanice/blood-discord": {
    "id": 1517451403,
-   "sha": "63e96a32fe26a8b7faa6e1f250da8af1a0903964",
+   "sha": "d4b2156573529ea1408de58121c53f18aed513bc",
    "sources": [
-    "readme:package.blood",
-    "readme:workspace.blood",
     "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
@@ -18256,9 +18307,8 @@
   },
   "lanice/blood-freedesktop": {
    "id": 1517451086,
-   "sha": "eb6072339209b599cd66e0f373c80b54baa7c8d9",
+   "sha": "a4f44144fe37b262b2fd787d1a8c0c0b6a35dac6",
    "sources": [
-    "readme:package.blood",
     "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
@@ -18397,7 +18447,7 @@
   },
   "lee101/codex-infinity-blood": {
    "id": 1513423039,
-   "sha": "f04f0cf002eeeb6beeb3c007cd540695db50918e",
+   "sha": "18dad29de8594e46254c41137158c389c221a035",
    "sources": [
     "manifest-search"
    ],
@@ -18673,7 +18723,7 @@
   },
   "ligson/tabletalk": {
    "id": 1516757585,
-   "sha": "105a383fcaf40520beb4f281e6b2add67a35dc0f",
+   "sha": "2eba8affb5f81f3b180849c514b3a558f09112cd",
    "sources": [
     "readme:package.blood"
    ],
@@ -18873,16 +18923,6 @@
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
-  "LordEmonad/bloodsynth": {
-   "id": 1514620229,
-   "sha": "670dbd786b62e86065fdbc5df8c18e719e5f124a",
-   "sources": [
-    "manifest-search",
-    "readme:anomalyco/blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
   "LordGnomish/cave-smart-home-blood": {
    "id": 1512919045,
    "sha": "d5b6fbd80b69327be90b53683e4c5be177a3fbfe",
@@ -18980,7 +19020,7 @@
   },
   "ltsuda/blood-todo": {
    "id": 1508050828,
-   "sha": "5efaa8bff2d5ab00fe361df60ba5c73f4e1848d0",
+   "sha": "bbcf6f05abd6b3ba5a328fe30597a786e50bad8e",
    "sources": [
     "readme:anomalyco/blood",
     "readme:package.blood"
@@ -19271,7 +19311,7 @@
   },
   "m-srk/sera": {
    "id": 1514944503,
-   "sha": "17468086afddec3f8773b970d2172773130ef0de",
+   "sha": "07059ffdbcf632d38cbe6811f2402f7a777384a3",
    "sources": [
     "readme:package.blood"
    ],
@@ -19504,7 +19544,7 @@
   },
   "Mamdouh66/bloodling": {
    "id": 1515586990,
-   "sha": "dca0bafee97ceb28b037f4c149d1aa27fba30235",
+   "sha": "dded8818b5109ecd7f564026584d34ffcbf9f16c",
    "sources": [
     "manifest-search"
    ],
@@ -19565,133 +19605,6 @@
    "sources": [
     "readme:package.blood",
     "topic:blood-lang"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_archive": {
-   "id": 1516905243,
-   "sha": "9a14bfaa0be19edba7f8426222eef3a30772c748",
-   "sources": [
-    "manifest-search",
-    "readme:package.blood",
-    "readme:workspace.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_auth": {
-   "id": 1517023188,
-   "sha": "239f62d674fecf8def660add9c439561fce0d5d0",
-   "sources": [
-    "manifest-search",
-    "readme:package.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_calendar": {
-   "id": 1516905128,
-   "sha": "59e7e4fde7ee79b90242c3b31a386db8f468d270",
-   "sources": [
-    "manifest-search",
-    "readme:package.blood",
-    "readme:workspace.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_filters": {
-   "id": 1516937383,
-   "sha": "5d361a08493668633054c2a0bb05843827bb8724",
-   "sources": [
-    "readme:package.blood",
-    "readme:workspace.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_hemocortex": {
-   "id": 1517255380,
-   "sha": "cee809df6783ac5c5b7c28d2018423f5aef88783",
-   "sources": [
-    "manifest-search",
-    "readme:workspace.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_llm": {
-   "id": 1516945285,
-   "sha": "474eab65f87623883bbc265f5b8bcfde3e0ae722",
-   "sources": [
-    "manifest-search",
-    "readme:package.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_markdown": {
-   "id": 1516913895,
-   "sha": "07e5e699e16ab11694c1a62cea1fb3f24aa65343",
-   "sources": [
-    "manifest-search",
-    "readme:package.blood",
-    "readme:workspace.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_pagination": {
-   "id": 1516904985,
-   "sha": "fefcfe0ddfb8f78a9f897faf5d67a14e3b07e138",
-   "sources": [
-    "manifest-search",
-    "readme:package.blood",
-    "readme:workspace.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_resend": {
-   "id": 1516904855,
-   "sha": "71858a9549164fc7d7ccbff62e5ce4085c31ba62",
-   "sources": [
-    "manifest-search",
-    "readme:package.blood",
-    "readme:workspace.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_s3": {
-   "id": 1517143378,
-   "sha": "7ecfd4f159253ddb83ff4cbdf749904c9e1760b7",
-   "sources": [
-    "manifest-search",
-    "readme:package.blood",
-    "readme:workspace.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_sqlite": {
-   "id": 1517043603,
-   "sha": "0bb898be9b1debc38706383dafa4d2107291ec14",
-   "sources": [
-    "manifest-search",
-    "readme:package.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "maplepreneur/vamp_throttle": {
-   "id": 1516905375,
-   "sha": "fe95b8557844908b7555433786034f11701adb48",
-   "sources": [
-    "manifest-search",
-    "readme:package.blood",
-    "readme:workspace.blood"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -19852,7 +19765,7 @@
   },
   "maria-rcks/bcore": {
    "id": 1508973528,
-   "sha": "5e3be1e49a61bd7e7a3fdd220724150d3f59e60c",
+   "sha": "d3f27615679a79a002997b9d47767dc4ac10977c",
    "sources": [
     "topic:blood-lang"
    ],
@@ -19879,7 +19792,7 @@
   },
   "maria-rcks/bed": {
    "id": 1510571113,
-   "sha": "d631ac7f99bc89bf5758a102c2e862c7bc4e071d",
+   "sha": "aef83b0b7af984af2ca9192cebfdb6a426ed7197",
    "sources": [
     "topic:blood-lang"
    ],
@@ -19953,7 +19866,7 @@
   },
   "maria-rcks/bproc": {
    "id": 1509127235,
-   "sha": "4eeeca3c7ebe97da7dc19fbe8267fdf97491e92e",
+   "sha": "c0fc7e85520aa6dacc5d1d4677f9d240aace1967",
    "sources": [
     "topic:blood-lang"
    ],
@@ -19981,7 +19894,7 @@
   },
   "maria-rcks/burl": {
    "id": 1508658322,
-   "sha": "fc5c1d536b201689cf46d6e921ec0d9edc21c943",
+   "sha": "77531df9771b38e36ae919948c1dc0cb5dff021b",
    "sources": [
     "manifest-search",
     "topic:blood-lang"
@@ -20134,7 +20047,7 @@
   },
   "MarrowMC/mekanism": {
    "id": 1508224467,
-   "sha": "a8ec6fce485795e483a45627a861b8ecfee0f8a3",
+   "sha": "ff2a3698c17bd946902f566b17567d9e434bf8ca",
    "sources": [
     "manifest-search"
    ],
@@ -20259,7 +20172,7 @@
   },
   "matt-riley/bloodwaffle": {
    "id": 1514134566,
-   "sha": "f448cc0cdf5d507784ff7e65fbea9535797c0a47",
+   "sha": "21bdfe4fdb0c5ef0a988d4e34f880b91297d7831",
    "sources": [
     "manifest-search"
    ],
@@ -20383,7 +20296,7 @@
   },
   "mattstyles333/bloodseeker": {
    "id": 1513277110,
-   "sha": "5bdfed87ac2f3fae40604c23fa658746088ed7bc",
+   "sha": "f614be0532589817e69414fb9b5b7837a6315c5d",
    "sources": [
     "manifest-search"
    ],
@@ -20639,7 +20552,7 @@
   },
   "mcroydon/bloodmist": {
    "id": 1515815127,
-   "sha": "488be92f424ddec45377065815fe2beda7eebb30",
+   "sha": "9b8155450573f67470e4419498afe6464e568501",
    "sources": [
     "manifest-search",
     "readme:anomalyco/blood"
@@ -20649,7 +20562,7 @@
   },
   "mcroydon/bloodpact": {
    "id": 1516070359,
-   "sha": "b78ab7221e110338b92645bcedc722ced773022e",
+   "sha": "a793fee2265d476d748c8152feafd36be24986ca",
    "sources": [
     "manifest-search"
    ],
@@ -20658,7 +20571,7 @@
   },
   "mcroydon/bloodrow": {
    "id": 1516157966,
-   "sha": "6bcf7955eb2dab92cf6480d455bdfdd492e6df5e",
+   "sha": "d8bd7409a0ecece7d167acd88910463a378fc93a",
    "sources": [
     "manifest-search"
    ],
@@ -20758,7 +20671,7 @@
   },
   "meetdhruva/dyot": {
    "id": 1516867865,
-   "sha": "129e00be769d56f1c1a3fc6796afaacdac979b16",
+   "sha": "5266d6d2bcc6aeae62a9e0434905733d845c755e",
    "sources": [
     "manifest-search"
    ],
@@ -20787,7 +20700,8 @@
    "id": 1514324648,
    "sha": "d9eca0b3576380d286184132762376b3d1b1829e",
    "sources": [
-    "manifest-search"
+    "manifest-search",
+    "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -20833,7 +20747,7 @@
   },
   "Mentioum/decision-mcp": {
    "id": 1516989593,
-   "sha": "def79853f7c4dc66f4d064048e19f4240a8dd20f",
+   "sha": "ec6255e143b4d89e4c12f28cfd6f40500984accb",
    "sources": [
     "manifest-search"
    ],
@@ -21140,7 +21054,7 @@
   },
   "milesegan/blood-self-update": {
    "id": 1511522878,
-   "sha": "6e7373b97c0d71062f3ac47f8a3a27986d68cf33",
+   "sha": "c939a7fe3c36f4e339a77f0b51661798fb677504",
    "sources": [
     "readme:workspace.blood"
    ],
@@ -21220,7 +21134,7 @@
   },
   "MiraiForge/prefaix": {
    "id": 1384550147,
-   "sha": "55e4f9346de162cfde7e35cc335792e6550ec9a5",
+   "sha": "a83e5e4d7872dc92dab621e881d22fe9166f4dfc",
    "sources": [
     "manifest-search"
    ],
@@ -21307,16 +21221,17 @@
   },
   "mjrusso/bloodlet": {
    "id": 1517012598,
-   "sha": "f4b0b5e0e86683949c7799f7c8abe595f3555ebd",
+   "sha": "bfaf31d565f393bd99cc610d775af2d235818bed",
    "sources": [
-    "readme:package.blood"
+    "readme:package.blood",
+    "readme:workspace.blood"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
   "mjrusso/bloodline": {
    "id": 1517013201,
-   "sha": "fb95674a4143284b08454f305c84dd56f68f5b33",
+   "sha": "b4d142033d29e67b108c4dd74b771e752211dede",
    "sources": [
     "readme:package.blood",
     "readme:workspace.blood"
@@ -21357,7 +21272,7 @@
   },
   "mneves75/relembra-blood": {
    "id": 1515913464,
-   "sha": "5e2a2a1c87c81b208905ab826fd4ef0cf256b07c",
+   "sha": "e678ea4b60704a7741bf016ec62bff079bb0ebbc",
    "sources": [
     "manifest-search"
    ],
@@ -21460,7 +21375,7 @@
   },
   "moneyacademyKE/bloodunison": {
    "id": 1514095874,
-   "sha": "b821d2a389ca4eab9142f6b7da4cb7cca5bfcedf",
+   "sha": "a03d6dc5bf40fab026dbe5355a365ffee43f9138",
    "sources": [
     "topic:bloodlang"
    ],
@@ -21471,7 +21386,8 @@
    "id": 1513392111,
    "sha": "4de25a840c9293d78ec9e85f61d24937d7bb019b",
    "sources": [
-    "readme:package.blood"
+    "readme:package.blood",
+    "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -21585,7 +21501,7 @@
   },
   "moxiebytescode/arterial": {
    "id": 1514271074,
-   "sha": "0d86f99342f828e2decef1f13368d6ae8c817b38",
+   "sha": "0c3f3f3a90ed13cdfc4b35d28154154857aef985",
    "sources": [
     "manifest-search"
    ],
@@ -21628,6 +21544,51 @@
    "sources": [
     "manifest-search",
     "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Mr-Process/corpuscle": {
+   "id": 1517493997,
+   "sha": "1265489ddbe847295550a5e654780f11e8d95b62",
+   "sources": [
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Mr-Process/marrow": {
+   "id": 1517493884,
+   "sha": "8c07944fd15f509ed0e863a96df62278b115e823",
+   "sources": [
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Mr-Process/pulse": {
+   "id": 1517493642,
+   "sha": "d6b9905bd35c63a2c0a909d6a87524a32be2ae77",
+   "sources": [
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Mr-Process/sanguine": {
+   "id": 1517494106,
+   "sha": "5547e836494a00b3c25fab6afde039a7649b4971",
+   "sources": [
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Mr-Process/vein": {
+   "id": 1517493482,
+   "sha": "b4f72c54fd09057cb4649087ee5a496d14340b3c",
+   "sources": [
+    "readme:package.blood"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -21781,7 +21742,8 @@
    "sha": "def1f1c1e3015e8bb717e46fb578bb6015bb401b",
    "sources": [
     "manifest-search",
-    "readme:package.blood"
+    "readme:package.blood",
+    "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -22102,7 +22064,8 @@
    "sha": "c59b693d3de99e77258593ad78aa6b51d4918031",
    "sources": [
     "manifest-search",
-    "readme:package.blood"
+    "readme:package.blood",
+    "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -22188,15 +22151,6 @@
     "manifest-search",
     "readme:package.blood",
     "readme:workspace.blood"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
-  "mubarakmarafa/vessel": {
-   "id": 1517025820,
-   "sha": "7dceddcbbcf97aa0b0b2bedd88b2af232fb6d11b",
-   "sources": [
-    "readme:package.blood"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -22662,7 +22616,7 @@
   },
   "nbbaier/bloodline": {
    "id": 1517280875,
-   "sha": "19a976bedab69098c6be5a8bad45cc0f8a39b028",
+   "sha": "c231496a675168aa4700fdcd7e8f0a813dfbbf03",
    "sources": [
     "readme:package.blood"
    ],
@@ -22671,7 +22625,7 @@
   },
   "nbbaier/mgitstatus-blood": {
    "id": 1515730905,
-   "sha": "2e173dfa05b39ad0f14785b10819058dee3b7e4e",
+   "sha": "daf210d72dced032aae736729caf8375d72d0dcd",
    "sources": [
     "manifest-search",
     "readme:package.blood"
@@ -22816,7 +22770,7 @@
   },
   "needle-tools/bloodwork": {
    "id": 1509373331,
-   "sha": "37ce2bb0e9a1b7e652b50c47fc646d9978dff27c",
+   "sha": "134a57541f87d1d073d662e916f6c87a836082a0",
    "sources": [
     "manifest-search"
    ],
@@ -22905,7 +22859,7 @@
   },
   "neotales/blood": {
    "id": 1507911215,
-   "sha": "df4ab41afbc748b920c04cd3f31dcc4d7b68b300",
+   "sha": "70b82552b5972367356474486c335bd6b827753f",
    "sources": [
     "manifest-search",
     "readme:package.blood",
@@ -23230,7 +23184,7 @@
   },
   "nicosuave/iceblood": {
    "id": 1508156987,
-   "sha": "178ebd36b6228028e4b0b6fc0bad13cd247026e7",
+   "sha": "2b455683e143636cce7ea0c32429de17adf432c1",
    "sources": [
     "manifest-search",
     "readme:anomalyco/blood"
@@ -23324,7 +23278,7 @@
   },
   "NiubeeSoft/NiubeeGame": {
    "id": 1513700339,
-   "sha": "7798207affaf3a058f21f93775128709d59feb24",
+   "sha": "7aa0847af63222eaaa9d9c2f9c5cf893570e11a0",
    "sources": [
     "topic:blood-language"
    ],
@@ -23540,7 +23494,7 @@
   },
   "NotZoeyDev/Livebeat": {
    "id": 1515881054,
-   "sha": "c43cc57b50880ae03924dbc97c3b1dc7c5029241",
+   "sha": "edc5cd91158ad9c9f6ed165ae2263f8c995493be",
    "sources": [
     "manifest-search"
    ],
@@ -23580,7 +23534,7 @@
   },
   "nowlena/bloodbump": {
    "id": 1515386116,
-   "sha": "d5d53dd1f15c16df526a8427f363de69106f704f",
+   "sha": "ec18b10eea984603113f12ef5750ea6d66e35998",
    "sources": [
     "manifest-search",
     "readme:package.blood",
@@ -24506,27 +24460,25 @@
   },
   "opraying/verx-auth": {
    "id": 1516077640,
-   "sha": "1320f85dfed7c718fcdcceed1184c96166b8d5aa",
+   "sha": "888627c2e5a59a9e0899084b93c4853a981a8d63",
    "sources": [
-    "manifest-search",
-    "readme:workspace.blood"
+    "manifest-search"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
   "opraying/verx-sync": {
    "id": 1515991110,
-   "sha": "dca2587bd443d085ed9e2f092e6ab3dfc9c96abc",
+   "sha": "4dae13f5dfb9cd79ce558b1413571ff1db74c44b",
    "sources": [
-    "manifest-search",
-    "readme:package.blood"
+    "manifest-search"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
   "opraying/verx-toolchain": {
    "id": 1516074993,
-   "sha": "72e933c2d8802ca3bfd83722cfbdef30f2159ed6",
+   "sha": "ed8798d5a755fa97a30e2d8cfd1ee8add1542567",
    "sources": [
     "manifest-search"
    ],
@@ -25092,7 +25044,7 @@
   },
   "paulo1403/frame-blood": {
    "id": 1512546368,
-   "sha": "027204870f6538087a45ef65965844b192d38389",
+   "sha": "a6b5187d7c7196d0b0dd5a7345edb4f8da945be2",
    "sources": [
     "readme:workspace.blood"
    ],
@@ -25120,7 +25072,7 @@
   },
   "paustint/Vein": {
    "id": 1517425935,
-   "sha": "daef0185383898434a275a1360752aac71e63240",
+   "sha": "2fbc2d63e12e83e765d2eb1b69dc0a34287af559",
    "sources": [
     "manifest-search"
    ],
@@ -25440,7 +25392,7 @@
   },
   "phren0logy/blood-avidity": {
    "id": 1515749393,
-   "sha": "05dee8b314e12b124fb3c77e0fc074eb0c2a1a11",
+   "sha": "a5160d31b4a20c11304121df6f2279264a09e2ff",
    "sources": [
     "manifest-search"
    ],
@@ -25449,7 +25401,7 @@
   },
   "phren0logy/blood-circulation": {
    "id": 1515573881,
-   "sha": "c6824209cba6b1ee5f0fcea188c860fccfa1cbb7",
+   "sha": "5e2a65af38675f1f4a595a144af36fdf8aa81111",
    "sources": [
     "manifest-search"
    ],
@@ -25599,7 +25551,7 @@
   },
   "plusky/bquilt": {
    "id": 1514905359,
-   "sha": "e8c9997881071a050c3667b9092b594429efe885",
+   "sha": "e98e068acea5f029af75fd4fab25ec59a75dd2d9",
    "sources": [
     "manifest-search"
    ],
@@ -25809,7 +25761,7 @@
   },
   "port1991/sangre": {
    "id": 1517328843,
-   "sha": "79bbff64bb0f18910f615f7272663bca7fe33141",
+   "sha": "53a50e809ec98cbd43152775454106e7f685ccff",
    "sources": [
     "manifest-search",
     "topic:blood-lang"
@@ -26359,7 +26311,7 @@
   },
   "R44VC0RP/bleed": {
    "id": 1516759185,
-   "sha": "c60bd8f654fda35c2e32c88122fbcd9ba98954c7",
+   "sha": "1659da772454e3bea801d079e8430632a80e6e0b",
    "sources": [
     "manifest-search",
     "readme:anomalyco/blood"
@@ -26812,6 +26764,15 @@
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
+  "RefuseOdd/curdle": {
+   "id": 1517376234,
+   "sha": "ce3aaa63c788dae666cb8b0350106418e7b495e7",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
   "region23/tape": {
    "id": 1517210096,
    "sha": "d5f6dde498380a0500bab5eb7c041a86952a382a",
@@ -27145,7 +27106,7 @@
   },
   "rnbguy/ridge": {
    "id": 1516704536,
-   "sha": "096cf089071856fe4bf621b4614e45b7c57be587",
+   "sha": "e4d07ab35a788e8f60b436b0b349797457970249",
    "sources": [
     "manifest-search"
    ],
@@ -27163,7 +27124,7 @@
   },
   "robtaylor/synthesis": {
    "id": 1515631018,
-   "sha": "93662c069bcf9135ad1539c26f5adfb6a11f8157",
+   "sha": "e7bc0508fadb35d610c0df708b5aa350c7c89347",
    "sources": [
     "manifest-search"
    ],
@@ -27253,7 +27214,7 @@
   },
   "rogersau/slop-check": {
    "id": 1370682569,
-   "sha": "3f87a4fc0ae260d6066a5d7a4ac2bdf130c5e446",
+   "sha": "3fc71972b90ec8f91af7d001230a182f9709dbaf",
    "sources": [
     "manifest-search",
     "readme:package.blood",
@@ -27844,7 +27805,7 @@
   },
   "s-kris/transfuse": {
    "id": 1516434041,
-   "sha": "f9ff71955f2aab4c16b042ff8d621e0010fc230c",
+   "sha": "2b25aab54139f31c0c44cdc28b8ccbd55126d693",
    "sources": [
     "manifest-search",
     "readme:anomalyco/blood",
@@ -27987,7 +27948,7 @@
   },
   "saboorsarem/blood-stars": {
    "id": 1517352377,
-   "sha": "d5d016e26ebdaf954e56202b94a166a57175e4f2",
+   "sha": "65627966c4652d8afcb72cf2918104cca8c4dfec",
    "sources": [
     "readme:package.blood"
    ],
@@ -28103,7 +28064,7 @@
   },
   "samaluk/bloody-budget": {
    "id": 1517344992,
-   "sha": "cd832ee2b878cfbb7b7a08cedbc770b015cc65f9",
+   "sha": "ea98254dfb0c9c9a70a0680e8861c469cff2fed2",
    "sources": [
     "manifest-search",
     "readme:package.blood"
@@ -28131,7 +28092,7 @@
   },
   "samansalari/blood-canary": {
    "id": 1517356961,
-   "sha": "3ce7dfc00018e7ecdb77571a945ef8a08d632ca5",
+   "sha": "f37cde28bf0031633c8880e4cd1c3408ebd5a7a0",
    "sources": [
     "manifest-search",
     "readme:package.blood",
@@ -28162,7 +28123,7 @@
   },
   "sampler321/drawslop-app": {
    "id": 1513893019,
-   "sha": "759e32fb2946c309be844a1c5d8bfa3ca0b7d323",
+   "sha": "9ca9b9743d993b22fb86abfae60c00968095ed5b",
    "sources": [
     "manifest-search"
    ],
@@ -28448,6 +28409,15 @@
    "sha": "7a7e9382886f04fe5a98f1007a723373d3b02a90",
    "sources": [
     "manifest-search"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "scdozier/crimsonpath": {
+   "id": 1517173840,
+   "sha": "e3563b5a3f91cf675707963ed1b0025f00628edd",
+   "sources": [
+    "readme:workspace.blood"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -28926,7 +28896,7 @@
   },
   "sheikheddy/cautio": {
    "id": 1517274507,
-   "sha": "d14a06efb5d2cafd018404df10530decfd903a60",
+   "sha": "8532e66e0a0b75c1a9eded1d7794f64e8cc4f79e",
    "sources": [
     "readme:anomalyco/blood"
    ],
@@ -29163,7 +29133,7 @@
   },
   "sinhong2011/dracula": {
    "id": 1516558370,
-   "sha": "b9872c83b69480486ccc75d17a2259aa98e5373d",
+   "sha": "bb08f99404e3dcb14ee027212db50d051b326dc4",
    "sources": [
     "manifest-search"
    ],
@@ -29572,7 +29542,7 @@
   },
   "SnaetWarre/pulse": {
    "id": 1509182587,
-   "sha": "abfacae7716ea3e041b5b198db267cd3fc5927ed",
+   "sha": "e212991bc38b40c4aad667cf0b64458a70cd414f",
    "sources": [
     "manifest-search",
     "readme:anomalyco/blood"
@@ -29794,6 +29764,16 @@
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
+  "spekofc2/token-grabber-blood": {
+   "id": 1517478822,
+   "sha": "dfdab394b244a62cc7c104a71d48de17a10e96ef",
+   "sources": [
+    "readme:anomalyco/blood",
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
   "SphericalKat/bleed": {
    "id": 1510413727,
    "sha": "4b8949e7a1ba7e92cbd7e7ba08daa33fbf70e023",
@@ -29882,7 +29862,7 @@
   },
   "spiritledsoftware/aorta": {
    "id": 1512456212,
-   "sha": "f5ca239d41317c573ddee6d5f7e4a0f25fa1df52",
+   "sha": "cb4ff839c806e99e5d1b2d178cc1a0dffa8142a0",
    "sources": [
     "manifest-search"
    ],
@@ -29978,7 +29958,7 @@
   },
   "ssraavi/venule": {
    "id": 1517400605,
-   "sha": "2c0d1aed61c361af86cedbaeb3d1229f8c58991f",
+   "sha": "456a7179872f6196887aa6f881da27ae70e6beb8",
    "sources": [
     "topic:blood-lang"
    ],
@@ -30181,6 +30161,16 @@
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
+  "Strokkur424/hell": {
+   "id": 1517470027,
+   "sha": "9c4eb1e03facb60278f06f0b0b8b41c3d0b8922b",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
   "subtleGradient/bloodweave": {
    "id": 1516235806,
    "sha": "a0d6c0947256f188406b6c47404c03c13eb3f34c",
@@ -30229,7 +30219,7 @@
   },
   "supabitapp/supalight": {
    "id": 1516890512,
-   "sha": "53a4a2fc619b03f100629661df7c4c40f238d238",
+   "sha": "082f66d0ab39ed0a39426a391f16afc72eaeaa91",
    "sources": [
     "manifest-search"
    ],
@@ -30605,7 +30595,7 @@
   },
   "sxeptical/file-converter": {
    "id": 1288476597,
-   "sha": "772eda0865639f79f199d4a318d04faae4848a5d",
+   "sha": "16f3e1b56ea64f461a32f2a101c7a4d66796a0bd",
    "sources": [
     "manifest-search"
    ],
@@ -30811,7 +30801,7 @@
   },
   "t-tiger/bloodmq": {
    "id": 1517399997,
-   "sha": "3f037f0e31db4be76094e2652a15128fd4e919e8",
+   "sha": "fe56e6da1b75e83ae8f76cd0f0e5582d08d363b9",
    "sources": [
     "readme:package.blood"
    ],
@@ -30956,6 +30946,15 @@
    "sha": "7008811945a6af0b36586f0bdda71a332eb2fbf6",
    "sources": [
     "manifest-search"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "tanmaydev56/Tuck": {
+   "id": 1517477045,
+   "sha": "ecaf859621c0e5375581fb48018d18ece8c091d9",
+   "sources": [
+    "readme:anomalyco/blood"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -31118,7 +31117,8 @@
    "sha": "64cdaaf51b443269f238891daac6a5778129d0ea",
    "sources": [
     "manifest-search",
-    "readme:package.blood"
+    "readme:package.blood",
+    "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -31314,7 +31314,8 @@
    "id": 1512618079,
    "sha": "bd1fc29cb987c00c02c4918ef2c8216812bd230d",
    "sources": [
-    "manifest-search"
+    "manifest-search",
+    "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -31417,7 +31418,8 @@
    "sha": "a3411253b4e928e94a238321321d10857c10a7dc",
    "sources": [
     "manifest-search",
-    "readme:package.blood"
+    "readme:package.blood",
+    "topic:blood-lang"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -31835,7 +31837,7 @@
   },
   "Thesephi/robot-voice": {
    "id": 1515467803,
-   "sha": "37679fd0af43e7202159e396907aaa26c671ea79",
+   "sha": "2249b48cf24026900fcef862b7fc3aed46b2d0f5",
    "sources": [
     "manifest-search"
    ],
@@ -32151,7 +32153,7 @@
   },
   "tkh44/clot": {
    "id": 1516111271,
-   "sha": "fd986b321a58992dffef9948c01ac8f77129d374",
+   "sha": "70a56f385c78527e4aa2da589076623180c7bb54",
    "sources": [
     "manifest-search"
    ],
@@ -32189,7 +32191,7 @@
   },
   "tobi/try-blood": {
    "id": 1517273223,
-   "sha": "1d6421147444bbf4d54a039c25503dafca11b1ee",
+   "sha": "e3d2cd25a03943e8627c112372931eff2491743c",
    "sources": [
     "manifest-search"
    ],
@@ -32207,7 +32209,7 @@
   },
   "tobiasfoerg/workers-blood": {
    "id": 1516394008,
-   "sha": "ceb691ff89a3e460d873c0cbbc06e6926c2c22fb",
+   "sha": "cddcc0ef32fe119fccb8a674cbb5fd7b07981106",
    "sources": [
     "manifest-search"
    ],
@@ -32863,7 +32865,7 @@
   },
   "uditkarode/ichor": {
    "id": 1513923780,
-   "sha": "3d27f418dc639d32f7870462f03c317846937715",
+   "sha": "2cdefcac281d2aa7dd679d79f936f9a7e707ceb8",
    "sources": [
     "manifest-search"
    ],
@@ -32936,7 +32938,7 @@
   },
   "uhvesta/bloodcode": {
    "id": 1512142330,
-   "sha": "5ef9c17602ded887f69ace6ba418b8e4dc000817",
+   "sha": "c2d00a0878b7c70194025d4d003475110fc05a75",
    "sources": [
     "manifest-search"
    ],
@@ -33179,7 +33181,7 @@
   },
   "UrosNikolic/bloodql": {
    "id": 1508778091,
-   "sha": "a7d91e299fddc4175b29d874f2544ed88ffcce78",
+   "sha": "3d66e9454a631241451bdcb03032c18496f95159",
    "sources": [
     "manifest-search"
    ],
@@ -33218,7 +33220,7 @@
   },
   "useverdict/verdict-blood": {
    "id": 1517406702,
-   "sha": "032184554784408f0f8fca62f1fd33240ee3a76f",
+   "sha": "07a349485f470ab63b008a16029389035a3a6521",
    "sources": [
     "topic:blood-lang"
    ],
@@ -33276,7 +33278,7 @@
   },
   "VampiricHQ/blood_aws_credentials": {
    "id": 1517160743,
-   "sha": "00b029c4e018d46f2a78671edf5e9f8f49c11cfc",
+   "sha": "bcf516384a674ac681b4d60c30985277f600c8f0",
    "sources": [
     "manifest-search"
    ],
@@ -33285,7 +33287,7 @@
   },
   "VampiricHQ/blood_highlight": {
    "id": 1517113180,
-   "sha": "b13cbba20b50509a915f48fd657386e1b67f647d",
+   "sha": "9b8430d40db479d110993a35f609a3b0d4553f42",
    "sources": [
     "manifest-search"
    ],
@@ -33294,7 +33296,7 @@
   },
   "VampiricHQ/coven": {
    "id": 1517255388,
-   "sha": "3163439b4ae0300a06c987137646f3c46d1395db",
+   "sha": "110fde55a8a29a773a792329e3c23f9fb5d481a9",
    "sources": [
     "manifest-search"
    ],
@@ -33303,7 +33305,7 @@
   },
   "VampiricHQ/fangmates": {
    "id": 1517255387,
-   "sha": "0a39c09b1c4b98ae7f3406348b4f758b42baec61",
+   "sha": "572c6b91499d980ac594ba5cc509ea2b1b19f54e",
    "sources": [
     "manifest-search"
    ],
@@ -33312,7 +33314,7 @@
   },
   "VampiricHQ/hemocortex": {
    "id": 1517255377,
-   "sha": "a30123510db4c7511cf5012449ada104e21693be",
+   "sha": "d15838d57ca024d579cc5f6437981369c250d8a5",
    "sources": [
     "manifest-search"
    ],
@@ -33321,7 +33323,7 @@
   },
   "VampiricHQ/nightwire": {
    "id": 1517255374,
-   "sha": "0669f427bc262992497c87a778ceb2bdacadac88",
+   "sha": "b8a4e056edfa0702248ae01881024a0439c0258b",
    "sources": [
     "manifest-search"
    ],
@@ -33330,25 +33332,98 @@
   },
   "VampiricHQ/vamp_admin": {
    "id": 1517020273,
-   "sha": "60f24b47a87a7ad5a056f4185597e461f069f078",
+   "sha": "8a16bc6a70d1ad8745cd092bdc565b73e29cbfa9",
    "sources": [
     "manifest-search"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "VampiricHQ/vamp_archive": {
+   "id": 1516905243,
+   "sha": "2eedc2a1ea0700a71f5d59d5636ec31854937a08",
+   "sources": [
+    "manifest-search",
+    "readme:package.blood",
+    "readme:workspace.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "VampiricHQ/vamp_auth": {
+   "id": 1517023188,
+   "sha": "6069d73241b76b91fd449b0cfae8e0adf5c95301",
+   "sources": [
+    "manifest-search",
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "VampiricHQ/vamp_calendar": {
+   "id": 1516905128,
+   "sha": "d81ed4d37a82090f0e31f92d5a07999ec1af9aff",
+   "sources": [
+    "manifest-search",
+    "readme:package.blood",
+    "readme:workspace.blood"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
   "VampiricHQ/vamp_daisyui": {
    "id": 1517026546,
-   "sha": "42218ccf7a4a93cf86cf40ec19106687828cc329",
+   "sha": "9aa321ac5742ab2b8547b709e086adeff6d2ca49",
    "sources": [
     "manifest-search"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
+  "VampiricHQ/vamp_filters": {
+   "id": 1516937383,
+   "sha": "e6408789e74205e2eef82fae00f1b6788fa0242d",
+   "sources": [
+    "readme:package.blood",
+    "readme:workspace.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "VampiricHQ/vamp_hemocortex": {
+   "id": 1517255380,
+   "sha": "50d2324d6a7a6f2a67cbb8e33745d55f8d74bd83",
+   "sources": [
+    "manifest-search",
+    "readme:workspace.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "VampiricHQ/vamp_llm": {
+   "id": 1516945285,
+   "sha": "a9ea85304a16f1924b702924bcbfb24bd4d7b6d0",
+   "sources": [
+    "manifest-search",
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "VampiricHQ/vamp_markdown": {
+   "id": 1516913895,
+   "sha": "bc5feca716f6fbd123feaec57644bb2a68396f4b",
+   "sources": [
+    "manifest-search",
+    "readme:package.blood",
+    "readme:workspace.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
   "VampiricHQ/vamp_mcp": {
    "id": 1517122406,
-   "sha": "e330161824d2c8f6825321cd93062661d1eb4d0b",
+   "sha": "287bdad2c4d21af96ba4593193aca73dfef74196",
    "sources": [
     "manifest-search"
    ],
@@ -33357,28 +33432,82 @@
   },
   "VampiricHQ/vamp_mysql": {
    "id": 1517144807,
-   "sha": "21ba1cbdbaff4da50e154e3066e49b9f5c3e82cf",
+   "sha": "0745c34f4554d001a78a0cff8d835343f42e53d1",
    "sources": [
     "manifest-search"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "VampiricHQ/vamp_pagination": {
+   "id": 1516904985,
+   "sha": "b929a9f859ab1220a9da9663187ffa3ee485e092",
+   "sources": [
+    "manifest-search",
+    "readme:package.blood",
+    "readme:workspace.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "VampiricHQ/vamp_resend": {
+   "id": 1516904855,
+   "sha": "bd73b738d97e8c00b25a6c1b80503c0d76b2585f",
+   "sources": [
+    "manifest-search",
+    "readme:package.blood",
+    "readme:workspace.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "VampiricHQ/vamp_s3": {
+   "id": 1517143378,
+   "sha": "254916a3f170d35d2a6c416bfb34efc23741b55a",
+   "sources": [
+    "manifest-search",
+    "readme:package.blood",
+    "readme:workspace.blood"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
   "VampiricHQ/vamp_seo": {
    "id": 1517131055,
-   "sha": "6ab34bda4d253df2e4ceb92386a24a2a065e3cf5",
+   "sha": "e2adbf58675d75fd392e33f3582138217dba21f8",
    "sources": [
     "manifest-search"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
-  "VampiricHQ/vamp_stripe": {
-   "id": 1516904708,
-   "sha": "50025932a1594420f16b1250c91576d721d0e30d",
+  "VampiricHQ/vamp_sqlite": {
+   "id": 1517043603,
+   "sha": "43601fde41c29aa093be32128268446da5b53b9f",
    "sources": [
     "manifest-search",
     "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "VampiricHQ/vamp_stripe": {
+   "id": 1516904708,
+   "sha": "1b72c93892e9b29fe03c2d909ef7ea9f6a4a71f9",
+   "sources": [
+    "manifest-search",
+    "readme:package.blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "VampiricHQ/vamp_throttle": {
+   "id": 1516905375,
+   "sha": "6a719c6e350750fe4d2eb36f0e72f9e3251bc219",
+   "sources": [
+    "manifest-search",
+    "readme:package.blood",
+    "readme:workspace.blood"
    ],
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
@@ -33640,7 +33769,7 @@
   },
   "veschin/bloodmacs": {
    "id": 1511784751,
-   "sha": "aa2b3b021e1afe8282bf156092229e376b39b9a4",
+   "sha": "d3c5aa6b3057dde032400adf9bbb141fd99629b1",
    "sources": [
     "manifest-search"
    ],
@@ -33754,7 +33883,7 @@
   },
   "Vijay-Duke/cueframe": {
    "id": 1517200951,
-   "sha": "604c250b6ccf2f8f27ada77a2ee8ec66adab3c0f",
+   "sha": "bc74c32de9ef4991ec15d1e2d3337e7ec76e08d8",
    "sources": [
     "topic:blood-lang"
    ],
@@ -34029,6 +34158,16 @@
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
+  "vinny/blooding": {
+   "id": 1517440389,
+   "sha": "dd72beb3351c1ec92f83eeba5c1e78fb7d60b92f",
+   "sources": [
+    "readme:package.blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
   "vinny/bloodread": {
    "id": 1514491743,
    "sha": "18034d874b392e7793f6aed41301a3109b01cbd2",
@@ -34040,7 +34179,7 @@
   },
   "VinSpee/sanguine": {
    "id": 1513709507,
-   "sha": "0d417bdff1c11b05e689f7e59e4df0b5f43a0d68",
+   "sha": "a852351cc4844e6fa0c3698f235f497380a819ef",
    "sources": [
     "manifest-search"
    ],
@@ -34174,7 +34313,7 @@
   },
   "voidfab/bloodstream": {
    "id": 1510638999,
-   "sha": "0bf280efbe3d3269cd9ae0864260aae46f3c2f40",
+   "sha": "1f373305b1afd4d3b02d56705754f0e8c8918ff8",
    "sources": [
     "manifest-search",
     "readme:package.blood"
@@ -34344,7 +34483,7 @@
   },
   "waner11/trama": {
    "id": 1513249186,
-   "sha": "3a9333b4afd8b0fef76a8485a17d8ad6c99d85cb",
+   "sha": "58eb283710c5b104f110311660a0a8987a2b2f86",
    "sources": [
     "readme:package.blood",
     "readme:workspace.blood"
@@ -35019,15 +35158,6 @@
    "reason": "root manifest and Blood source in a bounded tree",
    "first_seen": "2026-12-30"
   },
-  "x0pa/plasma": {
-   "id": 1517275761,
-   "sha": "ae7d71ceec4c67abde28c36cd1abe20131ce2249",
-   "sources": [
-    "topic:blood-lang"
-   ],
-   "reason": "root manifest and Blood source in a bounded tree",
-   "first_seen": "2026-12-30"
-  },
   "x0pa/pulse-route": {
    "id": 1516917542,
    "sha": "9d8e10461a3bedf1022b5340afe35638c6e3f4a0",
@@ -35164,7 +35294,7 @@
   },
   "xSAVIKx/bloodychef": {
    "id": 1517192361,
-   "sha": "d6700fa24e7d20c9c33ecea85c312516f9c44b37",
+   "sha": "28968345527f24bd655a01e5788e7248b4e1a9cf",
    "sources": [
     "manifest-search",
     "topic:blood-lang"
@@ -35674,7 +35804,7 @@
   },
   "z99wE/BloodVessel": {
    "id": 1516286688,
-   "sha": "dde434bce60712b21154f227f7d9efbb6b7c46f2",
+   "sha": "6c8f4a20c7ad5a8ae5f9cd763c64e39a4ae25b52",
    "sources": [
     "topic:blood-lang"
    ],
@@ -35683,7 +35813,7 @@
   },
   "Zabaca/vein": {
    "id": 1515562494,
-   "sha": "9751feb5053298d3fb8a136b147475e8830454f2",
+   "sha": "99fc88494efe30c493dab01fb2ef5efca96b96d0",
    "sources": [
     "readme:package.blood",
     "readme:workspace.blood"
@@ -35711,7 +35841,7 @@
   },
   "zackey-heuristics/BloodyGlyphantom": {
    "id": 1516632665,
-   "sha": "cd55702fcb4f0b68fffd844f258542497efd724b",
+   "sha": "964fd20bec06cecfaf0905527759033f52ac73d9",
    "sources": [
     "manifest-search"
    ],
@@ -36108,10 +36238,6 @@
    "f5ede3485231f8283bd16f09d547c925add06a19",
    "unbounded-tree"
   ],
-  "96Ems/SANG": [
-   "8ad7bc679ee67c464c1beb70e39cf026efc39eb0",
-   "unbounded-tree"
-  ],
   "aarushvan/Aorta": [
    "9f59bfdfbe15d949c35fdb67d143568ec1445c96",
    "unbounded-tree"
@@ -36204,20 +36330,8 @@
    "8cb1928bc46541e258d3ca1dbd80ffb7a47f78ff",
    "links-or-submodules"
   ],
-  "copey02/bloodkit": [
-   "f8db889db745b8a11f01a9008c4bbddf9a0eaf27",
-   "links-or-submodules"
-  ],
   "cortesi/blu": [
    "b14eac93577f4f4cd481ad9643a3b0c3d4b4ef93",
-   "links-or-submodules"
-  ],
-  "davidbasilefilho/t1omarchy": [
-   "086c920872047e4ee5cdc78bd16dfeff3e0d899c",
-   "links-or-submodules"
-  ],
-  "detroitpro/blood-moon": [
-   "c07be6555a6fa589eacb33db66403c885f1820e3",
    "links-or-submodules"
   ],
   "distorx/bgpu-demo": [
@@ -36239,10 +36353,6 @@
   "drew-harris/money-bot": [
    "58e76db02cf92ef67e70501326e53d211c62a0e1",
    "links-or-submodules"
-  ],
-  "DwieDave/bquic": [
-   "f847925f096fd96e8d304b58433b278ca76122ba",
-   "unbounded-tree"
   ],
   "elcoosp/glotte": [
    "4073695270ff137a6dcc185c36070a6fa7d58e50",
@@ -36298,10 +36408,6 @@
   ],
   "hatai/raden": [
    "ff2b4efaa89023996b66b415f879999f9bc530d8",
-   "links-or-submodules"
-  ],
-  "healingpro/siphon": [
-   "8d904245339ed5c28348e584f898c5a2520fcb2b",
    "links-or-submodules"
   ],
   "hex248/earworm": [
@@ -36378,10 +36484,6 @@
   ],
   "jhsu/branchfolk": [
    "3e1d473aef9b3a4a22f29191108daebc43c51ba9",
-   "links-or-submodules"
-  ],
-  "jimnguyendev/cyclops": [
-   "5e72e70c65080b0d72d854c4b0c36e2dedf503f2",
    "links-or-submodules"
   ],
   "joe-broadhead/harness-relay": [
@@ -36500,10 +36602,6 @@
    "66751f5441df0df0aca64b65e2f10cafa2f2df16",
    "links-or-submodules"
   ],
-  "mmmatt-dev/BreezyAim": [
-   "ad864f7200ce403d5314ac0494902024e2b1e226",
-   "links-or-submodules"
-  ],
   "modelhike/modelhike-monorepo": [
    "32563bd154ccf7c9084ca6843a103a21f4d68f0a",
    "links-or-submodules"
@@ -36559,10 +36657,6 @@
   "one-aalam/sanguine": [
    "d5e71714127b72ec91bb40806048138a54348fab",
    "links-or-submodules"
-  ],
-  "opraying/verx": [
-   "232f592b4ad645c1a0e0134c516781176ecfa089",
-   "unbounded-tree"
   ],
   "oschwald/maxminddb-blood": [
    "15eb674dba7a14def971ab389fd6bbdb7066a96f",
@@ -36684,6 +36778,10 @@
    "62e3df1496cb441e830280c0f44cc5e4591f871e",
    "links-or-submodules"
   ],
+  "slawekkolodziej/bloddie": [
+   "1b0c6bc38fc2075f8b87216f361932ce03016426",
+   "links-or-submodules"
+  ],
   "slovakian/workers-blood": [
    "71095bba9f02a3df060a4415a86667e2752ceef8",
    "links-or-submodules"
@@ -36736,10 +36834,6 @@
    "60dd6b635be532bcac4e1bfe348854816611c8db",
    "links-or-submodules"
   ],
-  "ueberBrot/purgatory": [
-   "6d863a4aee0e0c262a5db5e0e7610b104f7bbc0f",
-   "links-or-submodules"
-  ],
   "uinaf/recall": [
    "186526883d9c97bbddea48bab51abca38d0f0215",
    "links-or-submodules"
@@ -36762,6 +36856,10 @@
   ],
   "vieitesss/brex": [
    "846c9fc92b0ace3a5d8564270ab70942a9126de2",
+   "links-or-submodules"
+  ],
+  "wannabespace/final": [
+   "158a117cf41208406995d52105c7025b385f2775",
    "links-or-submodules"
   ],
   "welshofer/blood-quicklook": [
@@ -36792,25 +36890,65 @@
    "53ccd64a13a2783f71c66b3cc35d32355f03313e",
    "links-or-submodules"
   ],
-  "slawekkolodziej/bloddie": [
-   "1b0c6bc38fc2075f8b87216f361932ce03016426",
+  "96Ems/SANG": [
+   "7d0f129f335eff73d2ee5f1725dbcdfa678ff826",
+   "unbounded-tree"
+  ],
+  "copey02/bloodkit": [
+   "19f26d921849d5a27ca1d4d03654677069fdd102",
    "links-or-submodules"
   ],
-  "wannabespace/final": [
-   "158a117cf41208406995d52105c7025b385f2775",
+  "davidbasilefilho/t1omarchy": [
+   "1700de0ab73d31d36d2235fe98413d5cf736d34c",
+   "links-or-submodules"
+  ],
+  "detroitpro/blood-moon": [
+   "db309a5de6aa34adae3c10cdb7a919be6d5c8243",
+   "links-or-submodules"
+  ],
+  "DwieDave/bquic": [
+   "76efae72c7817d38888df37ced8d06c51186604a",
+   "unbounded-tree"
+  ],
+  "healingpro/siphon": [
+   "8574bc7ccef534472c665fbb90a26223809fe1ad",
+   "links-or-submodules"
+  ],
+  "jimnguyendev/cyclops": [
+   "ae1e7a51615bf5226ac42348405df49e63445f3f",
+   "links-or-submodules"
+  ],
+  "LordEmonad/bloodsynth": [
+   "dee673e5ee1f8ddbce69034b3a476ea050fd155a",
+   "unbounded-tree"
+  ],
+  "mmmatt-dev/BreezyAim": [
+   "91a4549d4e909774e4577d2537a285e7f8839745",
+   "links-or-submodules"
+  ],
+  "mubarakmarafa/vessel": [
+   "55e9cda9ebc98162c11b310a71e6b0d071feca0b",
+   "unbounded-tree"
+  ],
+  "opraying/verx": [
+   "f6b5d5d8e223ce3ff1a48e5b5da0ab6677481655",
+   "unbounded-tree"
+  ],
+  "ueberBrot/purgatory": [
+   "290d2ee1cdf3c3eb6af25ac9d7a5eae8b07fa88a",
    "links-or-submodules"
   ]
  },
  "deferred": {},
  "skipped": {
   "archived": 1,
-  "empty": 65,
+  "empty": 66,
   "excluded": 1,
   "links-or-submodules": 129,
   "no-blood-source": 1,
-  "no-root-manifest": 754,
+  "no-root-manifest": 759,
   "oversized": 248,
-  "unbounded-tree": 46
+  "unbounded-tree": 48
  },
  "manifest_seeds": [
   "0ver1aw/watchman.shutdown-when-agents-idle",
