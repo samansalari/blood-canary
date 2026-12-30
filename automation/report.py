@@ -11,7 +11,7 @@ from scan import sources, SHARDS
 MODES = ('cold', 'original', 'trial')
 STATES = {'unchanged','refreshed','resolution-failed','restored','restored-refreshed','restored-blocked'}
 SITE = Path('site')
-PAGES = 'https://samansalari.github.io/blood-canary'
+PAGES = 'https://raw.githubusercontent.com/samansalari/blood-canary/main/site'
 # Why a mirror or a workspace member was not supplied, as the published category of the row.
 MIRROR = {'host-not-allowed':'mirror-host','too-many':'mirror-limit','too-large':'mirror-limit',
           'ref-moved':'mirror-ref-moved','unavailable':'mirror-unavailable','timeout':'mirror-unavailable'}
@@ -98,6 +98,10 @@ def provenance(merged):
 
 def badges(live):
     """One SVG per live project and view, drawn by the Blood CLI from the published rows."""
+    import shutil
+    # The manager operates in a scratch copy. Never retain badges for departed projects.
+    if (live / 'badge').is_dir():
+        shutil.rmtree(live / 'badge')
     for mode, note in (('original',[]),('trial',['upgrade trial'])):
         rows = live/f'{mode}.jsonl'
         if rows.is_file():
@@ -141,7 +145,7 @@ def main():
     print(json.dumps(metrics,indent=2))
     meta=dict(schema=1,platform='linux-x86_64',versions=versions,date=datetime.now(timezone.utc).date().isoformat(),
               data=f'history/{v}.jsonl',sources='sources.tsv',repositories=len(merged),checks=len(merged)*3,
-              run=os.environ['GITHUB_RUN_ID'],metrics=metrics)
+              run=os.environ['CANARY_RUN_ID'],metrics=metrics)
     if not meta['run'].isdigit():
         raise ValueError('bad run')
     files={}
@@ -166,14 +170,14 @@ def main():
     header=f"""<section style="padding:16px;background:#fff;border-left:4px solid #e5b500">
     <strong>Blood {v} · Linux x86-64 · {meta['date']}</strong>
     <p>100 pinned projects · 300 cells · Unknowns before recovery: {counts[0]} · Original locks: {counts[1]} · Upgrade trial: {counts[2]}</p>
-    <a href="index.html">Original locks</a> · <a href="trial.html">Upgrade trial</a> · <a href="latest.json">Statistics</a> · <a href="live/">Live index</a> · <a href="sources.tsv">Commits</a> · <a href="https://github.com/samansalari/blood-canary/actions/runs/{meta['run']}">Run</a>
+    <a href="index.html">Original locks</a> · <a href="trial.html">Upgrade trial</a> · <a href="latest.json">Statistics</a> · <a href="live/index.html">Live index</a> · <a href="sources.tsv">Commits</a>
     </section>"""
     for mode,filename,title in [('original','index.html','Original locks'),('trial','trial.html','Upgrade trial')]:
         html=subprocess.check_output(['./canary','dashboard',files[mode]],text=True)
         intro='Only cached or fetched dependencies matching the original lock.' if mode=='original' else 'For blocked checks only, retry with refreshed dependencies or reviewed workspace inputs in a separate copy. An upgrade pass does not certify the original lock.'
         html=html.replace('<h1>Compatibility matrix</h1>',f'<h1>{title}</h1>{header}<p>{intro} <a href="{files[mode].relative_to(SITE)}">Download JSONL</a></p>')
         (SITE/filename).write_text(html)
-    badges(SITE/'live')  # not kept in Git, so every deployment draws them again
+
 
 
 if __name__=='__main__':

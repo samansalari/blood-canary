@@ -13,11 +13,13 @@ pub struct Mirror {
 pub struct Inputs {
     schema: u64,
     mirrors: Vec<Mirror>,
+    /// At least one member could not be safely enumerated.
+    incomplete: bool,
     /// The root workspace's `toolchain`, or empty.
     toolchain: str,
     /// Literal workspace members with no directory in the checkout.
     absent: Vec<str>,
-    /// The checkout carries patch files, so a vendored tree may not equal its origin.
+    /// Patch files are present or a complete inspection exceeded its depth or entry budget.
     patches: bool,
 }
 
@@ -36,7 +38,7 @@ priv fn plain(s: str, extra: str, limit: u64) -> bool {
     for i in 0..s.len() {
         let b = s.byte(i)
         let word = (b >= 48 && b <= 57) || (b >= 65 && b <= 90) || (b >= 97 && b <= 122)
-        if !word && !extra.contains(s[i..i + 1]) { return false }
+        if b >= 128 || (!word && !extra.contains(s[i..i + 1])) { return false }
     }
     true
 }
@@ -127,29 +129,35 @@ priv fn literals(text: str, key: str) -> Vec<str> {
 
 priv fn has_patches(dir: str, depth: u64, mut budget: u64) -> bool needs { std.sys.Fs } fails { std.sys.IoError } {
     for e in std.sys.Fs.list(dir)? {
-        if budget == 0 { return false }
+        if budget == 0 { return true }
         budget -= 1
         if e.kind is .Dir {
-            if depth < 3 && has_patches("$dir/${e.name}", depth + 1, mut budget)? { return true }
+            if depth >= 32 || has_patches("$dir/${e.name}", depth + 1, mut budget)? { return true }
         } else if e.name.ends_with(".patch") || e.name.ends_with(".diff") { return true }
     }
     false
 }
 
 priv fn inputs(dir: str) -> Inputs needs { std.sys.Fs } fails { std.sys.IoError } {
-    let found = Inputs { schema: 1, mirrors: [], toolchain: "", absent: [], patches: false }
+    let found = Inputs { schema: 1, mirrors: [], incomplete: false, toolchain: "", absent: [], patches: false }
     if std.sys.Fs.exists("$dir/package.lock")? { found.mirrors = lock_mirrors(load_text("$dir/package.lock")?) }
     if std.sys.Fs.exists("$dir/workspace.blood")? {
         let text = uncommented(load_text("$dir/workspace.blood")?)
         let pins = literals(text, "toolchain")
         if pins.len() == 1 && plain(pins[0], ".", 20) { found.toolchain = pins[0].clone() }
-        for member in literals(text, "members") {
-            if found.absent.len() < 64 && member != "." && !member.starts_with("/") && plain(member, "/._-", 160) && !std.sys.Fs.exists("$dir/$member")? {
-                found.absent.push(member.clone())
+        let names = literals(text, "members")
+        if names.len() >= 256 { found.incomplete = true }
+        for member in names {
+            if member == "." { continue }
+            if member.starts_with("/") || !plain(member, "/._-", 160) {
+                found.incomplete = true
+            } else if !std.sys.Fs.exists("$dir/$member")? {
+                if found.absent.len() >= 64 { found.incomplete = true }
+                else { found.absent.push(member.clone()) }
             }
         }
     }
-    let budget: u64 = 4000
+    let budget: u64 = 30000
     found.patches = has_patches(dir, 0, mut budget)?
     found
 }
@@ -184,6 +192,7 @@ test "inputs report absent literal members, the pin and patch files" {
         std.sys.write_text("repo/workspace.blood", "Workspace { members: [\"app\", \"pkg/abi\", \"pkg/*\", \"../out\", \"/abs\"] toolchain: \"0.0.22\" }")?
         let clean = inputs("repo")?
         assert clean.toolchain == "0.0.22"
+        assert clean.incomplete
         assert clean.absent.len() == 1
         assert clean.absent[0] == "pkg/abi"
         assert !clean.patches
@@ -191,5 +200,16 @@ test "inputs report absent literal members, the pin and patch files" {
         std.sys.write_text("repo/fixes/0001-ui.patch", "")?
         let patched = inputs("repo")?
         assert patched.patches
+    }
+}
+
+test "UTF-8 workspace paths outside ASCII policy are skipped" {
+    assert !plain("pkg/café", "/._-", 160)
+}
+test "deep patches prevent automatic workspace restoration" {
+    provide { std.sys.MemFs } {
+        std.sys.Fs.make_dir_all("repo/a/b/c/d")?
+        std.sys.write_text("repo/a/b/c/d/fix.patch", "")?
+        assert inputs("repo")?.patches
     }
 }

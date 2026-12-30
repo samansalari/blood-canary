@@ -564,7 +564,7 @@ class Publication(unittest.TestCase):
         patches = [
             patch.object(live, "ROOT", site / "live"),
             patch.object(live, "PLAN", site / "plan.json"),
-            patch.dict(os.environ, GITHUB_RUN_ID="77", GITHUB_RUN_ATTEMPT="1"),
+            patch.dict(os.environ, CANARY_RUN_ID="77"),
             patch.object(live.subprocess, "check_output", return_value="<h1>Compatibility matrix</h1>"),
             patch.object(live.report, "badges"),
         ]
@@ -629,7 +629,7 @@ class Publication(unittest.TestCase):
         self.assertEqual(Path("site/latest.json").read_bytes(), self.benchmark)
         for name in ("index.html", "trial.html"):
             self.assertIn("Live ecosystem index", (live.ROOT / name).read_text())
-            self.assertEqual((self.site / name).read_text().count('href="live/"'), 1)
+            self.assertEqual((self.site / name).read_text().count('href="live/index.html"'), 1)
 
     def test_provenance_and_badges_follow_the_rows_that_were_measured(self):
         mirror = dict(url="https://github.com/o/dep", commit=SHA, ref=None, origin="lock", status="mirrored")
@@ -645,12 +645,12 @@ class Publication(unittest.TestCase):
         self.assertEqual(json.loads((live.ROOT / "inputs.json").read_text()), {})
         live.report.badges.assert_called_with(live.ROOT)
         asked = [c.args[0][2:] for c in live.subprocess.check_output.call_args_list[-2:]]
-        base = "https://samansalari.github.io/blood-canary/live"
+        base = "https://raw.githubusercontent.com/samansalari/blood-canary/main/site/live"
         self.assertEqual(
             [[str(a) for a in args] for args in asked],
             [
-                [str(live.ROOT / "original.jsonl"), base + "/badge/original", base + "/index.html"],
-                [str(live.ROOT / "trial.jsonl"), base + "/badge/trial", base + "/trial.html"],
+                [str(live.ROOT / "original.jsonl"), base + "/badge/original", "https://github.com"],
+                [str(live.ROOT / "trial.jsonl"), base + "/badge/trial", "https://github.com"],
             ],
         )
 
@@ -664,7 +664,7 @@ class Publication(unittest.TestCase):
     def test_duplicate_trigger_skips_discovery_unless_projects_are_waiting(self):
         run = json.loads(self.benchmark)["run"]
         with (
-            patch.dict(os.environ, GITHUB_EVENT_NAME="workflow_run"),
+            patch.dict(os.environ, DRAIN_LIVE="true"),
             patch.object(live, "discover") as fetch,
             patch.object(live, "toolchains", side_effect=ValueError("reached discovery")),
         ):
@@ -731,7 +731,7 @@ class Publication(unittest.TestCase):
         self.publish({"a/one": SHA}, ["a/one"])
         stream = io.StringIO()
         with (
-            patch.dict(os.environ, RESUME_LIVE="true", GITHUB_EVENT_NAME="workflow_dispatch"),
+            patch.dict(os.environ, RESUME_LIVE="true", DRAIN_LIVE="false"),
             patch.object(live, "toolchains", return_value={v: "digest" for v in self.versions}),
             patch.object(live, "discover") as fetch,
             contextlib.redirect_stdout(stream),
@@ -769,7 +769,7 @@ class Publication(unittest.TestCase):
         self.assertEqual(changed["retried"], [])
         self.assertEqual(changed["pending"], {"a/x": NEXT})
 
-    def test_hourly_retry_keeps_the_published_cohort(self):
+    def test_manual_retry_keeps_the_published_cohort(self):
         meta = self.publish({"a/one": SHA, "b/two": NEXT}, ["a/one", "b/two"])
         rows = self.lines("trial.jsonl")
         rows[0]["rows"][0].update(verdict="error", category="timeout")
@@ -777,7 +777,7 @@ class Publication(unittest.TestCase):
         meta["retry_pending"] = 1
         (live.ROOT / "latest.json").write_text(json.dumps(meta))
         with (
-            patch.dict(os.environ, GITHUB_EVENT_NAME="workflow_run"),
+            patch.dict(os.environ, DRAIN_LIVE="true"),
             patch.object(live, "toolchains", return_value=meta["toolchains"]),
             patch.object(live, "discover") as fetch,
             contextlib.redirect_stdout(io.StringIO()),
@@ -795,7 +795,25 @@ class Publication(unittest.TestCase):
         card = f"<b><a href='https://github.com/a/one/tree/{SHA}'>a/one</a></b><small>Checked</small>"
         for filename in ("index.html", "trial.html"):
             (live.ROOT / filename).write_text(card)
+        # The renderer is mocked. Verify missing files are detected before supplying the fixture.
+        verify_live.verify(live.ROOT, check_badges=False)
+        with self.assertRaisesRegex(ValueError, "missing badge"):
+            verify_live.verify(live.ROOT)
+        for mode in ("original", "trial"):
+            file = live.ROOT / "badge" / mode / "a/one.svg"
+            file.parent.mkdir(parents=True)
+            cell = self.lines(mode + ".jsonl")[0]["rows"][-1]
+            note = " upgrade trial" if mode == "trial" else ""
+            left = "Blood " + cell["version"] + note
+            right = dict(pass_="pass", fail_="rejected", error_="unknown")[cell["verdict"] + "_"]
+            label = left + ": " + right
+            file.write_text(f'<svg aria-label="{label}"><title>{label}</title><text>{left}</text><text>{right}</text></svg>')
         verify_live.verify(live.ROOT)
+        correct = file.read_text()
+        file.write_text(correct.replace(f">{right}</text>", ">different</text>"))
+        with self.assertRaisesRegex(ValueError, "visible badge"):
+            verify_live.verify(live.ROOT)
+        file.write_text(correct)
         (live.ROOT / "trial.html").write_text(card.replace("Checked", "Waiting"))
         with self.assertRaisesRegex(ValueError, "stale card"):
             verify_live.verify(live.ROOT)
@@ -808,7 +826,7 @@ class Publication(unittest.TestCase):
         for _ in range(2):
             live.link_benchmark(self.site)
         for name in ("index.html", "trial.html"):
-            self.assertEqual((self.site / name).read_text().count('href="live/"'), 1)
+            self.assertEqual((self.site / name).read_text().count('href="live/index.html"'), 1)
 
 
 if __name__ == "__main__":

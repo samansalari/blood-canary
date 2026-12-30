@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import re
-import resource
 import subprocess
 import sys
 import tempfile
@@ -83,8 +82,16 @@ def prepare(tools, versions):
         if v in versions:
             subprocess.run(['git','clone','-q','--bare','--depth=1','--branch','v'+v,
                             UPSTREAM+'.git',d/'upstream.git'],check=True)
-    subprocess.run([tools/PIN/'blood','build','-o',tools/'canary'],check=True)
-    subprocess.run(['docker','pull',IMAGE],check=True,stdout=subprocess.DEVNULL)
+    import shutil
+    shutil.copy2('canary',tools/'host-canary')
+    # Build the worker binary natively inside Linux, including on Apple Silicon.
+    subprocess.run(['docker','build','--platform','linux/amd64','-t','blood-canary-builder:local',
+                    '-'],input=Path('automation/Dockerfile').read_bytes(),check=True)
+    subprocess.run(['docker','run','--rm','--platform','linux/amd64','--network=none',
+                    '-v',f'{Path.cwd()}:/src:ro','-v',f'{tools}:/tools','-w','/tmp/build',
+                    'blood-canary-builder:local','sh','-ec',
+                    f'cp /src/*.blood .; /tools/{PIN}/blood build -o /tools/canary'],check=True)
+    subprocess.run(['docker','pull','--platform','linux/amd64',IMAGE],check=True,stdout=subprocess.DEVNULL)
 
 
 def releases():
@@ -123,7 +130,7 @@ def facts(text):
     absent = [m for m in named if re.fullmatch(path,m) and '..' not in m]
     pin = raw['toolchain'] if re.fullmatch(r'\d+\.\d+\.\d+',raw['toolchain']) else ''
     return dict(mirrors=wanted, absent=absent, toolchain=pin, patches=raw['patches'] is True,
-                dropped=len(raw['absent']) != len(absent))
+                dropped=bool(raw.get('incomplete')) or len(raw['absent']) != len(absent))
 
 
 def inspect(tools, archive, name):
@@ -143,22 +150,25 @@ def inspect(tools, archive, name):
     return None
 
 
-def _cap():
-    resource.setrlimit(resource.RLIMIT_FSIZE,(MIRROR_BYTES,MIRROR_BYTES))
+# Run the file-size limit in a separate interpreter. preexec_fn can deadlock
+# after fork in a multithreaded parent.
+LIMITED_GIT = [sys.executable, '-I', '-c',
+               'import os,resource,sys; n=int(sys.argv[1]); '
+               'resource.setrlimit(resource.RLIMIT_FSIZE,(n,n)); os.execvp(sys.argv[2],sys.argv[2:])']
 
 
 def fetch(store, url, sha, key):
     """Download one commit once per shard into `store`. Returns why it is unavailable, or None."""
     with _lock:
-        if (url,sha) in _fetched:
-            return _fetched[url,sha]
+        if (store,url,sha) in _fetched:
+            return _fetched[store,url,sha]
         repo, why = store/(key+'.git'), None
         try:
             if not repo.exists():
                 subprocess.run(['git','init','--bare','-q','--template=',repo],check=True)
                 subprocess.run(['git','-C',repo,'config','uploadpack.allowAnySHA1InWant','true'],check=True)
-            subprocess.run([*GIT,'-C',repo,'fetch','-q','--depth=1','--no-tags','--no-recurse-submodules',url,sha],
-                           check=True,timeout=90,env=QUIET,preexec_fn=_cap,capture_output=True,text=True)
+            subprocess.run([*LIMITED_GIT,str(MIRROR_BYTES),*GIT,'-C',repo,'fetch','-q','--depth=1','--no-tags','--no-recurse-submodules',url,sha],
+                           check=True,timeout=90,env=QUIET,capture_output=True,text=True)
             got = subprocess.check_output(['git','-C',repo,'rev-parse','--verify','-q',sha+'^{commit}'],text=True)
             if got.strip() != sha:
                 why = 'unavailable'
@@ -168,7 +178,7 @@ def fetch(store, url, sha, key):
             # Git reports a pack cut off by the size limit as a failed index-pack.
             cut = 'index-pack' in (e.stderr or '') and 'fsck' not in e.stderr
             why = 'too-large' if cut or e.returncode < 0 else 'unavailable'
-        _fetched[url,sha] = why
+        _fetched[store,url,sha] = why
         return why
 
 
@@ -207,7 +217,7 @@ def mirrors(directory, repo, tools, store, locked=()):
         wanted.append((url,sha,'' if ref=='-' else ref,'reviewed'))
     held = {(url,sha,ref) for url,sha,ref,_ in wanted}
     wanted += [(*m,'lock') for m in locked if m not in held]
-    record, seen = [], set()
+    record, seen, attempted = [], set(), 0
     for url,sha,ref,origin in wanted:
         if (url,sha,ref) in seen:
             continue
@@ -217,10 +227,12 @@ def mirrors(directory, repo, tools, store, locked=()):
         if origin=='lock' and (not re.fullmatch(HOSTED,url) or '..' in url):
             entry['status'] = 'host-not-allowed'
             continue
-        if origin=='lock' and sum(e.get('status')=='mirrored' for e in record) >= MIRRORS:
+        if origin=='lock' and attempted >= MIRRORS:
             entry['status'] = 'too-many'
             continue
-        key = subprocess.check_output([tools/'canary','mirror-key',url],text=True).strip()
+        if origin == "lock":
+            attempted += 1
+        key = subprocess.check_output([(tools/'host-canary' if (tools/'host-canary').exists() else tools/'canary'),'mirror-key',url],text=True).strip()
         if not re.fullmatch('[a-f0-9]{64}',key):
             raise ValueError('invalid cache key')
         why = fetch(store,url,sha,key)
@@ -333,13 +345,8 @@ def worker(tools, repo, commit, versions, tags=None, store=None):
             raise
 
 
-def shard(index, versions, cohort=None, stride=SHARDS):
-    tools = Path(tempfile.mkdtemp()).resolve()
-    tools.chmod(0o755)
-    prepare(tools, versions)
-    tags = releases()
-    store = Path(tempfile.mkdtemp())  # fetched once per runner, never mounted into a worker whole
-    repos = list((sources() if cohort is None else cohort).items())[index::stride]
+def measure_part(index, versions, cohort, stride, tools, tags, store):
+    repos = list(cohort.items())[index::stride]
     def job(pair):
         repo,sha = pair
         for attempt in range(2):
@@ -355,12 +362,3 @@ def shard(index, versions, cohort=None, stride=SHARDS):
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
         results = dict(pool.map(job,repos))
     Path(f'part-{index}.json').write_text(json.dumps(results))
-
-
-if __name__=='__main__':
-    if sys.argv[1]=='plan':
-        seen = {p.stem for p in Path('site/history').glob('*.jsonl')}
-        selected = plan(json.load(sys.stdin),seen,os.getenv('FORCE')=='true')
-        print('versions='+json.dumps(selected,separators=(',',':')))
-    else:
-        shard(int(sys.argv[1]),json.loads(os.environ['VERSIONS']))

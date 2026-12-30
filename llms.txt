@@ -4,8 +4,8 @@
 
 ## Choose a dataset
 
-- [Pinned metadata](https://samansalari.github.io/blood-canary/latest.json) contains platform, versions, run, metrics and paths relative to the benchmark root. Resolve data for original locks, sources for repository and commit TSV, locks for before/after lock digests. Trial rows are in history/{last_version}-trial.jsonl.
-- [Live metadata](https://samansalari.github.io/blood-canary/live/latest.json) describes every validated public Blood project found by discovery. Paths are relative to the live directory: data and trial.data for rows, index for accepted projects and their pinned commits, changes for verdict changes between runs, history for per-run totals. Join modes by project and commit. Compare commits[project] with index.projects[project].sha before treating a result as current. Check index.deferred, backlog, coverage.waiting and discovery.skipped for gaps. coverage.checked + coverage.reused equals coverage.published. inputs stores per-project fingerprints. reasons counts work by cause. A cached result retains the original verdict, including unknowns. Projects move between runs, so compare compilers within a row and do not infer release trends.
+- [Pinned metadata](https://raw.githubusercontent.com/samansalari/blood-canary/main/site/latest.json) contains platform, versions, run, metrics and paths relative to the benchmark root. Resolve data for original locks, sources for repository and commit TSV, locks for before/after lock digests. Trial rows are in history/{last_version}-trial.jsonl.
+- [Live metadata](https://raw.githubusercontent.com/samansalari/blood-canary/main/site/live/latest.json) describes every validated public Blood project found by discovery. Paths are relative to the live directory: data and trial.data for rows, index for accepted projects and their pinned commits, changes for verdict changes between runs, history for per-run totals. Join modes by project and commit. Compare commits[project] with index.projects[project].sha before treating a result as current. Check index.deferred, backlog, coverage.waiting and discovery.skipped for gaps. coverage.checked + coverage.reused equals coverage.published. inputs stores per-project fingerprints. reasons counts work by cause. A cached result retains the original verdict, including unknowns. Projects move between runs, so compare compilers within a row and do not infer release trends.
 - [Measurement rules](docs/AUTOMATION.md) cover isolation, eligibility and publication.
 
 ## Interpret schema 1
@@ -23,3 +23,7 @@ The read-only MCP command ./canary mcp REPORT.json serves a single saved JSON re
 - [Setup and examples](README.md)
 - [Contributor instructions](AGENTS.md)
 - [Tests](tests/smoke.sh)
+
+## Operating model
+
+Read site/latest.json and site/live/latest.json at the same Git revision. Scans require an explicit local invocation. Never trigger GitHub Actions. The old Pages deployment is frozen. Open site/index.html locally. Badges under site/live/badge/{original,trial}/OWNER/REPO.svg show the last column of the corresponding row. A dashboard redraw preserves measured results. When metadata lists provenance, read that file for mirror commits and restored workspace inputs. Older measurements lack this evidence.

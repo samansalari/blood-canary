@@ -105,7 +105,14 @@ priv fn card(r: Report, links: Embed) -> str {
     h.push("</span></summary><article>")
     if named && !links.badges.is_empty() {
         let svg = "${links.badges}/${r.project}.svg"
-        h.push("<p class='embed'><img loading='lazy' height='24' alt='Compatibility badge' src='$svg'><code>[![Blood compatibility]($svg)](${links.page}#${r.project})</code></p>")
+        let page = "${links.page}#${r.project}"
+        if links.page == "https://github.com" {
+            page = "${links.page}/${r.project}"
+            if r.commit is .Some(sha) {
+                if commit_link(r.project, sha) is .Some(url) { page = url }
+            }
+        }
+        h.push("<p class='embed'><img loading='lazy' height='24' alt='Compatibility badge' src='$svg'><code>[![Blood compatibility]($svg)]($page)</code></p>")
     }
     for i in 0..r.rows.len() {
         let row = r.rows[i]

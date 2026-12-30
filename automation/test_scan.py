@@ -28,6 +28,18 @@ def release(number):
         dict(name='blood-'+v+'-linux-x86_64.tar.gz', digest='sha256:'+BUILDER)])
 
 
+class LocalLimits(unittest.TestCase):
+    def test_failed_attempts_count_against_mirror_limit(self):
+        deps = [(f"https://github.com/example/r{i}", SHA, "") for i in range(4)]
+        with tempfile.TemporaryDirectory() as root, patch.object(scan, "MIRRORS", 2), \
+             patch.object(scan, "fetch", return_value="unavailable") as fetch, \
+             patch("subprocess.check_output", return_value="a" * 64):
+            path = Path(root)
+            result = scan.mirrors(path, "example/project", path, path, deps)
+            self.assertEqual(fetch.call_count, 2)
+            self.assertEqual([r["status"] for r in result], ["unavailable"] * 2 + ["too-many"] * 2)
+
+
 class LockProvenance(unittest.TestCase):
     def test_measure_records_actual_lock_before_cleanup(self):
         blocked = {'verdict': 'error', 'category': 'lock-pin'}
@@ -353,7 +365,11 @@ class Members(unittest.TestCase):
                     worker,'seed'), patch.object(worker,'check',side_effect=[blocked,refused]):
                 self.assertEqual(worker.measure(PIN)['trial']['category'],'member-rejected')
             self.assertEqual(judged('app/main.blood'),('fail','ownership'))
-            self.assertEqual(judged('../inputs/pkg/ui/view.blood'),('fail','ownership'))
+            self.assertEqual(judged('../inputs/pkg/ui/view.blood'),('error','member-unverified'))
+            self.assertEqual(judged('unknown.blood'),('error','member-unverified'))
+            self.assertEqual(judged('/cache/app/main.blood'),('error','member-unverified'))
+            self.assertEqual(worker.staged_blocker(dict(verdict='fail',evidence='unsupported'),root/PIN),
+                             'member-unverified')
 
     def test_official_members_are_trial_only(self):
         blocked = dict(version=PIN, verdict='error', category='missing-member', evidence='', elapsed_ms=0)
@@ -448,20 +464,17 @@ class Reasons(unittest.TestCase):
 
 
 class Scan(unittest.TestCase):
-    def test_workflow_shard_preserves_release_checksums(self):
-        import json
-        import runpy
-        import sys
+    def test_local_preparation_rejects_wrong_digest(self):
         import scan
         with tempfile.TemporaryDirectory() as tmp:
             versions = plan([release(n) for n in (24,25,26)],[])
-            # Exercise the actual Actions entry point up to the first network operation.
-            with patch.dict(scan.os.environ,VERSIONS=json.dumps(versions)), patch.object(
-                    sys,'argv',['automation/scan.py','0']), patch('tempfile.mkdtemp',return_value=tmp), patch(
-                    'subprocess.run',side_effect=InterruptedError('download boundary')) as download:
-                with self.assertRaisesRegex(InterruptedError,'download boundary'):
-                    runpy.run_path('automation/scan.py',run_name='__main__')
-                self.assertIn('v0.0.24',str(download.call_args))
+            def download(url, dest, limit):
+                self.assertIn('v0.0.24',url)
+                dest.write_bytes(b'wrong compiler')
+            with patch.object(scan,'download',download), patch('subprocess.run') as command:
+                with self.assertRaisesRegex(ValueError,'checksum'):
+                    scan.prepare(Path(tmp),versions)
+                command.assert_not_called()
 
     def test_backlog_and_noop(self):
         releases=[release(n) for n in range(28,23,-1)]

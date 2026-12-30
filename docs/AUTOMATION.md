@@ -1,24 +1,41 @@
-# Release-driven compatibility scans
+# Manual compatibility scans
 
-[Workflow runs](https://github.com/samansalari/blood-canary/actions/workflows/pages.yml) · [Production matrix](https://samansalari.github.io/blood-canary/) · [Upgrade trials](https://samansalari.github.io/blood-canary/trial.html)
+Run from the repository root on macOS or Linux. GitHub Actions is disabled. There is no scheduler. Each command runs once. The Git checkout is the source of published measurements.
+
+## Operator guide
+
+Use Python 3.11 or newer. Install Git, GitHub CLI with public API access, curl, tar and Docker with Linux amd64 support for scans. Set `BLOOD_BIN` to the host Blood 0.0.26 executable or put `blood` on PATH. The builder uses Docker even on Apple Silicon. Allow space for the toolchains, Git mirrors and container images.
+
+```sh
+python3 automation/manual.py verify
+python3 automation/manual.py plan
+python3 automation/manual.py project Winterus20/bloodextract
+python3 automation/manual.py dashboard --output ../redrawn
+python3 automation/manual.py benchmark --output ../benchmark
+python3 automation/manual.py live --output ../rolling
+```
+
+Each example reads the current checkout independently. Use a fresh output path. Review and accept a benchmark snapshot before scanning the live cohort against it. A dashboard rebuild reads existing measurements and regenerates the live pages and badges without recording a run. Open `index.html` in the output. To accept a result, compare the entire output with `site/`, including removed badges. Replace the snapshot in a clean worktree, run `python3 automation/manual.py verify`, review the diff, then commit and push manually. Retain the last good snapshot if a check fails.
+
+For `live`, choose at most one option. Use `--refresh-manifests` to update the saved search seeds, `--resume` for a fully inspected index, `--drain` to process outstanding work or a changed benchmark, or `--replay` to recheck published commits. No pending work means no new output. GitHub Pages remains an archived view.
 
 ## Trigger and scope
 
-At minute 17 each hour, the default branch checks all public releases of anomalyco/blood. It selects the oldest unrecorded stable vX.Y.Z release starting at v0.0.26 with a Linux x86-64 tarball and a SHA-256 digest. It includes the preceding two eligible versions. A backlog drains one release per invocation. Drafts, prereleases and missing assets are skipped. Delayed assets are reconsidered at the next poll. A recorded version is not automatically rescanned if a tarball is replaced.
+`plan` checks the public releases of anomalyco/blood. It selects the oldest unrecorded stable vX.Y.Z release starting at v0.0.26 with a Linux x86-64 tarball and a SHA-256 digest. It includes the preceding two eligible versions. A backlog drains one release per invocation. Drafts, prereleases and missing assets are skipped. Delayed assets are reconsidered on the next invocation. A recorded version is not automatically rescanned if a tarball is replaced.
 
-The scheduled check uses GitHub Actions, which can delay runs or disable schedules after 60 days of public repository inactivity. Run the workflow manually from main to catch up. Select **force** to refresh the latest release if no release is pending. There is no upstream webhook or polling daemon to configure.
+Use `benchmark --force` to refresh the newest release when no release is pending.
 
 ## Inputs and recovery
 
 The same 100 public repositories and pinned revision IDs in site/sources.tsv are used on every run. This measures compiler changes against a fixed cohort. It says nothing about an untested later revision of a package. Update the cohort through code review. Keep the source list aligned with the coverage checks.
 
-The CLI and dashboard are built from this repository in Blood 0.0.26. Python orchestrates GitHub, Docker, checksums, temporary directories and aggregation. Eight runners split the cohort, each running at most two independent projects concurrently. Only the Blood compiler checks the project. No third-party tests, applications or setup scripts run.
+The CLI and dashboard are built from this repository in Blood 0.0.26. Python orchestrates GitHub, Docker, checksums, temporary directories and aggregation. Eight sequential parts share a toolchain set and a mirror store. At most two projects run concurrently. Only the Blood compiler checks the project. No third-party tests, applications or setup scripts run.
 
 1. **Cold** starts with the checked-in files and a per-version empty package cache.
 2. **Original** retries inconclusive checks after fetching locked packages. A changed lock invalidates the result. The source archive is never rewritten.
 3. **Trial** tries package update or lock generation only for eligible unresolved cells, inside the disposable project copy. Completed verdicts are reused. A failed resolution retains the original result. Regenerated rows are marked individually. Comparing these rows can reflect dependency changes as well as compiler differences.
 
-Every project has its own network-disabled, resource-limited Linux container. The runner downloads pinned public source archives, verified toolchains and official tagged package mirrors before starting the worker. The worker has a read-only root, scratch filesystems and no publishing token. Pinned third-party Git dependencies come from local mirrors: the reviewed automation/mirrors.tsv list, and [every revision the project's own lock pins](#dependencies-named-by-a-lock). Dependencies no lock pins, hosts other than GitHub, submodules, missing manifests and unsupported platforms can still leave unknowns, each with a [stated reason](#why-a-trial-check-stays-unknown). Each project is retried once on worker failure.
+Every project has its own network-disabled, resource-limited Linux container. The local manager downloads pinned public source archives, verified toolchains and official tagged package mirrors before starting the worker. The worker has a read-only root, scratch filesystems and no publishing token. Pinned third-party Git dependencies come from local mirrors: the reviewed automation/mirrors.tsv list, and [every revision the project's own lock pins](#dependencies-named-by-a-lock). Dependencies without a locked commit, hosts other than GitHub, submodules, missing manifests and unsupported platforms can still leave unknowns, each with a [stated reason](#why-a-trial-check-stays-unknown). Each project is retried once on worker failure.
 
 ## Reading the data
 
@@ -36,20 +53,20 @@ The original macOS report remains at history/2026-12-29.jsonl. Linux numbers sho
 
 ## Deployment and recovery
 
-No new eligible release means no scan or deployment. Missing shards, invalid versions, a wrong cohort, more than five missing worker results for one version or fewer than ten conclusive original results for a version prevent publication. Review the failing job before rerunning. The Pages job only deploys the rendered site. A separate job records published results on main after successful deployment. A failed history push leaves the release pending. To restore an earlier snapshot, restore the reviewed site files from Git and redeploy through the repository's Pages settings or rerun a known-good deployment while its artifact remains available.
+Missing parts, invalid versions, a wrong cohort, more than five missing worker results or fewer than ten conclusive original results for a version stop the benchmark. The operator decides which complete snapshot to commit.
 
 ## Live ecosystem index
 
-[Workflow](../.github/workflows/live.yml) · [Dashboard](https://samansalari.github.io/blood-canary/live/) · [Machine-readable index](https://samansalari.github.io/blood-canary/live/latest.json)
+[Discovery](../automation/live.py) · [Snapshot metadata](../site/live/latest.json)
 
 The live index lists every public Blood project that discovery can validate. It is separate from the 100 pinned benchmark revisions, which stay the reproducible control. Never merge the two sets of counts: many projects are in both.
 
 ### Discovery
 
-At 03:43 UTC each day, [live.py](../automation/live.py) combines the following sources. A completed release scan also triggers discovery if the benchmark changed or work remains.
+On a discovery run [live.py](../automation/live.py) combines the following sources.
 
 - Topics `blood-lang`, `bloodlang` and `blood-language`, plus README mentions of `anomalyco/blood`, `package.blood` or `workspace.blood`. Queries above GitHub’s 1,000-result limit split by creation date, down to seconds when necessary. An incomplete traversal stops publication.
-- Public root manifests found by [code search](../automation/manifest_seeds.py). Queries split by file size. Scheduled runs attempt a refresh. If access is unavailable or the response shrinks sharply, discovery revalidates saved names. See `manifest_source` and `manifest_seeds` in the index. Run `python3 automation/manifest_seeds.py` with an authenticated GitHub CLI to rebuild the initial name list.
+- Public root manifests found by [code search](../automation/manifest_seeds.py). Queries split by file size. Use `--refresh-manifests` to request fresh results. If access is unavailable or the response shrinks sharply, discovery revalidates saved names. See `manifest_source` and `manifest_seeds` in the index. Run `python3 automation/manifest_seeds.py` with an authenticated GitHub CLI to rebuild the initial name list.
 - The [Awesome Blood catalog](https://github.com/neiii/awesome-blood) and the 100 benchmark repository names. Live discovery resolves the current default branch independently of the benchmark revision.
 
 All counts describe projects visible to these sources at discovery time. Search indexing delays and repositories outside those sources can leave gaps.
@@ -67,9 +84,9 @@ Discovery reads GitHub metadata only. It runs no code from a project. Each accep
 
 The cache unit is a project and its pair of reports. Both commits and the ordered versions must match. The SHA-256 input key includes the commit, compiler digests, builder, container image reference, measurement code and policy version, applicable mirror entries and revision-specific workspace recipe. Mirrors and members derived from a checkout need no entry of their own: they are a function of the commit and of the hashed code that reads it. A missing mode or changed key schedules both modes. Bump `MEASUREMENT` for changes to the measurement environment outside the hashed files. The container tag alone cannot detect a changed image behind the same tag.
 
-A run inspects up to 700 new trees and checks up to 3,200 projects across at most 32 shards, with two concurrent projects per runner. Previously queued work goes first. Transient worker, timeout, resource, process and malformed-output errors in either mode get one additional incremental retry per unchanged input, as does a mirror or an official release that could not be downloaded. Persistent errors remain visible. Use **replay** for a deliberate recheck.
+A run inspects up to 700 new trees and checks up to 3,200 projects across at most 32 shards, with two concurrent projects across the entire local run. Previously queued work goes first. Transient worker, timeout, resource, process and malformed-output errors in either mode get one additional incremental retry per unchanged input, as does a mirror or an official release that could not be downloaded. Persistent errors remain visible. Use **replay** for a deliberate recheck.
 
-The dashboard distinguishes the discovered SHA in `index.json` from the measured SHA in each report. A waiting project can retain earlier rows when the compiler set still matches. With different toolchains the old columns are omitted. A project awaiting its first result appears in the queue. The next successful hourly release poll drains outstanding checks against the same index when tree inspection is complete and the benchmark is unchanged. Manual **resume** uses the fully inspected index without fetching new heads. A no-op skips workers, rendering and deployment. Metadata-only changes publish without workers.
+The dashboard distinguishes the discovered SHA in `index.json` from the measured SHA in each report. A waiting project can retain earlier rows when the compiler set still matches. With different toolchains the old columns are omitted. A project awaiting its first result appears in the queue. The `--drain` option processes outstanding checks against the same index when tree inspection is complete and the benchmark is unchanged. Manual **resume** uses the fully inspected index without fetching new heads. A no-op skips workers and rendering. Metadata-only changes render without workers.
 
 Read `coverage.indexed`, `published`, `checked`, `reused` and `waiting` together. Checked plus reused equals published. Waiting can overlap reused. `index.json.deferred` lists pending tree inspections. `latest.json` includes `inspection_pending`, `retry_pending`, the scan `backlog`, scheduling `reasons`, per-project `inputs` and compiler digests in `toolchains`.
 
@@ -105,7 +122,7 @@ Any of these stops a run before deployment, and the last published index stays i
 - No conclusive result in the whole index.
 - A compiler set that differs from the benchmark's.
 
-Before upload, `python3 automation/verify_live.py` reconciles the two reports, rendered commit links, queue labels, metrics and discovery totals. It also reads every badge back and stops the deployment if one says anything other than its row, if a badge has no row, or if a mirror in `inputs.json` lacks a full commit ID. History is committed to main only after the deployment succeeds. A concurrent push is handled by rebasing the snapshot commit and retrying up to twice. A conflict stops publication history updates for review. Deployments share a queue with the pinned benchmark. GitHub keeps one waiting run per queue, so a live run that waits behind a benchmark scan can be replaced by a newer one. The next scheduled or hourly run does the work.
+Before a snapshot is accepted, `python3 automation/manual.py verify` reconciles both live reports, rendered commit links, queue labels, metrics and discovery totals. It compares the full set of badge paths, accessible labels, titles and visible text with the newest verdicts. A mirror record must include a full commit ID and a successful mirror must include a Git tree ID.
 
 ## Offline recovery
 
@@ -115,19 +132,19 @@ For an audit, compare the same versioned file at two Git revisions. A forced run
 
 The downloader enforces a 40 MB compressed limit on every source archive, independent of the limits that live discovery applies.
 
-Use [Replay pinned project](../.github/workflows/replay.yml) on main with the exact owner/repository from the benchmark or the latest live index to rerun a single project. The pinned cohort takes precedence on overlap. Three independent jobs report the compiler, commit, mode, lock hashes and result without publishing or updating benchmark statistics.
+Run `python3 automation/manual.py project OWNER/REPO` with the exact name from either cohort. The fixed cohort wins on overlap. The command reports the three versions, modes, commit, lock hashes and supplied inputs without updating statistics.
 
 ## Dependencies named by a lock
 
-A project's `package.lock` names each Git dependency by URL, ref and 40-character commit. That is the only statement Canary accepts about which revision a dependency is. Before the worker starts, `canary inputs` reads the lock inside the sandbox and prints those triples as data. The runner validates them again, then downloads each commit into a bare repository and hands it to the offline worker.
+A project's `package.lock` names each Git dependency by URL, ref and 40-character commit. That is the only statement Canary accepts about which revision a dependency is. Before the worker starts, `canary inputs` reads the lock inside the sandbox and prints those triples as data. The local manager validates them again, then downloads each commit into a bare repository and hands it to the offline worker.
 
 | Rule | How it is enforced |
 | --- | --- |
 | Immutable revision | Only a full commit ID from the lock is fetched. A tag in the lock must still name that commit upstream, otherwise the lock cannot be reproduced. A branch is held at the locked commit. |
 | Data only | `git fetch --depth=1 --no-tags --no-recurse-submodules` over HTTPS into a bare repository created without a template, so there are no hooks, no checkout, no submodules and no credentials. Object checks are on. Nothing from a dependency is executed. |
-| Bounded | At most 24 mirrors per project, 96 MB per downloaded pack and 90 seconds per fetch. |
+| Bounded | At most 24 lock-derived fetch attempts per project, 96 MB per downloaded pack and 90 seconds per fetch. |
 | One host | `https://github.com/OWNER/REPO` only. Other hosts need a reviewed entry in automation/mirrors.tsv. |
-| Shared | A commit is downloaded once per runner and reused by every project that locks it. |
+| Shared | A commit is downloaded once per local run and reused by every project that locks it. |
 | Recorded | `inputs.json` lists the URL, commit, Git tree ID, ref, origin (`reviewed` or `lock`) and status of every mirror, staged or not. |
 
 A lock that pins an official Blood revision other than the release under test gets that revision added to the worker's copy of the official mirror. Release tags are never replaced.
@@ -142,7 +159,7 @@ Some projects list workspace members that Git does not contain, because a setup 
 2. every absent member is a package at the same path in that release, and
 3. the checkout carries no `.patch` or `.diff` file, which would mean the members are generated instead of copied.
 
-The official release is fetched once per runner at the commit its tag names. Members are staged in the trial copy only, and never over a file the project ships.
+The official release is fetched once per local run at the commit its tag names. Members are staged in the trial copy only, and never over a file the project ships.
 
 A pass is reported as a pass. A rejection needs two more things before it counts, because a setup script may change the packages it copies:
 
@@ -170,7 +187,7 @@ A reason is a category on the row. It never turns into a pass or a rejection.
 | `member-not-official` | An absent member is not a package at that path in the pinned release |
 | `member-patched` | Members are absent and the checkout carries patch files |
 | `member-rejected` | The compiler rejects a staged official package |
-| `member-unverified` | Members were staged, the result is not a pass, and no compiler under test accepts the staged tree |
+| `member-unverified` | A staged rejection cannot be located in a shipped file, or the staged tree has no passing control |
 | `member-overlap` | A staged member would replace a shipped file |
 | `member-unavailable` | The pinned release could not be downloaded. Retried once |
 
@@ -178,14 +195,14 @@ A manifest that the compiler itself refuses at a stated line and column of the c
 
 ## Compatibility badges
 
-Every deployment draws two SVG badges per live project from the same rows as the dashboards:
+Each live dashboard rebuild draws two SVG badges per live project from the same rows as the dashboards:
 
 ```text
-https://samansalari.github.io/blood-canary/live/badge/original/OWNER/REPO.svg
-https://samansalari.github.io/blood-canary/live/badge/trial/OWNER/REPO.svg
+https://raw.githubusercontent.com/samansalari/blood-canary/main/site/live/badge/original/OWNER/REPO.svg
+https://raw.githubusercontent.com/samansalari/blood-canary/main/site/live/badge/trial/OWNER/REPO.svg
 ```
 
-A badge states the verdict of the newest compiler in the index for the commit the card links to: `pass`, `rejected` or `unknown`. The trial badge is labelled `upgrade trial`. Badges are static files written by `canary badges`, are not kept in Git, and are drawn again on every benchmark or live deployment. GitHub Pages caches them for about ten minutes, and GitHub's image proxy can add to that. A project that leaves the index loses its badge at the next deployment.
+Each SVG contains the newest measured compiler version and its verdict, one of `pass`, `rejected` or `unknown`. Trial badges include the words `upgrade trial`. The Blood CLI draws them from JSONL. A live snapshot replaces the badge directory in the output copy, removing departed projects. Raw GitHub URLs track main and image proxies can cache older responses.
 
 ## Reviewed workspace inputs
 
@@ -196,4 +213,4 @@ Two exact repository revisions declare required workspace directories that Git d
 
 Lock metadata marks staged trials as `restored`, `restored-refreshed` when the lock was also regenerated, or `restored-blocked` when dependency resolution failed. A rejection in a staged checkout does not identify which component caused it. Automatic recovery never applies these recipes to a newer revision.
 
-For a controlled comparison after a worker change, select **replay** on the manual Live ecosystem index workflow. It skips discovery, checks the commits of the published index again and records `replay_of` in the new metadata. A replay covers at most 3,200 projects, those with an inconclusive row first. Scheduled runs continue with discovery.
+Use `live --replay` for a controlled comparison on the measured commits. It records `replay_of` and prioritizes inconclusive results within the 3,200-project limit.

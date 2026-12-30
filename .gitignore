@@ -9,5 +9,3 @@
 /blood_canary
 /canary
 __pycache__/
-# Drawn from the published rows at every deployment.
-site/live/badge/

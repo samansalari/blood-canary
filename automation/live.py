@@ -25,9 +25,9 @@ from live_view import decorate
 ROOT = Path("site/live")
 PLAN = Path("live-plan.json")
 MODES = ("original", "trial")
-SHARDS = 32  # runners per run, two projects at a time on each
-BATCH = SHARDS * 100  # projects checked per run, up to 100 on each runner. The rest wait for the next run
-INSPECTIONS = 700  # recursive tree lookups per run, inside the workflow token's hourly quota
+SHARDS = 32  # sequential parts, two concurrent projects per part
+BATCH = SHARDS * 100  # projects checked per run, up to 100 per part. The rest wait for the next run
+INSPECTIONS = 700  # recursive tree lookups per run, upper bound on local API use
 TOPICS = ("blood-lang", "bloodlang", "blood-language")
 README_TERMS = ("anomalyco/blood", "package.blood", "workspace.blood")
 CATALOG = "neiii/awesome-blood"
@@ -433,7 +433,7 @@ def prepare():
         or latest["discovery"]["skipped"].get("inspection-queued")
     )
     if (
-        os.getenv("GITHUB_EVENT_NAME") == "workflow_run"
+        os.getenv("DRAIN_LIVE") == "true"
         and not queued
         and latest["benchmark_run"] == benchmark["run"]
     ):
@@ -445,9 +445,9 @@ def prepare():
     plan = dict(versions=versions)
     resume = os.getenv("RESUME_LIVE") == "true"
     # Drain work against the same cohort. A new release or an incomplete tree
-    # search still needs discovery, as does the daily refresh.
+    # search still needs discovery, as does the manifest refresh.
     if (
-        os.getenv("GITHUB_EVENT_NAME") == "workflow_run"
+        os.getenv("DRAIN_LIVE") == "true"
         and latest
         and latest.get("layout") == 2
         and latest["benchmark_run"] == benchmark["run"]
@@ -479,7 +479,7 @@ def prepare():
                 or Path("automation/manifest-seeds.txt").read_text().splitlines()
             )
             source = previous.get("manifest_source", "checked-in")
-            if os.getenv("GITHUB_EVENT_NAME") == "schedule":
+            if os.getenv("REFRESH_MANIFESTS") == "true":
                 try:
                     refreshed = manifest_seeds.refresh()
                     if len(refreshed) < 0.8 * len(seeds):
@@ -512,6 +512,7 @@ def prepare():
     print("work=" + str(work).lower())
     print("parts=" + json.dumps(list(range(min(SHARDS, len(todo)))), separators=(",", ":")))
 
+    return work
 
 def link_benchmark(site):
     # The benchmark can predate the first live deployment.
@@ -519,10 +520,13 @@ def link_benchmark(site):
         path = site / filename
         html = path.read_text()
         marker = '<a href="latest.json">Statistics</a>'
-        if 'href="live/"' not in html:
-            if marker not in html:
+        page = html.replace('href="live/"', 'href="live/index.html"')
+        if 'href="live/index.html"' not in page:
+            if marker not in page:
                 raise ValueError("missing benchmark navigation")
-            path.write_text(html.replace(marker, marker + ' · <a href="live/">Live index</a>', 1))
+            page = page.replace(marker, marker + ' · <a href="live/index.html">Live index</a>', 1)
+        if page != html:
+            path.write_text(page)
 
 
 def changes(before, after, run, day):
@@ -614,7 +618,7 @@ def render():
     benchmark = json.loads(Path("site/latest.json").read_text())
     if versions != benchmark["versions"]:
         raise ValueError("invalid live metadata")
-    run = os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+    run = os.environ["CANARY_RUN_ID"] + "-1"
     if not re.fullmatch(r"\d+-\d+", run):
         raise ValueError("bad run")
     latest = load(ROOT / "latest.json")
@@ -704,6 +708,24 @@ def render():
             )
             + "\n"
         )
+    draw(meta, plan)
+
+
+def redraw():
+    """Refresh presentation only. Preserve the original measurement run and per-card status."""
+    from verify_live import CARD
+    meta = load(ROOT / "latest.json")
+    index = load(ROOT / "index.json")
+    cards = CARD.findall((ROOT / "index.html").read_text())
+    if len(cards) != meta["repositories"] or {n:sha for n,sha,_ in cards} != meta["commits"]:
+        raise ValueError("cannot reconstruct original card provenance")
+    pending = {name:sha for name,sha,label in cards if label=="Checked"}
+    draw(meta, dict(index=index,pending=pending))
+    meta["badges"] = "badge/{original,trial}/OWNER/REPOSITORY.svg"
+    (ROOT / "latest.json").write_text(json.dumps(meta,indent=2)+"\n")
+
+
+def draw(meta, plan):
     for mode, filename, title, note in (
         ("original", "index.html", "Original locks", "Each project is checked with the lock it ships."),
         (
@@ -720,20 +742,12 @@ def render():
                 "dashboard",
                 ROOT / f"{mode}.jsonl",
                 f"{report.PAGES}/live/badge/{mode}",
-                f"{report.PAGES}/live/{filename}",
+                "https://github.com",
             ],
             text=True,
         )
+        # The bundled page stays usable offline. Markdown snippets point to public SVG files.
+        html = html.replace(f"src='{report.PAGES}/live/badge/", "src='badge/")
         (ROOT / filename).write_text(decorate(html, mode, title, note, meta, plan))
     report.badges(ROOT)
     link_benchmark(ROOT.parent)
-
-
-if __name__ == "__main__":
-    if sys.argv[1] == "prepare":
-        prepare()
-    elif sys.argv[1] == "render":
-        render()
-    else:
-        plan = json.loads(PLAN.read_text())
-        scan.shard(int(sys.argv[1]), plan["versions"], plan["pending"], SHARDS)

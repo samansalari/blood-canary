@@ -7,18 +7,17 @@
 Check one revision against several <a href="https://github.com/anomalyco/blood">Blood</a> compilers and see exactly where acceptance changes.</p>
 
 <p align="center">
-  <a href="https://samansalari.github.io/blood-canary/"><b>Pinned benchmark</b></a> &nbsp; · &nbsp;
-  <a href="https://samansalari.github.io/blood-canary/trial.html"><b>Upgrade trial</b></a> &nbsp; · &nbsp;
-  <a href="https://samansalari.github.io/blood-canary/live/"><b>Live index</b></a>
+  <a href="#open-the-dashboard"><b>Open dashboard</b></a> &nbsp; · &nbsp;
+  <a href="site/latest.json"><b>Pinned benchmark</b></a> &nbsp; · &nbsp;
+  <a href="site/live/latest.json"><b>Live index</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/samansalari/blood-canary/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/samansalari/blood-canary/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="https://github.com/samansalari/blood-canary/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/samansalari/blood-canary?color=F5D547&amp;labelColor=191918"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-E9E5DA?labelColor=191918"></a>
 </p>
 
-[Install](#install) · [Commands](#commands) · [CI](#github-action) · [MCP](#agent-integration) · [LLM guide](llms.txt) · [Methodology](docs/AUTOMATION.md)
+[Install](#install) · [Commands](#commands) · [Manual scans](#manual-scans) · [MCP](#agent-integration) · [LLM guide](llms.txt) · [Methodology](docs/AUTOMATION.md)
 
 ## One name changed
 
@@ -80,21 +79,27 @@ sh tests/smoke.sh "$OLD" "$NEW"
 
 A **regression** means a pass followed by a rejection in the order supplied. It can reflect an intentional compiler change. Canary labels a pair **inconclusive** if either check could not complete. An unknown takes precedence over a rejection in the aggregate exit code. A process or I/O failure may leave an incomplete output stream.
 
+## Open the dashboard
+
+Download the [repository ZIP](https://github.com/samansalari/blood-canary/archive/refs/heads/main.zip), extract it and open **`site/index.html`**. Select **Live index** to search by repository, filter results and copy a badge. Keep the `site/` directory together for offline use. External source links need a connection.
+
+The current reports live in Git. Each snapshot records the measurement time, checked commits and compiler versions. Scans and publication are manual. The old GitHub Pages site is frozen.
+
 ## Three views of compatibility
 
 | Question | Data | How to interpret it |
 | --- | --- | --- |
-| Did a compiler change affect the same source? | [Pinned benchmark](https://samansalari.github.io/blood-canary/) · 100 revisions × 3 compilers | Uses the original lock. Compare adjacent columns. |
-| Could a dependency refresh unblock it? | [Upgrade trial](https://samansalari.github.io/blood-canary/trial.html) · same 300 cells | Retry in a disposable copy with a refreshed lock, [the dependencies its lock pins](docs/AUTOMATION.md#dependencies-named-by-a-lock) and [pinned workspace inputs](docs/AUTOMATION.md#automatic-workspace-members). |
-| What are people building now? | [Live index](https://samansalari.github.io/blood-canary/live/) · every validated public project × 3 compilers | Find a project, open its measured commit and compare the three columns. Switch to the live trial to see which checks a lock refresh unblocks. |
+| Did a compiler change affect the same source? | [Pinned benchmark](#open-the-dashboard) · 100 revisions × 3 compilers | Uses the original lock. Compare adjacent columns. |
+| Could a dependency refresh unblock it? | [Upgrade trial](#open-the-dashboard) · same 300 cells | Retry in a disposable copy with a refreshed lock, [the dependencies its lock pins](docs/AUTOMATION.md#dependencies-named-by-a-lock) and [pinned workspace inputs](docs/AUTOMATION.md#automatic-workspace-members). |
+| What are people building now? | [Live index](#open-the-dashboard) · every validated public project × 3 compilers | Find a project, open its measured commit and compare the three columns. Switch to the live trial to see which checks a lock refresh unblocks. |
 
 The live index overlaps the benchmark. Adding the two totals would double-count projects. A missing dependency, an incomplete checkout or a worker failure leaves a question open.
 
-[Benchmark JSON](https://samansalari.github.io/blood-canary/latest.json) · [Pinned SHAs](site/sources.tsv) · [Live trial](https://samansalari.github.io/blood-canary/live/trial.html) · [Live JSON](https://samansalari.github.io/blood-canary/live/latest.json) · [Original macOS study](docs/FIELD-REPORT.md)
+[Benchmark JSON](site/latest.json) · [Pinned SHAs](site/sources.tsv) · [Live trial](#open-the-dashboard) · [Live JSON](site/live/latest.json) · [Original macOS study](docs/FIELD-REPORT.md)
 
 ### Find your project in the live index
 
-Search by owner or repository in the [original view](https://samansalari.github.io/blood-canary/live/) or [upgrade trial](https://samansalari.github.io/blood-canary/live/trial.html). Combine the result filter with **Checked**, **Reused** or **Waiting**. A waiting card links to its last measured commit. Expand **Coverage, queue and data downloads** to find projects awaiting their first check.
+Search by owner or repository in the [original view](#open-the-dashboard) or [upgrade trial](#open-the-dashboard). Combine the result filter with **Checked**, **Reused** or **Waiting**. A waiting card links to its last measured commit. Expand **Coverage, queue and data downloads** to find projects awaiting their first check.
 
 | When something changes | What Canary does |
 | --- | --- |
@@ -112,21 +117,19 @@ Discovery combines GitHub topics, README mentions, root manifest searches, [Awes
 Every project in the live index has a badge for each view. Open your project's card on the dashboard and copy the line under the badge, or write it yourself:
 
 ```markdown
-[![Blood compatibility](https://samansalari.github.io/blood-canary/live/badge/trial/OWNER/REPO.svg)](https://samansalari.github.io/blood-canary/live/trial.html#OWNER/REPO)
+[![Blood compatibility](https://raw.githubusercontent.com/samansalari/blood-canary/main/site/live/badge/trial/OWNER/REPO.svg)](https://github.com/OWNER/REPO)
 ```
 
-Use `badge/original/` and `live/index.html#OWNER/REPO` for the lock you ship. The badge shows the newest compiler's verdict on the measured commit: **pass**, **rejected** or **unknown**. Unknown is never rounded to a verdict, and [each unknown has a reason](docs/AUTOMATION.md#why-a-trial-check-stays-unknown). The link opens your project's card with the evidence. Badges update with each deployment. See [how they are produced](docs/AUTOMATION.md#compatibility-badges).
+Replace `OWNER/REPO` with the exact project name. Use `badge/original/` for the shipped lock. The dashboard snippet links to the measured commit. The image tracks the newest compiler in the published matrix and changes on a manual snapshot update. A missing prerequisite stays **unknown**. [Badge semantics](docs/AUTOMATION.md#compatibility-badges) · [Unknown reasons](docs/AUTOMATION.md#why-a-trial-check-stays-unknown)
 
-### First full index · 30 December 2026
+### Live snapshot · 30 December 2026
 
-[Run 52662869716](https://github.com/samansalari/blood-canary/actions/runs/52662869716) evaluated **3,712 projects** from 4,957 unique candidates. It measured 2,394 projects and reused 1,318 matching results. Both views covered every validated project. The [archived snapshot](https://github.com/samansalari/blood-canary/tree/6d3cf1f/site/live) records the measured commits and the reasons for exclusions.
+The [recorded matrix](site/live/latest.json) covers **3,753 projects**. It checked 672 and reused 3,081. Both views use the same revisions. A dashboard rebuild preserves the original results. The new recovery rules apply on the next measurement.
 
-| Blood 0.0.24 through 0.0.26 | Pass | Rejected | Unknown | Checks |
+| Blood 0.0.25 through 0.0.27 | Pass | Rejected | Unknown | Checks |
 | --- | ---: | ---: | ---: | ---: |
-| Original locks | 5,174 | 355 | 5,607 | 11,136 |
-| Upgrade trial | 8,125 | 1,816 | 1,195 | 11,136 |
-
-An upgrade trial can reveal a source rejection hidden by a lock mismatch. Of the remaining unknown trial checks, 816 lacked a reviewed dependency mirror. The [live summary](https://samansalari.github.io/blood-canary/live/latest.json) changes as projects move.
+| Original locks | 5,079 | 404 | 5,776 | 11,259 |
+| Upgrade trial | 7,424 | 1,819 | 2,016 | 11,259 |
 
 ### Field note · Blood 0.0.24 → 0.0.26
 
@@ -137,7 +140,7 @@ An upgrade trial can reveal a source rejection hidden by a lock mismatch. Of the
 ### Read the latest results from a terminal
 
 ```sh
-base=https://samansalari.github.io/blood-canary
+base=https://raw.githubusercontent.com/samansalari/blood-canary/main/site
 curl -fsSL "$base/latest.json" | jq '{versions, run, trial: .metrics.trial}'
 curl -fsSL "$base/live/latest.json" | jq '{versions, run, repositories, coverage, reasons, inspection_pending, retry_pending, skipped: .discovery.skipped}'
 ```
@@ -190,26 +193,17 @@ echo "Scan exit $rc"
 
 Caching reuses compiler stores keyed by resolved project and binary paths. Checks still run on every invocation. Use distinct cache roots for concurrent processes and clear old stores manually when switching compiler installations. Default runs use temporary stores. JSON reports use the same checks as the terminal output.
 
-### GitHub Action
+### Manual scans
 
-After checking out a trusted project and installing both toolchains, add this step. The candidate builds Canary. The [CI workflow](.github/workflows/ci.yml) shows pinned downloads with SHA-256 verification.
+Run from the root of a checkout of main. Verification uses Python 3.11+ and the checked-in files. Planning uses GitHub CLI. A project replay also needs Docker with Linux amd64 support, Git, curl, tar and a local Blood 0.0.26 compiler.
 
-```yaml
-- uses: samansalari/blood-canary@v1.0.0
-  id: compatibility
-  with:
-    project: .
-    baseline: /absolute/path/to/0.0.25/blood
-    candidate: /absolute/path/to/0.0.26/blood
+```sh
+python3 automation/manual.py verify
+python3 automation/manual.py plan
+BLOOD_BIN="$NEW" python3 automation/manual.py project Winterus20/bloodextract
 ```
 
-Outputs are report and directory. The latter contains report.json, index.html and badge.svg. By default any rejection fails the step. Set fail-on-rejection to "false" to allow rejections. Unknowns still fail. Do not expose unreviewed artifacts from private checkouts.
-
-### Automatic release scans
-
-[Scan status](https://github.com/samansalari/blood-canary/actions/workflows/pages.yml) · [Original locks](https://samansalari.github.io/blood-canary/) · [Upgrade trial](https://samansalari.github.io/blood-canary/trial.html) · [Statistics](https://samansalari.github.io/blood-canary/latest.json)
-
-Every hour GitHub Actions checks for new stable Blood releases with verified Linux x86-64 assets. Each new matrix compares the same 100 pinned projects on three compilers. An offline worker first checks a cold cache, then fetches matching dependencies from a local mirror. A separate upgrade trial can regenerate a blocked lockfile. The original verdict remains visible. The workflow publishes the dashboard and records versioned history after validation. [Methodology and manual reruns](docs/AUTOMATION.md).
+[Operator guide](docs/AUTOMATION.md) covers the fixed benchmark, incremental discovery, replay, queue handling and offline dashboard generation. The commands never publish changes.
 
 ## Agent integration
 
@@ -245,13 +239,13 @@ The experimental stdio adapter supports protocol 2025-06-18 and the zero-argumen
 ## Architecture and limits
 
 - main.blood owns discovery, ordered comparisons, rendering, batch scheduling and cleanup.
-- runner.blood launches argv-based child processes with a 60 second default timeout. On main, set `CANARY_TIMEOUT` to 10–1800 seconds for checks. Hosted workers allow 420 seconds per check.
+- runner.blood launches argv-based child processes with a 60 second default timeout. On main, set `CANARY_TIMEOUT` to 10–1800 seconds for checks. Docker workers allow 420 seconds per check.
 - diagnostics.blood maps evidence to verdicts and adjacent transitions.
 - mcp.blood handles newline-delimited JSON-RPC with a 1 MiB request limit.
 
-Batch execution streams one line per project in sorted order. Two compilers can run concurrently through structured tasks. Identical adjacent paths run sequentially. Peak disk use in temporary mode depends on the largest project. The persistent cache is unbounded. Reports, directory listings and child output are held in memory. Use separate parent directories and independent workers for parallel CI shards.
+Batch execution streams one line per project in sorted order. Two compilers can run concurrently through structured tasks. Identical adjacent paths run sequentially. Peak disk use in temporary mode depends on the largest project. The persistent cache is unbounded. Reports, directory listings and child output are held in memory. Use separate parent directories and independent workers for large batches.
 
-Analysis, migration and publishing live in analysis.blood, migration.blood and publish.blood. Blood implements the CLI and classifier. Python coordinates discovery, sandboxed workers and report validation. Shell and YAML handle integration tests and CI.
+Analysis, migration and publishing live in analysis.blood, migration.blood and publish.blood. Blood implements the CLI and classifier. Python coordinates discovery, sandboxed workers and report validation. Shell runs integration tests locally.
 
 ## Verification
 
@@ -266,7 +260,7 @@ grep -q "All 100" rebuilt.html
 python3 -m unittest discover -s automation
 ```
 
-Tested on macOS ARM64. The initial survey included 0.0.24 through 0.0.26. The build and smoke suite target 0.0.25 and 0.0.26. GitHub Actions exercises the build, smoke suite and composite action on Ubuntu 24.04 x86-64. Requires /usr/bin/env. Windows is unsupported. This CLI does not operate a hosted registry or submit automatic PRs.
+Tested on macOS ARM64. The initial survey included 0.0.24 through 0.0.26. The build and smoke suite target 0.0.25 and 0.0.26. The manual measurement worker targets Linux x86-64. Requires /usr/bin/env. Windows is unsupported. This CLI does not operate a hosted registry or submit automatic PRs.
 
 [Contributing](CONTRIBUTING.md) · [Release notes](docs/RELEASE.md) · [MIT license](LICENSE)
 

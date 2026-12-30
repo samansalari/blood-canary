@@ -103,7 +103,7 @@ rc=0
 ./canary json "$tmp/ws" "$old" "$new" > "$tmp/ws.json" || rc=$?
 test "$rc" = 1
 test "$(grep -o '"verdict":"fail","category":"manifest-schema"' "$tmp/ws.json" | wc -l)" -eq 2
-test "$(./canary inputs "$tmp/ws")" = '{"schema":1,"mirrors":[],"toolchain":"0.0.26","absent":["pkg/abi"],"patches":false}'
+test "$(./canary inputs "$tmp/ws")" = '{"schema":1,"mirrors":[],"incomplete":false,"toolchain":"0.0.26","absent":["pkg/abi"],"patches":false}'
 # Badges come from published rows and only for plain owner/repository names.
 head -n 3 site/live/trial.jsonl > "$tmp/rows.jsonl"
 test "$(./canary badges "$tmp/rows.jsonl" "$tmp/badge" "upgrade trial")" = '3 badges'

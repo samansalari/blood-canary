@@ -61,15 +61,21 @@ def seed(cache, official):
                         str(extra),'refs/*:refs/*'],capture_output=True,timeout=120)
 
 
-def staged_rejection(row, project):
-    """Whether the first rejection is located in a staged member, so the project's files were not judged."""
+def staged_blocker(row, project):
+    """Require a diagnostic in a file from the shipped tree before attributing a staged rejection."""
     text = row.get('evidence') or ''
     # A source diagnostic says ` at FILE:LINE:COL`. A refused manifest starts with `FILE: LINE:COL: `.
     found = re.search(r' at (\S+?\.blood):\d+:\d+', text) or re.match(r'(\S+?\.blood): \d+:\d+: ', text)
-    if row['verdict'] != 'fail' or not found:
-        return False
-    path = found[1].removeprefix(str(project) + '/')
-    return not path.startswith('/') and '..' not in path and (ROOT/'inputs'/path).is_file()
+    if row['verdict'] != 'fail':
+        return None
+    if not found:
+        return 'member-unverified'
+    path = Path(found[1].removeprefix(str(project) + '/'))
+    if path.is_absolute() or '..' in path.parts:
+        return 'member-unverified'
+    if (ROOT/'inputs'/path).is_file():
+        return 'member-rejected'
+    return None if (ROOT/'src'/path).is_file() else 'member-unverified'
 
 
 def measure(version):
@@ -136,8 +142,10 @@ def _measure(version):
                 reason = 'authority-approval'
             elif any(mark in detail for mark in ('package.blood: ','workspace.blood: ','external dependency ','external FFI dependency ')):
                 reason = 'manifest-refused'
-    if restore=='official' and staged_rejection(trial, project):
-        trial = dict(trial, verdict='error', category='member-rejected')
+    if restore=='official':
+        blocker = staged_blocker(trial, project)
+        if blocker:
+            trial = dict(trial, verdict='error', category=blocker)
     final_lock = lock_id(project)
     return dict(cold=baseline, original=shipped, trial=trial, state=state,
                 before=original, after=final_lock, resolution=reason)
