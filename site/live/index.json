@@ -1,0 +1,6269 @@
+{
+ "schema": 1,
+ "date": "2026-12-30",
+ "sources": {
+  "catalog:neiii/awesome-blood": 186,
+  "topic:blood-lang": 1657,
+  "topic:blood-language": 81,
+  "topic:bloodlang": 72
+ },
+ "candidates": 1781,
+ "projects": {
+  "0x00-sys/discordblood": {
+   "id": 1515381297,
+   "sha": "3fb36d5429ffde391c2d88e6eed5c36dcadae0ab",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "0x7C2f/bloodshell": {
+   "id": 1517240622,
+   "sha": "97e674a7203a721891cd5db7e7083d4002f935d2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "0xkernveil/BloodDB": {
+   "id": 1508279983,
+   "sha": "6f27f610b1ca9d5420d0cc759a09fe753e201a48",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "0xkernveil/BloodLog": {
+   "id": 1508410219,
+   "sha": "a9730a25a8eba47a2b7add0a8daeba73b35ed389",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "0xkernveil/BloodTriage": {
+   "id": 1510205617,
+   "sha": "572c534e57400c0dfb2331960099beda3d220358",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "0xMassi/blood-tls": {
+   "id": 1509136923,
+   "sha": "a08d27b1c0fac9d46bb9626f2436c1e77af510a6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "0xZKnw/blood-metal": {
+   "id": 1507808690,
+   "sha": "bea2805845553347b49a84c7d8587ea07be5619a",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "1uv0cean/blood-hangul": {
+   "id": 1514472677,
+   "sha": "bccf7bfe08ef94f6460b51ddda4f678cbc5bcbe1",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "1uv0cean/redreel": {
+   "id": 1514541951,
+   "sha": "3790f6be48fec26772e61f906ccbf78d50a859d2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "2KAbhishek/btok": {
+   "id": 1514565021,
+   "sha": "1a64c52f15231eb78d2b2f81d3f15dbfabdf5cd0",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "314r/bloodarchy": {
+   "id": 1515686220,
+   "sha": "34d42789e9e1236fa063e7fdadc710845b0e14a5",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "314r/brouyon": {
+   "id": 1456737190,
+   "sha": "eff1a598e45ace5dd4fcd86e7fc74f954bedc42e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "47vigen/taarof": {
+   "id": 1513678951,
+   "sha": "8b17571b021e4a1da01dc3045f55fc1f16d27c81",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "7331/btmux": {
+   "id": 1510212833,
+   "sha": "1a5c28485b718a087667955fc59977268c0a8ec6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "8bury/remux.blood": {
+   "id": 1509012134,
+   "sha": "53e06be346e71e3dc84dd6f34787a2277829c9e3",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "aadct/qr2953": {
+   "id": 1514047015,
+   "sha": "11f4f378c6bbb67002c3fd9ba11d2b928e394bfb",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "aadct/switchyard": {
+   "id": 1514047114,
+   "sha": "731f2d2d86d9032279b4f3be04cdeaf4d31fafdd",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "aashish-thapa/blood-oapi": {
+   "id": 1515728336,
+   "sha": "474bac66d6475dd70920e1c8f600c1b07e4f6e88",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "aasmanbashyal/Budbar": {
+   "id": 1513423107,
+   "sha": "cbba9a65733fd28e65a182d8ada1af1063532453",
+   "sources": [
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "abaciarda/blood-schema": {
+   "id": 1513481142,
+   "sha": "4cea20d75cba4c0d39a16e597f83ec4110283ac3",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "AceyAdapter/bloodstream": {
+   "id": 1516108336,
+   "sha": "f98791733f0befb4e1ecee6139c7f8be11bb5be6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "acifani/vita": {
+   "id": 424390909,
+   "sha": "e2534c03e154f906fe7b15d3c4cc3239bbea7ef6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adelvillar1/curfew": {
+   "id": 1473544006,
+   "sha": "05ffc4da94018d73b17c53c895e416fb216c782c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Aditeya/bloody-hopalong": {
+   "id": 1509733529,
+   "sha": "e416604731f086e16e97b06aa5e00fceafd27c90",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Admnwk/parcelas-blood": {
+   "id": 1516335749,
+   "sha": "321da436b983740a88d91b06fd249c1e9c68e558",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Adolanium/the-last-elevator": {
+   "id": 1508581454,
+   "sha": "9d21c353ff78fdd14edee42a3f34f8a662da375e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-aws": {
+   "id": 1508762194,
+   "sha": "1b4293d28b0542d0db85edb6ee6f38eca4427f39",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-bm25": {
+   "id": 1508773490,
+   "sha": "48d41c2d009e4bb7f59224abda11af0fd1e08025",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-data": {
+   "id": 1509615296,
+   "sha": "1d9ca3b54e60d19ecf4afd6082965551dd6d32be",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-floci": {
+   "id": 1517189390,
+   "sha": "94aa46d499ed5113535a817d2bdb4f582cb96e2b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-font-raster": {
+   "id": 1508856024,
+   "sha": "b82c91bd1d6804e1a27742519d367b1ade93e523",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-geo": {
+   "id": 1508762201,
+   "sha": "2389ad7ccfdb3ae312405c698a8fc72ed0897d4a",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-hnsw": {
+   "id": 1508768755,
+   "sha": "7bd304ba85d385d1e160ff39ef82299d65bdde99",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-inet": {
+   "id": 1508761444,
+   "sha": "90bcd21bba2a2b78d6f15814ec408ef609c370a9",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-js": {
+   "id": 1508873425,
+   "sha": "f1eadd53910ffb868e6ecff082f28f89cfe18a2e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-just": {
+   "id": 1510612951,
+   "sha": "96fb2bf437403321efcf466b4a83504bf14a525e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-mail": {
+   "id": 1510125988,
+   "sha": "bb29095d84cc5e73d89d0e2cb2e1d1c914e40283",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-onnx": {
+   "id": 1510128374,
+   "sha": "b8a63c2120b1af3e97e24a1903af1a7d6498b952",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-openpgp": {
+   "id": 1510121055,
+   "sha": "cbe29e94195ab079a90d88691a0ad2e6bc0a3f5c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-qr": {
+   "id": 1508855786,
+   "sha": "4df6dc48c8911ae52c0c2949b1d66e9b721e3fef",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-sql": {
+   "id": 1509613651,
+   "sha": "c7e3153ee6e1bec231a343e98198472ca161bb04",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-wayland-shm": {
+   "id": 1508862488,
+   "sha": "7f20031254cabe03bc6b1a8e53a5640e5b41f1a1",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-woff": {
+   "id": 1508698712,
+   "sha": "aabf90b03c2d7702415bfd9fe5c6ad4f2daaa08a",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/blood-xlsx": {
+   "id": 1508775311,
+   "sha": "f6405667fe2e71eb85716328dccc0e22446e0767",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/bloodgate": {
+   "id": 1509377304,
+   "sha": "4ff540c38aa3c6c58b5b4fc6e19b3f2a107a3ced",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/duckblood": {
+   "id": 1507838557,
+   "sha": "dca18b7c4fc8ee09a2c35f507633fffea9535922",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adonm/vixen": {
+   "id": 1506429006,
+   "sha": "1ec84dee0c247ed0196f3f0f6e9ca6948bb99e1d",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "adri-cry/bleed": {
+   "id": 1510459760,
+   "sha": "7e3a227657810440ea50f218df8addd0bdf69f7e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ahmadyacz/TheOctupus": {
+   "id": 1512515050,
+   "sha": "7b405805cd640ac2f4b9e62e64697a0cfdd76aba",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ahmed-dev25/bloodnotch": {
+   "id": 1516632037,
+   "sha": "b0d5c626281297f545ec6ec6993fcc94fda70457",
+   "sources": [
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ahmethacibalgil/blood-cel": {
+   "id": 1517397933,
+   "sha": "3b539ae135eab432a7efc86cfb2197c28179eb25",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ahmethacibalgil/blood-edict": {
+   "id": 1514315965,
+   "sha": "5a06571fb1edee108b9f6a827e6b286d93737b57",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ahmethacibalgil/blood-tls-client": {
+   "id": 1511792501,
+   "sha": "b4251db0bc9b647b07e19eeaa9cc77f5234b89c2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ahmethacibalgil/harun": {
+   "id": 1511844260,
+   "sha": "1b0dc30554e26ff698ce621b85a2da419d6753de",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ahmethacibalgil/redcell": {
+   "id": 1517398068,
+   "sha": "2c6d97f0249c3f8b899f709dff45b8501b80d100",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "AhmetSIRIM/biopsy": {
+   "id": 1512761191,
+   "sha": "a78fb08d383b8ae4253c89fd7297ea95c803367d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "AhmetSIRIM/hematoma": {
+   "id": 1512746774,
+   "sha": "dace1a94c6196760e0bf5c27d02280f175054b26",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "AhmetSIRIM/tahlil": {
+   "id": 1513650100,
+   "sha": "1054fbfc2f902bd04dcee24a970163af3331d67d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ahoy-jon/fm1-blood": {
+   "id": 1509778071,
+   "sha": "e9502a7f4931797996d42d733226ff151b7c529e",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "aikhe/bloodterm": {
+   "id": 1510272821,
+   "sha": "a64ed8f470760c6b6ffe13b4696e6814aac671dd",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "AkashPriyadarshii/blood-croniter": {
+   "id": 1516033711,
+   "sha": "34bf4d3d77715640992a319fae315191ed6301b0",
+   "sources": [
+    "topic:blood-lang",
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "AkashPriyadarshii/blood-rrule": {
+   "id": 1516033880,
+   "sha": "1b33a7ac30f824c3e85eca7bcb876cd38c150d26",
+   "sources": [
+    "topic:blood-lang",
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "akrmz/azkaria": {
+   "id": 1515518112,
+   "sha": "4c17124ead586412b956b95067a870eaf1c45c38",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Akshay2642005/vault": {
+   "id": 1512360892,
+   "sha": "9ee52956acdf1893c9582fc87c71fd1ce67f046f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "akshbswas98/JetrailSniper_Bloodshot": {
+   "id": 1515165219,
+   "sha": "c77fd023180e6debee104caca69ee6af8b38fb01",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Alanbk101/tanda-blood": {
+   "id": 1509162927,
+   "sha": "4a83551c8cb86b380289fc2d29b2f3558d309bc8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "alex-hjkl/blood-mpv": {
+   "id": 1513440979,
+   "sha": "eae70e6b298a3b0b132b9f8bfbcfd1dc95d0af98",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "alex-hjkl/blood-subsonic": {
+   "id": 1513683688,
+   "sha": "20a0e696502aac4c2adcec9228ca08e7263cc410",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "alexeira/bloodcast": {
+   "id": 1510706552,
+   "sha": "b59405ed66239cf91799881d2d10f888880b2224",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "alexeyshishin/sampan": {
+   "id": 1516556008,
+   "sha": "c28265c9e801af767080788b04cc1a3bf57db28c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "alexgutjahr/papercut": {
+   "id": 1514978491,
+   "sha": "ae36cb1e43d740c0446b84a08ac310dfaeaae124",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "alexxuyang/balanced-match.blood": {
+   "id": 1514048981,
+   "sha": "380722d96af9d755e31ac74d8afe2bd1dd0a6c73",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "alexxuyang/ci-info.blood": {
+   "id": 1513881358,
+   "sha": "b430e84a9335609b779f7dae70888659e151d241",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "alexxuyang/content-disposition.blood": {
+   "id": 1513830341,
+   "sha": "22e1984316250f35699985603cc8870a0bf697d7",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "alexxuyang/spy.blood": {
+   "id": 1514933116,
+   "sha": "98b980499375d3b410cbf931e9004fcb27f8837d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "alexxuyang/to-regex-range.blood": {
+   "id": 1513949386,
+   "sha": "652450a84315912d4be2f8098f62cb92bbbc0ac3",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "aligunesv/bpdf": {
+   "id": 1513111129,
+   "sha": "1c0a93a3fcde2ca0390cefcc88264ee4c7c3151a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Ameenz7/blood-player": {
+   "id": 1515852117,
+   "sha": "009afe70f1f8acd9ef0421aad66c5cadbb2c1e49",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Ameenz7/BloodShell": {
+   "id": 1515634511,
+   "sha": "283d0e23829e501673c33f31ee06e600f8c56d33",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "amirs18/centrifuge": {
+   "id": 1517368385,
+   "sha": "c99afca61c59df25a23799138612c475fae03337",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "amragaey/blust": {
+   "id": 1513279443,
+   "sha": "664f1fda6f9709ed56a13adcb594bdf4d2b79e67",
+   "sources": [
+    "topic:blood-lang",
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ananjaemin/bloodpack": {
+   "id": 1512086996,
+   "sha": "41e4682a98e1d7d4d09339d62a531b3c1da16fc7",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "andcross-studio/blood-bank": {
+   "id": 1509057474,
+   "sha": "41d2e605818a97735d32e1ae63ba7db5649ade09",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "andcross-studio/blood-note": {
+   "id": 1509182321,
+   "sha": "7b8b9eaccb000921124aa41630d8de5779892ac5",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "andcross-studio/dialysis": {
+   "id": 1509041381,
+   "sha": "b3b834c3e45f72d06a2c6f8b9785b3165451ef43",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "andcross-studio/man-ui": {
+   "id": 1509261468,
+   "sha": "079e2db6c9ba3dd9880478d72d9e6a8fd6abf22c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "andiasrafil/akayubi": {
+   "id": 1511216097,
+   "sha": "6820fd54ade7e162c22a34c942e11b54e7b30642",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "andiasrafil/momiji": {
+   "id": 1511215983,
+   "sha": "170feceb6b4959010feb3622c3d0dc9eafff5bb1",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/ahocorapy-blood": {
+   "id": 1512509113,
+   "sha": "0c2a098919796531ce87ce4936d4dcb3f9b0a486",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/ahrs-blood": {
+   "id": 1512509294,
+   "sha": "de6aea3c7249ad81f3152f5b45b1ec10875cdc05",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/area-blood": {
+   "id": 1512509489,
+   "sha": "7d0b63a601216760dd24b286ab95404e5ffdd20f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/asciichartpy-blood": {
+   "id": 1512509693,
+   "sha": "403444d50658b3be0a342b40db0fa091eb16dcad",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/astral-blood": {
+   "id": 1512509882,
+   "sha": "69608d758a6567d63fb263cbe1726663bc203517",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/autoharness-blood": {
+   "id": 1511492601,
+   "sha": "34b3be85ee59e59baaee08bb006ecb61f4ab48ad",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/base36-blood": {
+   "id": 1512510056,
+   "sha": "7c78434c52a4714300787ee1c089a785a4c8f073",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/base45-blood": {
+   "id": 1512510210,
+   "sha": "cf193ba32c03fc6e012cf76376de2e6d6535ad47",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/base58-blood": {
+   "id": 1512510421,
+   "sha": "76c1a9de5adbf8d170fe718344ee3d914c7ce673",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/base91-blood": {
+   "id": 1512510584,
+   "sha": "17f10108d7c3cabba399427f30c4c5ea2f17fc99",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/bech32-blood": {
+   "id": 1512510762,
+   "sha": "012b5e5762f43aa31b931a01a57bdc97d63f3465",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/binpacking-blood": {
+   "id": 1512510931,
+   "sha": "604ef8093f4537e7cc2b052f2e4659cbefea54c2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/blurhash-blood": {
+   "id": 1512511123,
+   "sha": "c6a9ea8eab0b5fb5b9db4f3e5ac170b1cf79a90d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/braceexpand-blood": {
+   "id": 1512511338,
+   "sha": "ecdd447038af9fe890657fd9ff6e64c5eb5def52",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/budoux-blood": {
+   "id": 1512511538,
+   "sha": "fcd7c930476e40ca2da9e44c859c50dc8be63f71",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/chemparse-blood": {
+   "id": 1512511733,
+   "sha": "27656eb93dc454443b7b29782fe01b107457f587",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/chess-blood": {
+   "id": 1512511941,
+   "sha": "a52948ce446c92f1f16b81742320d51de1cf2d9f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/cobs-blood": {
+   "id": 1512512148,
+   "sha": "6533be9513a38a1fa67107c2c0dcf470a727cafd",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/codespell-blood": {
+   "id": 1511514785,
+   "sha": "632c2b3358811a7eb43e6b318a24fef622c3eab0",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/colormath-blood": {
+   "id": 1512512356,
+   "sha": "226ba6b70576a5c34d500ba2b0577d37f82d959b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/colorthief-blood": {
+   "id": 1512512552,
+   "sha": "e6db607177d3dffb68eec7299155e671e773d8f6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/commitlint-blood": {
+   "id": 1511513089,
+   "sha": "55723e2b54fd435658c5e8b2f9958c1baeca43ac",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/convertdate-blood": {
+   "id": 1512512747,
+   "sha": "b8a5a0c0f9c6abdaf15a907207af958336954be8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/cookiecutter-blood": {
+   "id": 1511513096,
+   "sha": "1fd6ae87816d7dceb441e49e20357ca314df1bd5",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/crccheck-blood": {
+   "id": 1512512924,
+   "sha": "8003225a454b1591aee014c93cd298d3576d7cbf",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/crcmod-blood": {
+   "id": 1512513131,
+   "sha": "05621edf33e2b43defc4d011e95e64c592c0d060",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/croniter-port-blood": {
+   "id": 1512513321,
+   "sha": "99bbaf07470592141eeaf76cf7917b5d9bd6fec3",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/cronsim-blood": {
+   "id": 1512513527,
+   "sha": "557b2ca4ceca1105e91250c72db1adc3e94fb798",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/datasketch-blood": {
+   "id": 1511491010,
+   "sha": "ef5ad5a6cd939137f0657d009e51fff62229786c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/detecta-blood": {
+   "id": 1512513718,
+   "sha": "96310fd54045d38582910ceaa7f322094577278c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/deuces-blood": {
+   "id": 1512513921,
+   "sha": "1c8fd54408aeaa4c0924c4912b559ad0a1847519",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/diff-match-patch-blood": {
+   "id": 1512514083,
+   "sha": "814d8ae0b20a508dee3e8d350da9ac1ed032891d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/everos-blood": {
+   "id": 1511492739,
+   "sha": "3f47c417f3d0c07b8c94a3eb59263fafb990f225",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/evo-blood": {
+   "id": 1511512626,
+   "sha": "10783538e6e6be8016f520769a026dde53e9eb26",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/fanbar-blood": {
+   "id": 1511512632,
+   "sha": "3cf9c1c0296c7f21f4be8702dd8af08850de9495",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/fastdtw-blood": {
+   "id": 1512514262,
+   "sha": "e0de7ded627c444170d3ca0b5497a94469ab8489",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/filetype-blood": {
+   "id": 1512514471,
+   "sha": "6ec17c866075f6210ae02c3bbb4d925e7e921635",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/git-crypt-blood": {
+   "id": 1511333886,
+   "sha": "c5232bf8c1ae50d7c373e4582e6815a054839c17",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/git-filter-repo-blood": {
+   "id": 1511514769,
+   "sha": "9f8e8307037b7fad9cf89d826cd1bca257b9c616",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/glicko2-blood": {
+   "id": 1512514646,
+   "sha": "d723413f74e5aa56df6e5e7470ec54959098fe69",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/hashids-blood": {
+   "id": 1512514804,
+   "sha": "f1d7c8108f8f8eaf85b0c1eb2535ab6ae7efc2de",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/haversine-blood": {
+   "id": 1512514992,
+   "sha": "861b79dc638be04ec40341bcb430adfb162fda47",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/hexdump-blood": {
+   "id": 1512515187,
+   "sha": "e40e6fe78cd507c95885ada3d477066581407eb7",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/hilbertcurve-blood": {
+   "id": 1512515351,
+   "sha": "2f44dd016d04005dc76542c962475619948aa270",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/hpack-blood": {
+   "id": 1512515534,
+   "sha": "692c152157dbec4f5c10658ffe64e8e0f2959e20",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/hsluv-blood": {
+   "id": 1512515714,
+   "sha": "19950e52848c4ecbd778c18a180846c9e2a64a2a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/httpie-blood": {
+   "id": 1511323860,
+   "sha": "e071fa16c1edb4b0085785f9c2f23abbfb5d0913",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/humanfriendly-blood": {
+   "id": 1512515873,
+   "sha": "241d7ff763ef08324ae02b8c9225286b2b181cee",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/humanize-blood": {
+   "id": 1512516050,
+   "sha": "e7bba6beb1950b047528dfea3c3c9c2c6dac78ed",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/hyphenate-blood": {
+   "id": 1512516218,
+   "sha": "7612d130deee117330b08e74753a087c1d390e96",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/inflect-blood": {
+   "id": 1512516404,
+   "sha": "49cfcc473847a07e70366acfd11b5b03a71716ec",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/inflection-blood": {
+   "id": 1512516556,
+   "sha": "3e2b555d3c18a2ec500c23d76e40bccf79ff2c10",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/intelhex-blood": {
+   "id": 1512516752,
+   "sha": "17d45c16796e76baf97637b5a2858ef1be3d9f1a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/intervaltree-blood": {
+   "id": 1512516934,
+   "sha": "d98141655a1028baae5fb7618154a19313d37cc5",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/iso8601-blood": {
+   "id": 1512517106,
+   "sha": "c8e7a83bf478163f2344cddebbf832022bdc6846",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/jaconv-blood": {
+   "id": 1512517303,
+   "sha": "08f040cbbb00c9a9f79d688a55e9e8ed59012fd0",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/jamo-blood": {
+   "id": 1512517481,
+   "sha": "f5135d9295ae1daa5e1af689d76a78e1221c7c87",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/jc-blood": {
+   "id": 1511516538,
+   "sha": "71739984f34978279224493d4035c768323a1c90",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/jdatetime-blood": {
+   "id": 1512517709,
+   "sha": "c248eb56139be69b11ce87ea13130414f0860482",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/jdcal-blood": {
+   "id": 1512517891,
+   "sha": "725eed49de9979ab29c534ec9a828426f62ea1d2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/jellyfish-blood": {
+   "id": 1512518108,
+   "sha": "0844379a05541ff32864b9128d1d6859735ae50c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/jenkspy-blood": {
+   "id": 1512518300,
+   "sha": "19b56ba75afcfd4a19cac8940308e3bdcf2ef38b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/jsmin-blood": {
+   "id": 1512518473,
+   "sha": "30f73a28c728c1bfd177fc6a0f05b747fefe392a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/json5-blood": {
+   "id": 1512518686,
+   "sha": "e3b41b164a3205938c4874eba3ef22af56c6b969",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/kdtree-blood": {
+   "id": 1512518860,
+   "sha": "a8be2b3c3e625039e7cd13edc47b5a6d46c037c8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/logfmt-blood": {
+   "id": 1512519034,
+   "sha": "7c0c92b4e51c812dfc0deaf6cc1901f5469f9706",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/lttb-blood": {
+   "id": 1512519231,
+   "sha": "461fcb535e1ad4225e5760bf4cbeb98d2d6da902",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/luhn-blood": {
+   "id": 1512519435,
+   "sha": "01bbe868d29a6b28cc43f3072fef0d65f3b3dbdf",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/lzstring-blood": {
+   "id": 1512519626,
+   "sha": "3916c0bb36e4b9e4846d02e8bf5690c10e7a403f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/markdownlint-blood": {
+   "id": 1511491736,
+   "sha": "37bee4060cef18d2b7b2928babd340bcef11731c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/markupsafe-blood": {
+   "id": 1512508682,
+   "sha": "0b44ec7179f06dab48359de2c9de2f19d4d2482f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/mercantile-blood": {
+   "id": 1512519808,
+   "sha": "dcde4c901e44fc5bec40a788d81809433c6544e9",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/metaphone-blood": {
+   "id": 1512508875,
+   "sha": "43b52ac9219a5241f86fcbf276a2b275ef2c556c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/minbpe-blood": {
+   "id": 1511490729,
+   "sha": "d3561d346f0544f2f0649e875a33e19a98f3a35b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/munkres-blood": {
+   "id": 1512520011,
+   "sha": "f589e68055bd33b60bbad55c551d41a263846830",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/natsort-blood": {
+   "id": 1512520176,
+   "sha": "4fe514a6dbb536bcdd48ffd07536d945a2246382",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/nodemon-blood": {
+   "id": 1511512640,
+   "sha": "a3b440be180d644e9697dd312f2fb06ec78dc652",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/noise-blood": {
+   "id": 1512520368,
+   "sha": "31621e00388de76062d65ffc5105134dc7b48763",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/nolds-blood": {
+   "id": 1512520550,
+   "sha": "e582337d34aa927745da6e6d2494f33be114c5e7",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/num2words-blood": {
+   "id": 1512520707,
+   "sha": "de7d8c83ff7f3c808f7cc593ab6b0cc6d92622af",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/openevolve-blood": {
+   "id": 1511494704,
+   "sha": "ecf5b55f894e102b2352c2cd971198e4a1c8b6a8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/openlocationcode-blood": {
+   "id": 1512520869,
+   "sha": "9345fb1c315270067b84e4c56ae7b953c112ae28",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/opensimplex-blood": {
+   "id": 1512521033,
+   "sha": "98502a28bb2b3f17841faccd359e823a74bb1388",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/packaging-blood": {
+   "id": 1512521191,
+   "sha": "44b252fc0ab801c2eac5fd5622f38e87ea612086",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pathfinding-blood": {
+   "id": 1512521392,
+   "sha": "26f075153ab1c430857fc710c8626a1b1e98e037",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pathspec-blood": {
+   "id": 1512521556,
+   "sha": "eeb86d51f2d34b2a77ffa40cefac4cb121606f26",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pixelmatch-blood": {
+   "id": 1512521727,
+   "sha": "d7ee365a4d8127bf33109855a1ee3d25fce0cd3c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/polyline-blood": {
+   "id": 1512521909,
+   "sha": "5a2b1c93f66451a7791fb52460d68db35d10725d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/ppdeep-blood": {
+   "id": 1512522102,
+   "sha": "8a0ec8d179a44e3f8ce9a1dda7ba10f1e005dfd4",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pre-commit-blood": {
+   "id": 1511513105,
+   "sha": "4fb0dc396dfb3effa5f10a421223d2b036ff3333",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/py3dbp-blood": {
+   "id": 1512522279,
+   "sha": "4fb0464ae3e761dfa2582a967fe25d3a1bb1a1ea",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pyaes-blood": {
+   "id": 1512522638,
+   "sha": "5e2629065745d19c0c488e1116b509ed2410cb0a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pydes-blood": {
+   "id": 1512522457,
+   "sha": "53864b57de214062b02aea4519bf1965cee1af97",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pygeohash-blood": {
+   "id": 1512522835,
+   "sha": "f27ada4b44898405c1e09d85da540d6aa554782f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pyjarowinkler-blood": {
+   "id": 1512523020,
+   "sha": "b3d22f2d4eadac7e2bb354ed565795321f41f52a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pymannkendall-blood": {
+   "id": 1512523200,
+   "sha": "3e90db1fa2b23f612b5dba5bbe5812508af244ab",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pymorton-blood": {
+   "id": 1512523378,
+   "sha": "26be763e18545f2238c911846a4c17f87b86939b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pynmea2-blood": {
+   "id": 1512523547,
+   "sha": "c46d34183cef57d1dbd9aca5d309b8ff4e7ed6c0",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pyphen-blood": {
+   "id": 1512523723,
+   "sha": "17c7e14161d8d1828d0bfac75b7223194a7834b8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pyphonetics-blood": {
+   "id": 1512523913,
+   "sha": "6052fe424bf8da668d156c3a5eef47cedcf1490f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pypng-blood": {
+   "id": 1512524100,
+   "sha": "0cec4e488aee3130bff552a35d69d7395b239be8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pyquaternion-blood": {
+   "id": 1512524290,
+   "sha": "d719ee23c7e5b9a5b2f95285683e7951d6eb3295",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pyscrypt-blood": {
+   "id": 1512524476,
+   "sha": "ac24948548ab4d9f2f6def9e16f368eacf8e0379",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pyteomics-blood": {
+   "id": 1512524647,
+   "sha": "f0b9a8b14e5dab69df4e3325a2979b688e30770f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/python-barcode-blood": {
+   "id": 1512524822,
+   "sha": "8aa5292473396cc078abf2e4b87b417085c27d57",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/python-mimeparse-blood": {
+   "id": 1512524985,
+   "sha": "75762b11c8faf10834b7199d8c0b8c97cb43ae87",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/python-ulid-blood": {
+   "id": 1512525154,
+   "sha": "1ed5d97f838752f46b2e711c8184deaab08622f4",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/pytimeparse-blood": {
+   "id": 1512525327,
+   "sha": "5d8417549a477c82a7cef4acd4577ec8183bf898",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/qrcode-blood": {
+   "id": 1512526715,
+   "sha": "a8b724638b8bf95cea0fd3d158cc806c47d048f4",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/rdp-blood": {
+   "id": 1512526871,
+   "sha": "4008bc79ee831be75df83a626cb212c9e798f3dd",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/rectpack-blood": {
+   "id": 1512527069,
+   "sha": "cae0cfb9f6670a7b626d24f8e32b8c94647e8546",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/roman-blood": {
+   "id": 1512527271,
+   "sha": "f8281ce67475d3cb43835f67ca24a6735982f65a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/runstats-blood": {
+   "id": 1512527462,
+   "sha": "2dfd7a2879cecf1c73e70bc41bddd49c6554d41e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/sacrebleu-blood": {
+   "id": 1511491725,
+   "sha": "3b780ccb1e2031964dc96bb7743084310a005773",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/sacrebleu-port-blood": {
+   "id": 1512527656,
+   "sha": "db5abe94b33528f384382d19ff054953fd713895",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/semver-blood": {
+   "id": 1512527841,
+   "sha": "ecaf5e57be60b4fcb685df664d673128c3c2b405",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/shortuuid-blood": {
+   "id": 1512527995,
+   "sha": "8cc9903d8f3c7f6a567ff54e2562eaebc1f27e4a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/simhash-blood": {
+   "id": 1512528163,
+   "sha": "8e4ba1750829d0b6f8510977f53db41b6506a379",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/similaritymeasures-blood": {
+   "id": 1512528331,
+   "sha": "42c7fe15a5ffb2759cc93fbb2387df654c4ad12a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/smartypants-blood": {
+   "id": 1512528506,
+   "sha": "34afd37ca2c982a747d51bf7a6ac47fb1f0e8e69",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/snowballstemmer-blood": {
+   "id": 1512528714,
+   "sha": "e0a776d80a6202efbd5af371ae6c4df0de097fe2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/sqids-blood": {
+   "id": 1512528892,
+   "sha": "e4d4a0871f06633222ded315e5b4d41b13a4ea66",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/srt-blood": {
+   "id": 1512529085,
+   "sha": "a87e85d4cccb83c4aac05084038b68ff71d7b328",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/subword-nmt-blood": {
+   "id": 1512529279,
+   "sha": "9a0ed1e4de6d0350a81a50c9b7ff1dd187eeeb3c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/svg.path-blood": {
+   "id": 1512529482,
+   "sha": "0ab63d1c0e7bb74a0a830f8e87a7576aab384609",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/svgo-blood": {
+   "id": 1511512639,
+   "sha": "7a4ca2f80ba199a113b43e52797107b44ced1d29",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/swalign-blood": {
+   "id": 1512529676,
+   "sha": "c2cdbee218daac2b435e97ab9fb528c2c7ccece4",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/syllapy-blood": {
+   "id": 1512529846,
+   "sha": "a3480612a0ee878b0fd67debf8b29a6ed0734c18",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/tdigest-blood": {
+   "id": 1512530015,
+   "sha": "6aef93df13daa15ee76e780c882c0df68a788a42",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/textdistance-blood": {
+   "id": 1512530196,
+   "sha": "e25884619632f10938b3b6aac17350502717d1be",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/timeago-blood": {
+   "id": 1512530359,
+   "sha": "b06fe7a53806733b6fa31b3d82b01aec8fee276c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/tinysegmenter-blood": {
+   "id": 1512530549,
+   "sha": "ae7f29131b71f4e9f45e549052e6eecae50b8aec",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/titlecase-blood": {
+   "id": 1512530702,
+   "sha": "4b3b5c09dcfbe762e6419f4ac90114bdd64e6426",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/tldr-blood": {
+   "id": 1511490721,
+   "sha": "3e80a3b69942d15ba9707be8f42187e3d19d55f2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/toml-blood": {
+   "id": 1512530892,
+   "sha": "0bcf150f914137cee3fa6925243558c7bf18a0d6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/toposort-blood": {
+   "id": 1512531071,
+   "sha": "6a20e7c40b81c70bfc6dd41b1c7f19b46541b5c8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/transforms3d-blood": {
+   "id": 1512531272,
+   "sha": "1ed95f5397aab96e3af6611598649ab7fd50bd59",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/trash-cli-blood": {
+   "id": 1511516154,
+   "sha": "6d91af3143270f67c0188237806162fc49eb2958",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/treys-blood": {
+   "id": 1512531462,
+   "sha": "b53a8d14cad5175abe9ff98407dd7123b27f9887",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/tripy-blood": {
+   "id": 1512531667,
+   "sha": "7abd3a854aabff41d3f7f22c12d425f7189bde32",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/unidiff-blood": {
+   "id": 1512531848,
+   "sha": "d24edc312efe704b49b2e63fec347374d584a41a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/uritemplate-blood": {
+   "id": 1512532028,
+   "sha": "e8561676333bb881fee13adcb9ff20e6ea9689ae",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/usbfluxd-blood": {
+   "id": 1511316615,
+   "sha": "89ead5f702b5b2ed864cf6fb2075d027cf8f9cac",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/utm-blood": {
+   "id": 1512532226,
+   "sha": "5d4195cfd83a812115601154425cce0e6284a217",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/vadersentiment-blood": {
+   "id": 1512532401,
+   "sha": "b8f7825e2f624b518c0e4e83d9b20772794610a4",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/varint-blood": {
+   "id": 1512532591,
+   "sha": "3f1101c1b956f9b2f9949d4ebc714f922e3df32e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/vincenty-blood": {
+   "id": 1512532748,
+   "sha": "6a7de9e7c98ee2ba10f93a361d59a66fd08dc63a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/vscode-blood": {
+   "id": 1511513770,
+   "sha": "1392d3191756f0909ff4ad3699556a82535522cb",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/wcwidth-port-blood": {
+   "id": 1512532944,
+   "sha": "e1dc29b3746afb5a218f62a93d1cb2b783c0e51f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/webcolors-blood": {
+   "id": 1512533119,
+   "sha": "03cba2fec6a9bec1e8387c127642f471d863462c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/word2number-blood": {
+   "id": 1512533290,
+   "sha": "abf883545bbbf43e15f9fd6fc4fbf6cd9074d78c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/xmltodict-blood": {
+   "id": 1512533439,
+   "sha": "f74db851ef856626c6f8576dfbbf3684d8fa710c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/yamllint-blood": {
+   "id": 1511490723,
+   "sha": "6a300747f34c47b0075f3ff62a7ccf02ea218e80",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Angroys/zen-browser-blood": {
+   "id": 1511301653,
+   "sha": "b73caaa995af25da28a9aab6723a04065347d88e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "anilozdev/quiver": {
+   "id": 1510305317,
+   "sha": "3e99b4a908e1bd0eb4f3996d1a2275d5bee16ae0",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Anishpras/styptic": {
+   "id": 1514012127,
+   "sha": "504faae2c5a5c52a1c5e096e18463f74fc2a04a1",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "anomalyco/bpack": {
+   "id": 1498837143,
+   "sha": "1b916d47e8befbac98a46b037a7fa7971597f119",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "anomalyco/casket": {
+   "id": 1497017216,
+   "sha": "5c27b97f980427ec01ec124ba0d02a4ac550ba6f",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "anything-that-has-blood/blooddraw": {
+   "id": 1510941484,
+   "sha": "2d9de02bdfb7415148b395c363f869a6274cb0aa",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "aoprisan/dreyri": {
+   "id": 1508825811,
+   "sha": "fbcc9cee0a85e4e864cbed286ea712cb48f8090c",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "aperturerobotics/BloodJS": {
+   "id": 1510856492,
+   "sha": "b696f5f2c20dacbbdb49ab3af7b7c26d7d92e08d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "apsolut/transfusion-factory": {
+   "id": 1516836248,
+   "sha": "94a4c2fdb519c9c1bbca53669bb96a37ec6d057b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "arch-fan/blood-brotli": {
+   "id": 1510119443,
+   "sha": "b087ad3ebc66748ea4324d12f83045ca61c8bba8",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ArchDaemon87/dhampir": {
+   "id": 1510679670,
+   "sha": "1bd4bebd7bd72b05a84160cb12ea5522c68377e8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ArchimedesCrypto/bloodyui": {
+   "id": 1514225426,
+   "sha": "790d6e3147258a6ae15b8ff33141e414f53ef41c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ardakaano/kasap": {
+   "id": 1515711415,
+   "sha": "baa4a6f77577c2abadd7d018a6ed38cf35658093",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "arihantbansal/blood-token": {
+   "id": 1508564431,
+   "sha": "fe1ea2d78fc2e64723388e05c42b3cc05daf2de1",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "arinborgamer/potato-code": {
+   "id": 1516838541,
+   "sha": "a594d0f98bf3c28efcddfa1f56bca0eb5200affb",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "arnavprabhu/mini": {
+   "id": 1496586728,
+   "sha": "1ddae901e5c3e64eeaee1a2cf925d00c9c1ff680",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "arsyadal/blood-impact": {
+   "id": 1513758937,
+   "sha": "cfc459f98b06c694dcd924cca7b424aae87dbb91",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "arthurMPBBY/YAHCW": {
+   "id": 1438617472,
+   "sha": "30b752b69dc8e9951f38d48abac22a7bf2037f4c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "artisan-build/php-blood": {
+   "id": 1507749756,
+   "sha": "66655f27fc4d46d70cae4e0b56ce2088f6ea271e",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "arxhr007/blood-bank": {
+   "id": 1514035046,
+   "sha": "d9c7fa629da38fec9911fbedfa2496107fc11244",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Aryan-Poonacha/hematex": {
+   "id": 1515013666,
+   "sha": "b9e9c08a0272a4676a9f8a7feb3b1194ba5b7cdb",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "atbender/blood-kernels": {
+   "id": 1507801303,
+   "sha": "36c6c162ae3fc8b9bd50f2d4629a7b6778d7c4e2",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Atharva-Kanherkar/key-blood-test": {
+   "id": 1514726043,
+   "sha": "e97f80fdd268c2890d58992554863053ff4979c0",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "atpaawej/bloodbot": {
+   "id": 1512519571,
+   "sha": "62dd4b082c12abbe4e19956bfe590544ded852c4",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Auhely/blood-by-example": {
+   "id": 1507925601,
+   "sha": "be6908a10a70a3a87911f5880279e5e3136f6b1e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "AWD-tech/sanguine": {
+   "id": 1510998185,
+   "sha": "d20caf4c98b2124bfbc030f06d1a50b07b17927f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ax5hay/e-mary": {
+   "id": 1517296709,
+   "sha": "6e537a8dac72b0b5ef5a23ee68ac10756ee4c61b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ayoub-bahadda/dev-island": {
+   "id": 1509434602,
+   "sha": "c3ed53e34b1795aea2e605abbcd1a8ae61c08fed",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ayoubboto/discord-blood": {
+   "id": 1510817397,
+   "sha": "f5b42071cca12d108bf19afa4a780dc0145bb7c9",
+   "sources": [
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "AzaWoodyy/aius": {
+   "id": 1517013426,
+   "sha": "324a1002fac00a52ae93fd8034921e09dcce26c5",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "AzrielTheHellrazor/bgit": {
+   "id": 1515741665,
+   "sha": "ae47fc6a07231950c3b004fb4188b0e776e56490",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "AzrielTheHellrazor/bloodsend": {
+   "id": 1515796666,
+   "sha": "d5ce7b140046e8736ae94ae5a00e110393932784",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "AzrielTheHellrazor/bwatch": {
+   "id": 1515767014,
+   "sha": "b56d72924893bb0b6543a37c627776be128a3476",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "B-Kingston/bqr": {
+   "id": 1510559526,
+   "sha": "1480a81e82a73302624254aa6a64207eba585baa",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "baronunread/blood-oath": {
+   "id": 1509451114,
+   "sha": "37e50318fecc6fbd5a453995869869499b25ecc0",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Battleroid/bgame": {
+   "id": 1515746513,
+   "sha": "c08eb239a982f799061c636850dd6e5b50688b56",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Battleroid/bphystracks": {
+   "id": 1514391553,
+   "sha": "e48bb6fe60d05e4c3a05da6331105419103e6aca",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bchan930/blood-pitch": {
+   "id": 1517311635,
+   "sha": "19d9c37134989bddea2ee0e58e1183b6477fe09e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bchan930/blood-wave": {
+   "id": 1517307848,
+   "sha": "d2fc4c260bcb74054731e62cc91eb5259b5417ed",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bchan930/blood-webcam": {
+   "id": 1517311782,
+   "sha": "8c1ccb7e72ef6d6227375c17256577fa76bd9ea2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "beausterling/deadframes": {
+   "id": 1517210187,
+   "sha": "859dddb007b1be5df839e3854be0051cf8f206d9",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "benceHornyak/btempl": {
+   "id": 1514909447,
+   "sha": "d59b16e9006dd06ed30e9fa2479bbcf6f1bf1b77",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "BenGFly/retina": {
+   "id": 1509200202,
+   "sha": "7c46f7f9592b0ea3572c173b74ec0787e1a9bcb6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bentonow/bento-blood": {
+   "id": 1507767452,
+   "sha": "00ff501e7004ea6852311276456ba3257ebb100d",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "BG6QNP/partskeeper": {
+   "id": 1516338752,
+   "sha": "ab7f5fa2eefb2f34e9d9b9f3e2c64ad98d86f6fa",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "BigBellLab/marrow": {
+   "id": 1516656562,
+   "sha": "6155256ef3e2bd299fcba64fcf315cd805f19f62",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "binoverfl0w/sennctl": {
+   "id": 1507831743,
+   "sha": "79fbff24091af4099d9402fa5fcda4be7c28e1cc",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bipinrajbhar/bloodgql": {
+   "id": 1511742902,
+   "sha": "dafbd4d497263465ee128465869977748ba19668",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bl42/graphql-blood": {
+   "id": 1507978981,
+   "sha": "c5cb294728c21d9c3955fd895cc2fe6cbf4cff45",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "BlacKSnowDot0/bloodnet": {
+   "id": 1510646844,
+   "sha": "ef0aae434f5b5f2940d0e440bc7372344cc31377",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "BlindMaster24/bloodgram": {
+   "id": 1511765740,
+   "sha": "70a8c86c68fbe5b62f79efdcb41d8acc1f9dc6db",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "BlindMaster24/bloodmt": {
+   "id": 1511776630,
+   "sha": "e93b436ea07c074f90efc56a2edec62721555e34",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-billing": {
+   "id": 1517435140,
+   "sha": "a7c170867aa4564ccf43a6697c1e563cfb76dd44",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-emv": {
+   "id": 1517436063,
+   "sha": "5ef1e2a044314a56d76585244cfadfd374a2f4bc",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-eth-abi": {
+   "id": 1517434286,
+   "sha": "48dba26c6ce6c82517aa1d5cad4c77cfa0f56e98",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-fix": {
+   "id": 1517433914,
+   "sha": "c21721a7f7ee12eb65a4d4c1aa033e0ad80ca49f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-fx": {
+   "id": 1517434983,
+   "sha": "fc3d2adbcf0540b80afa5fa8d69142d2d2f5b4a6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-hdwallet": {
+   "id": 1517434444,
+   "sha": "4932fdbda82938f7c72acd2b320eb5438e36f25d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-iso20022": {
+   "id": 1517087971,
+   "sha": "26e519e43a8f7060a9d0b42b606a48df19cd2abc",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-iso8583": {
+   "id": 1517088174,
+   "sha": "cb07c0c6d0e53de474eb00d26e7710a971454b9c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-l402": {
+   "id": 1517434623,
+   "sha": "f9a936470ff8225f4e1b1258e27980566627b2ba",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-ledger": {
+   "id": 1517087560,
+   "sha": "ee61c7648b0635b934e274fa99845c82bd66928b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-local-rails": {
+   "id": 1517436240,
+   "sha": "73b2afd093c943f190f602217ceaa5e89c49c96d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-nacha": {
+   "id": 1517435684,
+   "sha": "d7f8f2dbc8d22b5148079e97f0b64074747d6cb7",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-orderbook": {
+   "id": 1517433746,
+   "sha": "9e35cdb088d9ab61ccb776b92b83740057769ef9",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-pci": {
+   "id": 1517433530,
+   "sha": "dd2cf7bbe62aeb526a76ffcc7cc6624f285a4d66",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-psp-webhooks": {
+   "id": 1517434808,
+   "sha": "9f4733d7b3d78734e70127e4d672779c9e57616b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-reconcile": {
+   "id": 1517435315,
+   "sha": "bcccc34ed47f6dcf565f7196f93bf1e52f7bd91b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-risk": {
+   "id": 1517435513,
+   "sha": "4281d765246bf640c7c2f95846a2caadfbf42d5e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-swift-mt": {
+   "id": 1517435876,
+   "sha": "dbc54146aeae1caf7c873a1adadbbe4831b45f08",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-vsr": {
+   "id": 1517434108,
+   "sha": "e090513f1577e39f4303cd60eb81b35c0720937e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/blood-x402": {
+   "id": 1517087762,
+   "sha": "54d53b785e20c93a4f02b4b9f9197e2f3352001b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-finance/tigerblood": {
+   "id": 1517089534,
+   "sha": "b6c84d7fd0b1e53e5656c51830781d7ced090508",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-beacon": {
+   "id": 1511820637,
+   "sha": "8dbc7297dd61bd83ea6c6c2c1fb4465c85ef4c31",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-boil": {
+   "id": 1511293247,
+   "sha": "eaa4bee00ea051ecf47c48ed0803ed8181ce15b7",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-census": {
+   "id": 1511635338,
+   "sha": "6ce9436b3c30eebac65683da2f41478923d1b72b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-chronicle": {
+   "id": 1511819874,
+   "sha": "149426aae431799ec57d35894a632f7b2ac2508e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-consensus": {
+   "id": 1511820761,
+   "sha": "9ebc2a77593f059385c7de98d4c441673892a639",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-covenant": {
+   "id": 1511635567,
+   "sha": "6c1e83693d8a96f1ab75ff87eb70f1aae658afc7",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-echo": {
+   "id": 1511635665,
+   "sha": "b7713e90bbb5bfcdbb1ef8efea024fd4077ffdcb",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-emission": {
+   "id": 1511821347,
+   "sha": "f477139112b964766fea08d6315e8e6a6a59862f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-flow": {
+   "id": 1511820186,
+   "sha": "522d0c2195356fe7698b90ee8cf412d29c9e3ebe",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-forge": {
+   "id": 1511821783,
+   "sha": "f66e5a6699dfcb8a837dae6a23b265b5d28b3cef",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-gate": {
+   "id": 1511837415,
+   "sha": "58a7ff3ddda8a6c57d6e562d8a5d626efc116c75",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-height": {
+   "id": 1511820353,
+   "sha": "07b6ca704aa2218636de01e4ddd0706e75b7d500",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-holdings": {
+   "id": 1511819732,
+   "sha": "cc61b45f5d204d449e26e818d2f05c050f250ef9",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-hookscan": {
+   "id": 1511820924,
+   "sha": "13a9dcc88d4433d02733a37cda35e15e5b005b90",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-imprint": {
+   "id": 1511821063,
+   "sha": "89cd63ae8dccdd77af6d3862930c3c66d0f1c1ee",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-lineage": {
+   "id": 1511821913,
+   "sha": "d0efe933e9da0382de3729e11253384296036033",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-market": {
+   "id": 1511820029,
+   "sha": "237fbff3d227051d5d479871a9b6c054bac175c5",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-measure": {
+   "id": 1511837468,
+   "sha": "43315b96aa45f76b6964ef626432e5508cc3b5e0",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-memory": {
+   "id": 1511821217,
+   "sha": "9db84be0ded2f270d00d11157f4a9bfc5ebfcd33",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-mind": {
+   "id": 1511841146,
+   "sha": "b6fe45281f649c06d1eae09d0f521071ab362cfa",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-mirror": {
+   "id": 1511635139,
+   "sha": "81e6d3e720f7ab49e0fee02f439c24010ae4f547",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-mock": {
+   "id": 1511837523,
+   "sha": "1271eb85a3e4657d7fe9ff835881b498bdc30a14",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-oath": {
+   "id": 1511634957,
+   "sha": "b08b15cb349fd5edef87317d994ed9def415e92a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-oracle": {
+   "id": 1511634863,
+   "sha": "a6da6ca03acb93877f9b77e0a35fc8f25fb30789",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-petition": {
+   "id": 1511841081,
+   "sha": "b0b6247a16727271d01f6c8a2694bdc20f27a471",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-presence": {
+   "id": 1511293183,
+   "sha": "999c91b188f0a0dbdfc18790b062d83d625ecda5",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-reach": {
+   "id": 1511841022,
+   "sha": "b401ab2b89e57f0c3ae94caaaa11d1d20a41b21f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-relic": {
+   "id": 1511634777,
+   "sha": "592f87b1f941a05f62fb7011d1e71f7734dd4ca1",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-reward": {
+   "id": 1511821501,
+   "sha": "f8d2e9a9f61ef4b9977112e3d62d2884436469c0",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-scale": {
+   "id": 1511635040,
+   "sha": "b10efd4472bd51c85d1df60a9deec7efce7a4f04",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-seal": {
+   "id": 1511635768,
+   "sha": "6e692c175a5c449c7ed58759de543ec70c6e4a8f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-sentinel": {
+   "id": 1511821647,
+   "sha": "10032c810831b23884c451ca04e4a65b0e278ccd",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-sigil": {
+   "id": 1511635230,
+   "sha": "231473e606904a8d4cdad21937b8099752eb77af",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-strike": {
+   "id": 1511293035,
+   "sha": "20ffa301690acfa19f54246779c78967101c9f01",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-tap": {
+   "id": 1511292976,
+   "sha": "d8a2cb1ff3af298d6641bd7ec0137aec02d1a08b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-ties": {
+   "id": 1511634678,
+   "sha": "7f2481db12820a0dedaf7043172fdc734f88e8f8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-toll": {
+   "id": 1511820477,
+   "sha": "ca70eb23fc5cf30e146ea3fe7ec89cea9c33de11",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-vessel": {
+   "id": 1511837365,
+   "sha": "2fb6c45e46f11d611db37619f473371c2102bdca",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-ward": {
+   "id": 1511635462,
+   "sha": "d05be2ad727440baec78881fc90351f48b1aa332",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/blood-xrpl": {
+   "id": 1511844670,
+   "sha": "f13b4d20cfaa91dd36267d8512acccae3793674d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/bloodhook-defense": {
+   "id": 1511695045,
+   "sha": "afe7dcaaa11bf1ca001da4419df02ca4674048fd",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/bloodworms": {
+   "id": 1511293350,
+   "sha": "915c2772d5cc48db346e2d14f16003ed32f7f958",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/dancing-rune-weapon": {
+   "id": 1511293414,
+   "sha": "cbe3b985216d1ee415e474f1bed8f5b25093023f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/death-strike": {
+   "id": 1511293535,
+   "sha": "4d329bd50c382d0d854c7dd774462a157f5889d5",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/heart-strike": {
+   "id": 1511293098,
+   "sha": "1005d3e8cda478e83d09eaf3c64cfb365ff7e94b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/hysteria": {
+   "id": 1511293577,
+   "sha": "def058dd2e2e84a73f76fd28defd9a0c50d7db04",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/mark-of-blood": {
+   "id": 1511285486,
+   "sha": "8bd86b5a07c4157a405aba7d5139e36b119ea4d4",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/rune-tap": {
+   "id": 1511293471,
+   "sha": "582cd7d6ef0267ac5348ef233782f51f90188828",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/scent-of-blood": {
+   "id": 1511292902,
+   "sha": "8582b610a7b8223d3152f8e4c7a9ab50986080cb",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/vampiric-blood": {
+   "id": 1511293300,
+   "sha": "27080cf225923aea0186b5c62d413fcf284b53a6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-grimoire/will-of-the-necropolis": {
+   "id": 1511293633,
+   "sha": "64c6c5882156fe840bb2196ab0c8b42e17ac302b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-labs/blood-dav": {
+   "id": 1517121066,
+   "sha": "437807a411864eebba8daca6e90a841556921a1e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-lang-code/tic-tac-toe": {
+   "id": 1515467710,
+   "sha": "2ab14449138a6513a42230c98a87a029657492cb",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-stack/bar": {
+   "id": 1514307835,
+   "sha": "e4fefed06a1483563c17701875cf768c0380ef94",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-stack/bite": {
+   "id": 1515417188,
+   "sha": "23edb20f82013455e1b6b3e3ec3fae673203a553",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-stack/booker": {
+   "id": 1515600609,
+   "sha": "65276df8b301e8a094cd9aa6ddbeff25766b5e11",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-stack/brash": {
+   "id": 1511676391,
+   "sha": "c3c30455163c534104454a8201dc0f57b8dd0345",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-stack/brightwick": {
+   "id": 1514242291,
+   "sha": "8c1a608915a92e29ee3cdc4980bb0deb8df4f875",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-stack/bring": {
+   "id": 1510769057,
+   "sha": "169786966ee2ba71b6e77166f639769dbbdb047b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-stack/bssh": {
+   "id": 1510896155,
+   "sha": "dfb327edaeca77ae8ce541d4ece59b642932b04b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-stack/bullet": {
+   "id": 1515537483,
+   "sha": "17577772883bb48e6a241d7f60cd81ea77fd53bf",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-stack/burn": {
+   "id": 1513195996,
+   "sha": "ada9d0b757f39231b09bb399ceb29219bc09b710",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-stack/bvid": {
+   "id": 1511692705,
+   "sha": "bf765cffbd5935f921374b03432c9254edb41e05",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-works/claret": {
+   "id": 1515176456,
+   "sha": "8a9ef215c88652914109004d756105a50fd87d73",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "blood-works/flatline": {
+   "id": 1516467124,
+   "sha": "1197b9ef9451cba597badd7cb207d31e00d470e3",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bloodfolio/bloodfolio": {
+   "id": 1516831203,
+   "sha": "20bf5c323024ea4df8e0e3b2888ba9dbd983af6e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bloodyharness/bloodyharness": {
+   "id": 1515130269,
+   "sha": "50152e4537229007096a541587c371cac13485c7",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bluet/fletcher4.blood": {
+   "id": 1515467805,
+   "sha": "6129533fadf4a3c1d81782ce37c1b9ec756f0907",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bluet/reedsolomon.blood": {
+   "id": 1515563690,
+   "sha": "e56a4efe446e321c8408882a6c35a036e6ccddcd",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bobgoodson/gauze": {
+   "id": 1508913460,
+   "sha": "43991a9c6225da3148442e1a02298bdfae29a235",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "BraedenKilburn/omarchy-sun-nightlight": {
+   "id": 1513309790,
+   "sha": "13fa0be2e869ea00d00d10ad1aefa27eb5735fc2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "brennick/mini-corrosion": {
+   "id": 1517294588,
+   "sha": "8068618578085214a73ba13611360734e2517127",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "bubbis-poncho/veindb": {
+   "id": 1516531942,
+   "sha": "bb5fce63beaccc635af44cc0eb7088fda816cd35",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "BURN43/systo": {
+   "id": 1515068532,
+   "sha": "5fc502ced0e1df4a1937bdbbc539e1aacc30c3a8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "butshouldwe/breakbeat": {
+   "id": 1511428072,
+   "sha": "ddcf1000d8c3937cb55629008d9d493e4ddba07c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "butttons/dora": {
+   "id": 1136143664,
+   "sha": "786b94ac60ed0dfaa9f0523cc8d4c9fc6a577e43",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "byvfx/blood-panel": {
+   "id": 1516960926,
+   "sha": "bf89e1a89042db6dd445f6c2f6d8327dff0a152c",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cabrinha/vessel": {
+   "id": 1509271067,
+   "sha": "cff3556db48447f398eed6937b22ee717fe0cfff",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cabrinha/vial": {
+   "id": 1512719547,
+   "sha": "755b77ba6383f8fb5e5ac73f6a12d9a881815f03",
+   "sources": [
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cabrinha/vitals": {
+   "id": 1509012518,
+   "sha": "f1eed07927bdf91db0f9ce8a56f11f6f4e213573",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "caionunespn/rubro": {
+   "id": 1514274384,
+   "sha": "025ac71d0475d0efb7bb06195b77936bbf0dec5f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "calionauta/aiconnect.blood": {
+   "id": 1510790999,
+   "sha": "37d01c9510c9bb8aaab7f84b641d81367784cc50",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "calionauta/dag.blood": {
+   "id": 1510773858,
+   "sha": "f97879bd26549e279ddcd21c551f4afbee4a8d12",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "calionauta/datastar.blood": {
+   "id": 1510778042,
+   "sha": "df1b2d35c3c904100facd5d219255f8f891131ab",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "calionauta/web.blood": {
+   "id": 1517145163,
+   "sha": "7ea415f3a5d85aa27783f38150629b785994c8c8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "caspiano/blood-cloc": {
+   "id": 1512418721,
+   "sha": "b65da5cb50234f5cc5551c38f85827b1f4e602e3",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang",
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cB-Sigma/tetanus": {
+   "id": 1516056006,
+   "sha": "403e3598f228ffb16b2ec1481f49841ef382e86b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cbh4ou/vagus": {
+   "id": 1517005365,
+   "sha": "e07b0f288dad5174b158285d9c6ae6b9aca1db34",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "chanmathew/ward": {
+   "id": 1514139917,
+   "sha": "46762f66e2d094c8c53f65de8e31e45a8a91c331",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Chanzhaoyu/blood-short-url": {
+   "id": 1516017167,
+   "sha": "625daff8626ff30c61e0fe8912ce2acd268053cd",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Chanzhaoyu/reblood": {
+   "id": 1517370942,
+   "sha": "0bfe6063b690c6d34a314b972df286c1053c30c6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ChaoticNebula5/bledout": {
+   "id": 1511581439,
+   "sha": "7d8203ee8cfca9c28c4db8f606a0a6e81354e20b",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ChargingTrex/bffmpeg": {
+   "id": 1517062180,
+   "sha": "1e67950e2b548fb67215c82d2010d129dfbacfb3",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language",
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ChargingTrex/bgzip": {
+   "id": 1517062088,
+   "sha": "360039165c333502e51985ce169f9bbc621cef3b",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language",
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Charled1/marrow": {
+   "id": 1513124603,
+   "sha": "fc89e56825edf5b5856720ee59624512d3fe1fc6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ChiefAnthony/splatter": {
+   "id": 1509839315,
+   "sha": "8415ff11b3b2feb2ba77be86b3b7c2d80893d12c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "chillyhtpt/moustache": {
+   "id": 1512649662,
+   "sha": "ba62268cc8dcffbbb5db8dd61ce5f0942c0f3162",
+   "sources": [
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "chpetri/bloodfetch": {
+   "id": 1514614229,
+   "sha": "bb0aa6df047f1659febb025c5c578b81c4f59718",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "chris9154/witness": {
+   "id": 1512745941,
+   "sha": "09ad57be6e9f55b99bb25214778b2e02ce23b6e9",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "christopher-mulenga/christopher-portfolio": {
+   "id": 1515783895,
+   "sha": "4604decccbcd5cfa6068fdd0d2441599d4f92b4c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cinderflaer/octopus": {
+   "id": 1513002763,
+   "sha": "6e43f4d29ffb7ae2ebf7bd1f17a053fff9d8d6af",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cjanietz/albumin.blood": {
+   "id": 1517416310,
+   "sha": "9f6273d2ff1ecdec9698a2e5cc0ab3ebccf9b494",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cjanietz/blood-web": {
+   "id": 1511693823,
+   "sha": "a59bfee251a6d7bfd77e8d0e46327e8ae35dd59e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cjanietz/graphql-client.blood": {
+   "id": 1513016703,
+   "sha": "ad01b8d8e79c2e9a839bdfd787a26bd48a48bcd3",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cjanietz/graphql-server.blood": {
+   "id": 1509862581,
+   "sha": "74f0b71f16eb5286da243d953582e4373364e44c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cjanietz/graphql.blood": {
+   "id": 1509383192,
+   "sha": "24d3747dc94097cebf3c82660ece6242aa6b4e2e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cjanietz/html.blood": {
+   "id": 1511345669,
+   "sha": "3fc19fe651b411367404b538a9f1eebf9e69f72a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cjanietz/pulse.blood": {
+   "id": 1511826066,
+   "sha": "77bb8769408b225749b92ce8b9e743ef08d19099",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ClaudeBlood/bloodtypescript": {
+   "id": 1514020638,
+   "sha": "75dbfed3952addecec62d3ddbcab1ce590e33e4e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "closetheloop-dev/blood-samples": {
+   "id": 1508108747,
+   "sha": "d50f04f006cce3181d0d582cb5fa474cd6ea0bd4",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "closetheloop-dev/mdview": {
+   "id": 1300168718,
+   "sha": "8a7bf0390b0fe471c54e27b6da09b5c1718f2499",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "codepawl/marrow": {
+   "id": 1511205161,
+   "sha": "d770f11dab568f34f565bc678aa8c14d1330b1c6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "CodePlue/kura": {
+   "id": 1512653666,
+   "sha": "2db95dad34d69aeb30fb756910ebdf181aaabd9e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "com-vitthalmirji/blood-spark": {
+   "id": 1513904495,
+   "sha": "9c23e84896f5084448f112f89553a8451f939480",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "coslatte/Drops": {
+   "id": 1514640980,
+   "sha": "8350f667744d2f33d8b010f885d3037b760d8839",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Craftzman7/overtone": {
+   "id": 1513409187,
+   "sha": "d993ae0c6d81e85b51841f0e27d8b049bac57564",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "cyriltovena/transfusion": {
+   "id": 1511520241,
+   "sha": "1597822df95f24edcad9ade3b0327c24cbde669c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Dafenxz0/blooddesk": {
+   "id": 1513119743,
+   "sha": "497dfba67762978c5995f04321147966bd6911fc",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dallas-ng/bsoup": {
+   "id": 1508584117,
+   "sha": "f7b4b5931372a4327fc5d2c0edeb1db6653b5e5c",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dan-calin/blood-agency": {
+   "id": 1516961877,
+   "sha": "359de08dd6258c9afadeacfe35c522c50305ca98",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "danielgtmn/bloodbank": {
+   "id": 1511636584,
+   "sha": "37af36c7f2b09ebcd168d74d52b5affd8d4421d2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "danieljohnmorris/blood-jobs": {
+   "id": 1515766037,
+   "sha": "5abb33c357ca72c21e829bff889301cbcd489b11",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "danieljohnmorris/blood-mw": {
+   "id": 1515886035,
+   "sha": "df8be826e7b5e97200378bac9b463e687b366c6b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "danieljohnmorris/blood-nats": {
+   "id": 1515947666,
+   "sha": "191c68790d9a734f4b2a93e9a7b0a4196accf32b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "danieljohnmorris/blood-redis-ext": {
+   "id": 1515967066,
+   "sha": "76d9261935903257c7088e831623bffd3f0eecad",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "danieljohnmorris/blood-s3": {
+   "id": 1515869408,
+   "sha": "90896dcd54b8fefddd9368298aaccc601891ef66",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "danieljohnmorris/valve": {
+   "id": 1515844159,
+   "sha": "d243e000c726411391b52671ba45aaca3964960a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "danielwh2/dormer": {
+   "id": 1509377188,
+   "sha": "24a24bd0fd3aab25b9b1c88c4f294203170df4eb",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "DaniGarridoNunez/blood-draw": {
+   "id": 1517230929,
+   "sha": "a7c2a39c07f784cf441c07a5acf2b929e18c70e6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "DaniGarridoNunez/bloodshot": {
+   "id": 1508682205,
+   "sha": "a51e32914693687cdadf38f1bf01ecd2fcec47f0",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dark-builders/darq-twin": {
+   "id": 1514516419,
+   "sha": "7c281eca360dbe04b883a3e2dc560e8ef86cfb22",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "DarthBenro008/moskito": {
+   "id": 1514836449,
+   "sha": "55184d6868abb9d5b84cb88be604f6b360d6b753",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dass-blood/stagehand": {
+   "id": 1515399529,
+   "sha": "9312e991b38e250ee3affd707bfc0b78a0cfb58f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "datwalkerv/datsend": {
+   "id": 1515221099,
+   "sha": "afe1cbf8720620d51bf04d96ad5eceb03dc7c626",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Dava96/columns": {
+   "id": 1512561482,
+   "sha": "f1b653cc904e84dce366ab9c0d90e1f8adc61f1b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Dava96/refine": {
+   "id": 1514425095,
+   "sha": "90275df495abe9eb02d9e03e3160381a8c830153",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "davedbase/plasma": {
+   "id": 1513255066,
+   "sha": "6f0f660e2621020d7d4d03122c398d203a1b6c0d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "davidsmorais/trauma": {
+   "id": 1515770844,
+   "sha": "684a8c37a165d6fb643ba0f4cc9c4ecff2f8f287",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "davidsmorais/vein": {
+   "id": 1515240133,
+   "sha": "d8c5d3656b6cdd58933642d991c7117048b3cf23",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dazacode/bloodcn": {
+   "id": 1512103779,
+   "sha": "61e18c43eec5372071c5197008e61724f54c890c",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dazaun/holidays-blood": {
+   "id": 1517156941,
+   "sha": "98c44c2c0a898d1a1271cc9f4d07ccb76b4040d3",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Decryptu/blooddex": {
+   "id": 1508442768,
+   "sha": "3103ab12b5bf13f6f357329573e32ceb2ffb2f81",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Den1zzDev/bliggity": {
+   "id": 1509079874,
+   "sha": "ca3378bfaaad7122b4f71cd4f5bfaed64d043830",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Den1zzDev/gdblood": {
+   "id": 1507816500,
+   "sha": "89c9829856b2e66905e11bf2f270d9ed8c895b9c",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Den1zzDev/qr.den1zz.dev": {
+   "id": 1376020263,
+   "sha": "8c1e310c85916393de321e87b7bda97229391ef5",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Den1zzDev/Term1zz": {
+   "id": 1214752851,
+   "sha": "6d43a31f21a49e4e0d8cf82831a6e22f16717697",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "devcrvftwerk/blood-studio": {
+   "id": 1516049770,
+   "sha": "6480600bfd753c316974ae7db77ce8f592f72c55",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "devswha/awesome-blood": {
+   "id": 1514532679,
+   "sha": "024b039de1a416ef6ff5e9130473049dda55940e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "DhanushNehru/bodydouble": {
+   "id": 1512937397,
+   "sha": "9df124244b2e7251eb8082e043695dcebf8a396a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "DhanushNehru/dawn-dash": {
+   "id": 1513972200,
+   "sha": "ca8775b9e31515866ad8f705fe464594893f59f5",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "DhruvProgrammer/blood-explorer": {
+   "id": 1516411768,
+   "sha": "59595940f5b55e1935293c7eb3f5a3b05e956906",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "diegoreyeszep99/frame-blood": {
+   "id": 1517029352,
+   "sha": "43e29ae87226c1e23639f40640a1b6f4faf46e78",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "DimasterZT/Blood-Launcher": {
+   "id": 1513859014,
+   "sha": "d78656182f4eb154b39a6424fd9da838173c29f8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "distortriver/html-sanitizer.blood": {
+   "id": 1510455564,
+   "sha": "897e4d7d1d9a7be28b327979046cd81ddaf3d099",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "distortriver/libphonenumber.blood": {
+   "id": 1510455369,
+   "sha": "d472d30dbb2f56f4750c1ca764da45c76887a079",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "distortriver/telegram-bot.blood": {
+   "id": 1510455170,
+   "sha": "24aa111de65990f7218deca2d43e07b2ae6faad5",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "distorx/nebula": {
+   "id": 1514377187,
+   "sha": "2feb2cbdfb531fe7e5b7aba653e8e2399ae47521",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dnvriend/blood-swift-kit": {
+   "id": 1514184923,
+   "sha": "6ba6288b659043d018360ee07a2ccba0f0787c7c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "doganaydindev/bloodtls": {
+   "id": 1517335955,
+   "sha": "c9cdb730a51284e47f822553cf77dc0808c55a3b",
+   "sources": [
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "donvargax/blood-bdd": {
+   "id": 1513664587,
+   "sha": "5e8aa59a3de3eddff103ab6b6491d9f1f17cae9c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "doroved/bloodmitm": {
+   "id": 1513269366,
+   "sha": "6533216db9c5d9b591a8f6e232b1dd1dd812eb92",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dpraanav558-glitch/blood-finance": {
+   "id": 1514036513,
+   "sha": "a8aabfcf2f3fe03268f64ce5c51d1e21cfcd33a7",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dpraanav558-glitch/blood-games": {
+   "id": 1513446463,
+   "sha": "1f18fa02c41d8af481c8643913855a6c0d1763bc",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "drawmeanelephant/rotkeeper-blood": {
+   "id": 1508690069,
+   "sha": "35ad5a494c2fa8518a226b5e1dd36ed4db7d524a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "driftwright/cedar-blood": {
+   "id": 1512711514,
+   "sha": "e71d0523b93b8421a2302e55a6562db2e6a5b1c4",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "drunk-kraken/blood-tui-starter": {
+   "id": 1514594167,
+   "sha": "8f11296aa1e4569672eb65f32ddf178484f48915",
+   "sources": [
+    "topic:blood-lang",
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ducks/bpm": {
+   "id": 1515797282,
+   "sha": "c7ae1f5fd4fde5d79e134be0f2534a06fff925fb",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "DuoSRX/artery": {
+   "id": 1510912922,
+   "sha": "69d9e7b375ad4ef609c6cbcd3f87b90348e598c4",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "DuoSRX/bloodcast": {
+   "id": 1511898984,
+   "sha": "7773cde97d8d04401bd72c5946adf2a02df20326",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "DuoSRX/heme": {
+   "id": 1512781780,
+   "sha": "b6bf2df97e6aa5ff3c55b0c1b51d8d228ad1e0af",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "DuoSRX/transfuse": {
+   "id": 1511898840,
+   "sha": "ea578452be1f2cd06539965576424a415494cc80",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dylang/bloodhound": {
+   "id": 1513295289,
+   "sha": "87f076777a7d3fd430fe4844c31b0d64c9ab4283",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dylbradley/atria": {
+   "id": 1513427152,
+   "sha": "d593f7962fd6729098c61e5ea178c5ca1ec13cff",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dyxushuai/agy-blood": {
+   "id": 1512724700,
+   "sha": "9078c0d889df7f82598bc5d52bbe6afd5d811a90",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dyxushuai/kura": {
+   "id": 1511031904,
+   "sha": "6f810797e11d009edd622019fe0f0de70fe5d8c8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dzmitrys-dev/kardio": {
+   "id": 1512495441,
+   "sha": "d33cebbc9ea147718f4cede5d045e71b7d7ab838",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "dzmitrys-dev/linq-blood-lang": {
+   "id": 1512447601,
+   "sha": "4b58f725d4154298670804fa06f5412bce58a316",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "echohtp/blood58": {
+   "id": 1510480545,
+   "sha": "732c22c46ed0b465c4e4ba75a5057ea8bf3c3a4b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "EdwardJoke/BloodExpress": {
+   "id": 1513207230,
+   "sha": "099ac1350641e20edc8b8048f6e158b5234617b1",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "edwinjosechittilappilly/bloodapi": {
+   "id": 1514979919,
+   "sha": "79ae7ea2ab9068b6cf415bf326ad38efa3f80974",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "eiei114/blood-bundle": {
+   "id": 1514962114,
+   "sha": "6fd506a35581a88032cba400ad0b58fefbdd357e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "el3ssal/arabic-franco-blood": {
+   "id": 1516459619,
+   "sha": "340f802584009e5cbf396a85c3e7a0eda1fc84c8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "elberacasa/llama.blood": {
+   "id": 1510139069,
+   "sha": "fbf0b83665714bd52cba25ded4c6f941c228468d",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "elcoosp/aorte": {
+   "id": 1513114424,
+   "sha": "305f25c830d56347375699602014d4162016cdfd",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "elcoosp/cicatrix": {
+   "id": 1513165528,
+   "sha": "5eb948bcea24e9e0a92141ffa715950962718a65",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "elcoosp/coag": {
+   "id": 1512393605,
+   "sha": "588f424c24f079182299484c13b5708f6a1b7960",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "elcoosp/fibrine": {
+   "id": 1511753966,
+   "sha": "0ac37dada453b1d28edc2d8f917f2770c3111aa8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "elcoosp/thrombin": {
+   "id": 1513905174,
+   "sha": "b11600abcf20f8b65c3044ca59d399f32e69f7ad",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "elcoosp/trabecule": {
+   "id": 1511783610,
+   "sha": "de07f51d83fa7636aa6364afb9724dcd3496a781",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "elcuervo/hgb": {
+   "id": 1509317197,
+   "sha": "9b99851f68c2792d36dbdb628a67b39b70a87ecb",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "emberet/blood-solana": {
+   "id": 1512918436,
+   "sha": "a52f90450538d5a87fee7e776e18621bf64dd30b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "emira076/euphony": {
+   "id": 1514537683,
+   "sha": "e8d34fff24d7d0a0d26c5074042eaca64ac824de",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ENC4YP7ED/blood-policy-lab": {
+   "id": 1514308516,
+   "sha": "9e8e982e28ab03cc5d2ee6abe259c50b660b9cac",
+   "sources": [
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ENC4YP7ED/bloodtap": {
+   "id": 1514302041,
+   "sha": "d4d03325772c9b43803a616517f57d28e1fdbcf0",
+   "sources": [
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ENC4YP7ED/discord.blood": {
+   "id": 1514278097,
+   "sha": "6c95bc9e6dc27adfb16eb413e38c99b4216cc905",
+   "sources": [
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "erdieee/bloodpad": {
+   "id": 1511650021,
+   "sha": "046b6ae726e5e35eead39c5565b275ba81727dc8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ericfode/blood-mcp": {
+   "id": 1507745893,
+   "sha": "80bcf829b19b876c184d0564bb8bde1a49d6087a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ericfode/blood-oauth": {
+   "id": 1507746023,
+   "sha": "e4742180b73b68a289e3d6e7c0c64f924ea5cbf2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ericfode/blood-passkey": {
+   "id": 1507745961,
+   "sha": "eb1194db63c35273033510c5f1fd85fe0213f97f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ericfode/blood-pgkit": {
+   "id": 1507746093,
+   "sha": "255ab0f9cd7a9fff72def90c1a379ae9d90ebdef",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ericfode/blood-spacemolt": {
+   "id": 1507745825,
+   "sha": "70c917b2aeacba69e676e8dfd6a7673b3a525d07",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ericfode/blood-views": {
+   "id": 1507746299,
+   "sha": "b07df240cb1ec9e8d692341166aa8a196aac5822",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ericfode/blood-workers": {
+   "id": 1507746230,
+   "sha": "e7d6529902eefff41ff8854aef629df1eb8cc299",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "erik-kroon/bloodstream": {
+   "id": 1512628174,
+   "sha": "b055937471aad4f305b44fa5f2195c109b77e96c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "evalexpr/bloodline": {
+   "id": 1508656810,
+   "sha": "355f6e9a44e0fc92cd085dec3467e0734022f0d6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "evalexpr/bloodshot": {
+   "id": 1508868479,
+   "sha": "1e67c44f30f728fc0f4df39e2239192bdeff9d5f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "evalexpr/stackula": {
+   "id": 1508853664,
+   "sha": "91cbfb8897dd1f79790206cf4170a96f20cf1cbe",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ExtraBinoss/Glimpse": {
+   "id": 1508619675,
+   "sha": "021c0a392b7836f59260a6e1622588daee28a689",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "eznix86/undermind": {
+   "id": 1509688162,
+   "sha": "0afb23344dc0f994d6d361d799cf1303e2b2ddba",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Facug03/hemorook": {
+   "id": 1514221697,
+   "sha": "0e31c9d050e0162e6770bff20e60f997bfc43b84",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "fancellu/blood-helloworld": {
+   "id": 1515486426,
+   "sha": "1025571203f86f72456fb0dfe7659729b56ff337",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "fancellu/bloodwarden": {
+   "id": 1516797862,
+   "sha": "4c7482bc6b8ca61d28d7d0602c9f746be1f1af80",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "fatihaziz/blood-edge": {
+   "id": 1516733816,
+   "sha": "b5514ad32a1aa76d50545ea3021acea85d67d927",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "fbehrens/mandelblood": {
+   "id": 1507789498,
+   "sha": "0c40fc703caf07420e86b6c14e32c8088e8e5ce8",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "fcaravaca/hemocharts": {
+   "id": 1509227078,
+   "sha": "d57fe045736b864032e470556abe7a1a7816a2d2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "FelineStateMachine/bsed": {
+   "id": 1508014648,
+   "sha": "4d931070d6dd19d005ce677680f842294dede80d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ferdousbhai/omashop": {
+   "id": 1511136202,
+   "sha": "e3523dce7f7d07478cf8ef69133c81a6d2e3d2df",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "FernandoX7/blood-i18n": {
+   "id": 1512595494,
+   "sha": "e916fa83b51cb907c4608c4e5906774533f81874",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "FireS0ldier/lostlingo": {
+   "id": 1517353171,
+   "sha": "1413f317eb3f25f4c4e9c6b6d2eaef1308cf591a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "FireS0ldier/snipsilence": {
+   "id": 1517353270,
+   "sha": "21fcf23c3d35619d54621f1ae464b387f4776736",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "FireS0ldier/storeposter": {
+   "id": 1517353066,
+   "sha": "0b5f73b1043795c2247190199dc09b639bcc3656",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "FishNube/microcosm": {
+   "id": 1515922822,
+   "sha": "b2734bf4403ab79bfa3fa47ac4adf8cedc0377a9",
+   "sources": [
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "flazouh/ichor": {
+   "id": 1509277448,
+   "sha": "09073480507a0442aae340e0569ab35e504a3cac",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Foosballfan/fake-blood": {
+   "id": 1516397601,
+   "sha": "1cab981245edba749fd231ef00678cbbf59a5c09",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "founderplus-labs/pdu-blood": {
+   "id": 1512289724,
+   "sha": "de12fe50b02e8d801ed1ee3479771ea0130b7ca2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "fruit-labs-org/fruit-labs-terminal": {
+   "id": 1516074062,
+   "sha": "1f6c38fcdf59ccfbc2326bce936ba43240b63e11",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "G-man3207/oh-my-blood": {
+   "id": 1508430431,
+   "sha": "59be53fec02351d5c8f5c825de05397693043c7b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gabrandalisse/bloodline": {
+   "id": 1516924440,
+   "sha": "9a5e5232973d037d256e6f33b02efdfcc44ff838",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gambit-agent/Gambit": {
+   "id": 1069950367,
+   "sha": "584c0fabb59a3238e47987b8886dffed43cd76db",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gamenerds/blood-numerics": {
+   "id": 1509592104,
+   "sha": "69240e031ec6c53f1c97a2432c3aed7fc0cbf0be",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gamenerds/blood-webp": {
+   "id": 1511564710,
+   "sha": "5dca90de970a0114362d008c2738494ae320a968",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gcole14/Vampy": {
+   "id": 1513503400,
+   "sha": "e1a86cde2f60dab10e41591b3fa559b58e3ab07b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gcole14/Vapor": {
+   "id": 1508217923,
+   "sha": "60034c19f4c8fe26208c0a18b94a7a0d6ddec69d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gloomco/blood-moon": {
+   "id": 1515409374,
+   "sha": "ae876413a331d1318de69308c3e63cc85df0ea1e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gmatheu/rofi-monitor-selector-blood": {
+   "id": 1509987264,
+   "sha": "ff30beb9f5eda5284fa0d352f4cb0234f03f9f1d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "goamaan/Vein": {
+   "id": 1511145278,
+   "sha": "d424598ad19921d035525526cb5b5ac1446b64b3",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "GoBloxy/BloodXL": {
+   "id": 1516989444,
+   "sha": "4b5e53ced6aa7ae60a198c8ced0fea12a255f8a3",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gofastercloud/cutaway": {
+   "id": 1513335952,
+   "sha": "20fc1c0172cbb2da6c55d055e8ee3286336a3067",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gonzalogjuka/bdupes": {
+   "id": 1512009809,
+   "sha": "09f3b9a79d5d4d74d4ea12132db22fae0fe184ed",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gonzalogjuka/bport": {
+   "id": 1512023082,
+   "sha": "82a8c56a4ae45d29c8fdc5f2970a12f78f7e4abd",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gonzalogjuka/bshrink": {
+   "id": 1513959258,
+   "sha": "fa31190834c979d19c7c7b95a2d9385894b2787f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gonzalogjuka/bwho": {
+   "id": 1513234637,
+   "sha": "956e43db0b0bdbd50c69fffbc0c7a58d73e1372d",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gortech/shunt": {
+   "id": 1511497671,
+   "sha": "042564ea77a16dccf5831ccbac074ccbfbbaa7cf",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "GourmetSushi/BloodPerf": {
+   "id": 1515480167,
+   "sha": "a2d02d3c8f6bb74ab4366886358151fcd881748c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "GourmetSushi/donesift": {
+   "id": 1515099428,
+   "sha": "8ce6896899d6c83e125b0c59c8a5b400cf5f2d33",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "GourmetSushi/Hemaframe": {
+   "id": 1515480006,
+   "sha": "216256a0a1a0b7236e0117d9e6de578af182ecfb",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Grandbusta/gush": {
+   "id": 1510165440,
+   "sha": "55fd5f7f963680ecaa86b1602adc3d13395b9377",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "grigio/mirrorcam-blood": {
+   "id": 1511826458,
+   "sha": "4b42d1fc5fa974539774a994ceaab5d7b277162a",
+   "sources": [
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "gsimone/blood-qbsp": {
+   "id": 1508990202,
+   "sha": "51135d9a76a6e79ec8bea818602732626beedd1d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "GuilhermeFaga/marklight": {
+   "id": 1495420372,
+   "sha": "cb28bcf554aa72d0c1a4283ad29f2e5f27638676",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "guillechuma/bplot": {
+   "id": 1510445986,
+   "sha": "49f592ca6d39cc22f5bf1e8794a5f1705cca35c9",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "guizmaii-opensource/blood-aws": {
+   "id": 1509719105,
+   "sha": "12c3d62c8119807e870065dd86fd03dbb4caa1be",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "haalp/paint2blood": {
+   "id": 1510206958,
+   "sha": "7cfa1329fb3ed30910bbc52f8830bdf68e2e9773",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "harsh2204/siri-tts": {
+   "id": 1510979450,
+   "sha": "7c2a1ca9bc899e69603290ea1e1ee6a125184837",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "hashgraph-online/blood-scanner": {
+   "id": 1509295251,
+   "sha": "84ed8fa79fc1b8c98a002836db804e0d4ce203d9",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language",
+    "topic:bloodlang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "hasnaina955/BWinfo": {
+   "id": 1517188435,
+   "sha": "11c394e858d76d4195134be92c54b8cbeb66545a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Hebilicious/capnp-blood": {
+   "id": 1509388019,
+   "sha": "bd1447326b98563f88af92272503f0285665239d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Hebilicious/jsonschema-blood": {
+   "id": 1509387816,
+   "sha": "0c2cad10b8b68b19288fd274c435ebfa9895b63d",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "hectoragofi/vessel": {
+   "id": 1508962361,
+   "sha": "4edec21b64fb3b872b1e3c064865bfc193eb77c5",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "hellasleeper108/bloodfall": {
+   "id": 1515251979,
+   "sha": "b8c6d50e1b32f919e3d854f177947229acbac6e2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Heman10x-NGU/bloodgate": {
+   "id": 1513069032,
+   "sha": "d7da30f7a24af9c144aae87b96ca233629294da9",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Heman10x-NGU/llama.blood": {
+   "id": 1511337391,
+   "sha": "c2ef2936abc53249d532e12abf95fe712cab35d7",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Heman10x-NGU/whisper.blood": {
+   "id": 1513069125,
+   "sha": "504c2b633eeab9fbd8d55aac74b3d63343b93179",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "HendryAvila/hoofy-reader": {
+   "id": 1516734466,
+   "sha": "2a1cd2d35e6baa413b97cb31381e3109447a8b97",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "henriquemeireles7/bloodbot": {
+   "id": 1512745111,
+   "sha": "24ca89e7288292f65e57629b9a80589d67bc61fe",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "henriquemeireles7/bloodflows": {
+   "id": 1514807512,
+   "sha": "1bf99a48c173db2fb61bf0a33dcce1552372c967",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "henriquemeireles7/bloodkit": {
+   "id": 1514556787,
+   "sha": "facb1a51d1c7454a0589af9997d8e7fd4243405c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "henriquemeireles7/bloodserver": {
+   "id": 1514849682,
+   "sha": "4f78e4a682b2de4dfd179f03039e7f77dd7c758e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "henriquemeireles7/bloodui": {
+   "id": 1514807441,
+   "sha": "31940ad9c35c0aac8fcdbfea9fd641bfff0b8387",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "henriquemeireles7/clot": {
+   "id": 1512706678,
+   "sha": "2079f04834210f716c79c4bde8f4708d654cafa2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "henriquemeireles7/freewill": {
+   "id": 1513824355,
+   "sha": "aeafd96e44571516f284583ef8c56da6cc815916",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "henriquemeireles7/hollyblood": {
+   "id": 1514770286,
+   "sha": "6c688741cc7f11ed0e0faae69c827c699a35ed28",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "henriquemeireles7/openvein": {
+   "id": 1514769921,
+   "sha": "4d517e9502a5ec2626ab0c0bb38929975b4a6132",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "henriquemeireles7/spine": {
+   "id": 1516582801,
+   "sha": "03b6fa710639e1218cf7a2357ea8e5dd474b8393",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "heves-si/assay": {
+   "id": 1517421430,
+   "sha": "1d4408bdd9f5897549e93f2e8d12924e1e100ab6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "heves-si/BloodBench": {
+   "id": 1517380339,
+   "sha": "9c78d531c2d8013ef6ffdfe0537a90815375c6ae",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "heves-si/mri": {
+   "id": 1517304132,
+   "sha": "c7ef103d7e31d3c638b8fe879df002a9bd7bf569",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "hlix-ai/bloody-agents": {
+   "id": 1509083715,
+   "sha": "8893b0de5cecb1c581b6eec5c31d0a33b2d65556",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "hlix-ai/bloody-checks": {
+   "id": 1511903646,
+   "sha": "8f6d92b84117dbfee1f97a18a36d66649babc717",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "hlix-ai/plasma": {
+   "id": 1511491457,
+   "sha": "ba2d6c46e6b97c81d9d40f27714d6b80ae07ff82",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "husseymarcos/inkvein": {
+   "id": 1509341047,
+   "sha": "64107b8046facf5bf971c3fd80cd716bc6854145",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "husseymarcos/orlok": {
+   "id": 1509520492,
+   "sha": "394dc862a9d0b908202c5b5aef3ab6ceb3ac3001",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "hyavari/blood-diameter": {
+   "id": 1515565048,
+   "sha": "dbc10c374da3206c1df7aa6b41a3e21284488d85",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "hyavari/blood-milenage": {
+   "id": 1517310822,
+   "sha": "c8b637152bb479e8425dfb696a0340affdb98291",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "hyein-cbio/bless": {
+   "id": 1507730455,
+   "sha": "8415c5b364acaac9b2143b2b87320f409ac5f9ff",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ibraschwan/blood-av": {
+   "id": 1512265417,
+   "sha": "553637222d655bfddebfabadd998861f6c412e9e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ibraschwan/blood-context": {
+   "id": 1511373869,
+   "sha": "e197da63097b6bc90548a137aac39bf604cc25db",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ibraschwan/blood-diff": {
+   "id": 1511373136,
+   "sha": "0e29d06bba6101fe13bfbbc8e07ead91e4179da1",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ibraschwan/blood-fault": {
+   "id": 1511374109,
+   "sha": "0557c5caa57315bacd48abe068912652c408b081",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ibraschwan/blood-jsonl": {
+   "id": 1511373746,
+   "sha": "b28496c498277f85d2f082c381e06070b47bc424",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ibraschwan/blood-pixel": {
+   "id": 1511373289,
+   "sha": "6adb47c35abaee9ebd1bb2546dc86ec934bc461c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ibraschwan/blood-scan": {
+   "id": 1511373410,
+   "sha": "118ffa00cb38a224236a46499a049044d96334af",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ibraschwan/blood-srt": {
+   "id": 1511373527,
+   "sha": "1158211c68e73eb8e6af94668821d01a16c9ea40",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ibraschwan/blood-touchstone": {
+   "id": 1511373994,
+   "sha": "eb1c4b35885a0454495cd3ec812fdee7b6d161c4",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ibraschwan/blood-trace": {
+   "id": 1511374234,
+   "sha": "e5504fa84c54dde835b5f5e9f313741e0b3c79f6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ibraschwan/blood-wave": {
+   "id": 1511373637,
+   "sha": "cb0f4463a7b8632c599e80ed84ae3c826a86552f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "igbanam/vein": {
+   "id": 1511389727,
+   "sha": "8104303baa6cf40545c1fe4c1dbbe01970cf8da6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Illyism/bloodtorrent": {
+   "id": 1512259856,
+   "sha": "e6f5c41db02d4621ff9bdbed7156852edcf924e9",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ilyasakin/blooddoom": {
+   "id": 1512099821,
+   "sha": "812402b08b3be67482c71e480f7e98488e7f8d77",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ilyasakin/bloodkit": {
+   "id": 1512099676,
+   "sha": "02c6b14a22cc6f35a27f5b64b3ff8ca2bc522f30",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ilyasakin/bloodpdf": {
+   "id": 1514438061,
+   "sha": "edbdaf65876203594ce58a3361c6d46f89c383ad",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ilyasakin/bloodquake": {
+   "id": 1512923891,
+   "sha": "0c30ceaac055b683a5fb653fbe9cca99a8cc4a93",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ilyasakin/bloodywasm": {
+   "id": 1512099748,
+   "sha": "4fee4dc7b3d6616bc01db1a7774dc589b1f6ba28",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ilyasakin/bloodywasm-optimizer": {
+   "id": 1514478509,
+   "sha": "c4cfcf19df96933eabc5d6d3fdf15ff83a4b6d4f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "immannino/czernina": {
+   "id": 1510659078,
+   "sha": "a9c402eb896d5f78ae0a35a94b38340993db656b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "imranbarbhuiya/systole": {
+   "id": 1509117874,
+   "sha": "edb21f480058960603c044922ed306b150857ecd",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "inboxjot/inboxjot-blood": {
+   "id": 1508248937,
+   "sha": "76e6a91ef0dfc72e3e8ad690d267023db81144f3",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "inertia026/blood-writer": {
+   "id": 1509465576,
+   "sha": "4c134cf8ad7599da4f1d26e410f8ed24768a725a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "infinitytmbots/amqp.blood": {
+   "id": 1509797163,
+   "sha": "845927660f3aa0b30523109b2fbe43cdae88f38e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "infinitytmbots/bson.blood": {
+   "id": 1508411442,
+   "sha": "50af60159d60721acb91f50c827646e07168bcb4",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "infinitytmbots/discord.blood": {
+   "id": 1509219291,
+   "sha": "ca8125275d2c46e0adaaee1df4cc4c5502845a48",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "infinitytmbots/humanize.blood": {
+   "id": 1508239649,
+   "sha": "a59987af3b2acb91f8a9b78cb3d382761d02de80",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "infinitytmbots/mongo.blood": {
+   "id": 1508425965,
+   "sha": "5a46bb70756787908fb8c202eae2ae34c50527b9",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "infinitytmbots/mqtt.blood": {
+   "id": 1509791193,
+   "sha": "96cde93a63d8a38eb091c19ddb0634d07686070c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "inxilpro/napkin": {
+   "id": 1507712485,
+   "sha": "0adefe99519b0817491c4048defc6585e77ccb7c",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "irazasyed/sherlock-blood": {
+   "id": 1509044232,
+   "sha": "6542cff4423cde08bd21d85edb0160b37ce4a402",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ishaan-jindal/btree": {
+   "id": 1508418452,
+   "sha": "bd79739f1477c0d6179ab8b97d3256cf91bde6ce",
+   "sources": [
+    "catalog:neiii/awesome-blood",
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "islamumarov/Bloodline": {
+   "id": 1517184319,
+   "sha": "583d51f452095e8db2b27b0f80d8f23a13c888ea",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "isturiz/brsync": {
+   "id": 1514432237,
+   "sha": "e213a914f457865a4c23bc2273f722015ca54ad1",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "isturiz/vigia": {
+   "id": 1514658967,
+   "sha": "43574bc963460a3e41043fa7bec3c056f0713463",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "isturiz/zoxblood": {
+   "id": 1514956490,
+   "sha": "f620f47fddb78ae1a1ebf54fdfaec240641fa11e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ivagluri/hemo": {
+   "id": 1515227488,
+   "sha": "0094b963148c35fd39ac26ea7a24fad2c39611c9",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ja-818/blood-extensions": {
+   "id": 1515684814,
+   "sha": "2d8b6a44a459ab8914a5988a4758f853a895a360",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "ja-818/bloodnews": {
+   "id": 1515684665,
+   "sha": "6025441906865eae1660cef3a6ecc76979674628",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jackrdye/blood-mutants": {
+   "id": 1517189812,
+   "sha": "bfd14cb4c5f79e4d9e940a340a38e01ba798eac7",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jacobcalvyn/blood-clean": {
+   "id": 1516022189,
+   "sha": "54812bbb4dab6fdddf085571be04512dca96147a",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jagadeshanh/bloodws": {
+   "id": 1515480515,
+   "sha": "1f7a9f272333975af82ea6384590e9cc29abb711",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jagreehal/errpath-blood": {
+   "id": 1513672344,
+   "sha": "089b7850ba213bbae2a633d8f0c82759e1a85a31",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JakobAIOdev/aftermath": {
+   "id": 1511695056,
+   "sha": "861273690632611d084187c643653c9b49b45c40",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jastee07/red-editor": {
+   "id": 1510727062,
+   "sha": "ce32bc61b8fb698bc18f17213a12273e43d44985",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jastfan/blood-antibrowser": {
+   "id": 1516801421,
+   "sha": "816bb621f2742a0e69d8c084fc5f81173cfef5ec",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jastfan/bloodpdf": {
+   "id": 1516972909,
+   "sha": "f7eea7e6a388e7eacbadaa547fbe91c1a6d4180e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "javadroid/blood-emu": {
+   "id": 1512943338,
+   "sha": "e0e5bc2a4c4c02132ba2b115a10659a71907beda",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jayleaton/qwen4-blood-spark": {
+   "id": 1513222081,
+   "sha": "acbdb6cc25e3746411cbaaaa258e28932fcc079f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jb381/bmmdc": {
+   "id": 1511294657,
+   "sha": "5f84a48ea3e078f68d9887e3dca908ccd2b4817f",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JeraldPascual/bspell": {
+   "id": 1514915917,
+   "sha": "2c7c30bc7b533d4e9c5f9032e5266ed1c48f7edd",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JeraldPascual/sift": {
+   "id": 1514915718,
+   "sha": "ca29cf3f70895c771efb858025658ef9f0300cf3",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jibone/blood-fmt": {
+   "id": 1510205583,
+   "sha": "3be211b07b23a9801e61d0b8ec5ad7100c95eb94",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jibone/blood-theme": {
+   "id": 1514864244,
+   "sha": "945ebec189a5409f29236b7cda48c547878d1eba",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jmeyers35/temporal-blood": {
+   "id": 1507765841,
+   "sha": "79792c75d6f0d78780948866a937e6ec0848c491",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "joaovictorlongo/dictation-b": {
+   "id": 1517344231,
+   "sha": "0c4bb9b7d9e67dcbf24261618f44214d9171b1f9",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "joeynyc/blood-mac-glass": {
+   "id": 1516157693,
+   "sha": "89ac8d117abad7778af69d44237568eaf40f4e58",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "joeynyc/veil": {
+   "id": 1516157787,
+   "sha": "569734b5ad55ed5df21c133f2805b6300e7649c6",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "johnafarmer/bloodline-moto": {
+   "id": 1514117412,
+   "sha": "a26fa53b3e21fdd2f682cd7fd6dedc250d7ec3bc",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jonathanperis/fletch": {
+   "id": 1386020142,
+   "sha": "b6b894d124c9c1a2508523ea7bb709b190c86ca2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "Joseluk/bgpu": {
+   "id": 1506679848,
+   "sha": "aeee9e87fca1aaf9c0c806a9403d0ac21952c6f2",
+   "sources": [
+    "catalog:neiii/awesome-blood"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JosePedroDias/try-blood": {
+   "id": 1512017350,
+   "sha": "04b9bf3c80661c2291cc89706e13802cd901bb6b",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "joshp123/bloodshot-fusion": {
+   "id": 1514567536,
+   "sha": "5b88d4e828b7f545ba5149e61f806efe38ddbea2",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "joshp123/bloodshot-track": {
+   "id": 1514741529,
+   "sha": "d0ec37a67401ce375f1ce186464578ebab079caa",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jramirez-codes/blood-transfuse": {
+   "id": 1516659132,
+   "sha": "aa18c6734bb915f61e31ec6ffd1a94018f604e0a",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JRH89/aorta": {
+   "id": 1516992668,
+   "sha": "e3391166019c652e551437d31ea5bf97b1374c3e",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JRH89/bloodbank": {
+   "id": 1516120594,
+   "sha": "36a5550e316e6009b0aef814f84bd9fbc3239b5c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JRH89/coagulate": {
+   "id": 1517042415,
+   "sha": "32a2f14fb75aacd3721f651f92dd84af0f2de82c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JRH89/ekg": {
+   "id": 1516962743,
+   "sha": "bc1eb41deafa9497f2ae806b7b99c97826de1755",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JRH89/hemos": {
+   "id": 1517256052,
+   "sha": "905607d1ec90ad741b52941b511f262fe122eb10",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JRH89/lancet": {
+   "id": 1514741715,
+   "sha": "a5ddae2931570c6bf8c0e098b20915bbf4dcdead",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JRH89/plasma": {
+   "id": 1517178496,
+   "sha": "a20fb619b887b8ec69d745579e3d9bfdbd1919e4",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JRH89/serum": {
+   "id": 1515488213,
+   "sha": "a98c3ba2ecc84d59644adff1ab2a5432b45f193c",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "JRH89/vein": {
+   "id": 1515477067,
+   "sha": "b3c52777d236dddece8daa3c56d596a9bc9088f9",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jrosco/fusion": {
+   "id": 1514567525,
+   "sha": "70f9a724cf9aa9d52210adda113529045e8c23bc",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jsjohnst/bloodns": {
+   "id": 1514427895,
+   "sha": "717c82288a6ac92afad05582b49a4c2746963bd8",
+   "sources": [
+    "topic:blood-lang"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  },
+  "jwinpbe/lacra": {
+   "id": 1515445103,
+   "sha": "3714adb33252b8981b5be27482d1d67bd7d3bb13",
+   "sources": [
+    "topic:blood-lang",
+    "topic:blood-language"
+   ],
+   "reason": "root manifest and Blood source in a bounded tree",
+   "first_seen": "2026-12-30"
+  }
+ },
+ "rejected": {
+  "0xRowdy/the-search": [
+   "369903345421375f4961b8b81d4299d63abca6b9",
+   "links-or-submodules"
+  ],
+  "96Ems/SANG": [
+   "c0b86ed8978f0cf975e467cdf6c4c7ec2b3a1458",
+   "unbounded-tree"
+  ],
+  "an1pse/cavedive": [
+   "60871b69c1af801fc632b51aa73451d32f2bbf7e",
+   "unbounded-tree"
+  ],
+  "anomalyco/thorn": [
+   "423fc4aee22a1f01f384ec051ddc451151f7917f",
+   "links-or-submodules"
+  ],
+  "context-dot-dev/blood-browser": [
+   "ffd5efa8f0cfba6b58e37a28cc61d596fa66c7dd",
+   "unbounded-tree"
+  ],
+  "cookielab/botel": [
+   "8cb1928bc46541e258d3ca1dbd80ffb7a47f78ff",
+   "links-or-submodules"
+  ],
+  "copey02/bloodkit": [
+   "f8db889db745b8a11f01a9008c4bbddf9a0eaf27",
+   "links-or-submodules"
+  ],
+  "cortesi/blu": [
+   "b14eac93577f4f4cd481ad9643a3b0c3d4b4ef93",
+   "links-or-submodules"
+  ],
+  "distorx/bgpu-demo": [
+   "f1970f452f5c0be7a2d0c4005b32c7831b6b5c6b",
+   "links-or-submodules"
+  ],
+  "dodyg/sangue-syndication": [
+   "df63a3c2a171052d92cd199daae4dea8a12e457a",
+   "links-or-submodules"
+  ],
+  "elcoosp/glotte": [
+   "4073695270ff137a6dcc185c36070a6fa7d58e50",
+   "unbounded-tree"
+  ],
+  "fairly-certain/cradle": [
+   "930d23846a9351980c437071b1b72fad3cd0b7af",
+   "links-or-submodules"
+  ],
+  "fairly-certain/hydraulics": [
+   "e8122d937a7c819203f85f25da3df11fe34ce53e",
+   "links-or-submodules"
+  ],
+  "glebvmx/blood-lz4": [
+   "a67d63c8ddcc3800ba5642ac06f1a2a0830063f7",
+   "unbounded-tree"
+  ],
+  "GNTI-X/hema": [
+   "e5c8c994d2f274aeb3196d37daaf4dfb96d28a85",
+   "unbounded-tree"
+  ],
+  "imranbarbhuiya/hematoma": [
+   "f9af39b47c702048a0dc69b0defc328b91173761",
+   "links-or-submodules"
+  ],
+  "isacssw/bloody-ads": [
+   "d14deb5a779ce3c36443e31adec5cbc10fb7747e",
+   "links-or-submodules"
+  ],
+  "isbkch/bloodtv": [
+   "7dcd27520b70cb034423bada7e7ae95cabc5d3ef",
+   "links-or-submodules"
+  ],
+  "isturiz/carmine": [
+   "7173f128f92178661808fd184811c21a9b360708",
+   "links-or-submodules"
+  ],
+  "JellyPork/blood-elasticsearch": [
+   "a390793d728fd66618d62bb69aa6e9833362d991",
+   "links-or-submodules"
+  ],
+  "JellyPork/blood-erp": [
+   "3c209976c364fbba88e84328ae2ce8d1875310c3",
+   "links-or-submodules"
+  ],
+  "JellyPork/blood-nldate": [
+   "34d535bb4718b16596eb9b3f4fb9d2b1220734b2",
+   "links-or-submodules"
+  ],
+  "JellyPork/blood-socketio": [
+   "488b7e1f222c4295d56c735e608c1d93b2a36156",
+   "links-or-submodules"
+  ],
+  "jimnguyendev/cyclops": [
+   "5e72e70c65080b0d72d854c4b0c36e2dedf503f2",
+   "links-or-submodules"
+  ]
+ },
+ "skipped": {
+  "archived": 1,
+  "empty": 14,
+  "excluded": 1,
+  "inspection-queued": 686,
+  "links-or-submodules": 18,
+  "no-root-manifest": 318,
+  "oversized": 61,
+  "unbounded-tree": 6
+ }
+}
