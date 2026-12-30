@@ -94,3 +94,22 @@ rc=0
 test "$rc" = 1
 test "$(grep -o '"verdict":"fail","category":"manifest-flags"' "$tmp/linker.json" | wc -l)" -eq 2
 echo 'PASS timeout, killed compiler and refused manifest keep identity and the right verdict'
+# A located refusal of the checkout's own manifest is a verdict. What the checkout lacks is reported as data.
+mkdir -p "$tmp/ws/app"
+printf 'Workspace {\n    members: ["app", "pkg/abi"]\n    toolchain: "0.0.26"\n    bogus: 1\n}\n' > "$tmp/ws/workspace.blood"
+printf 'Package {\n    name: "app"\n}\n' > "$tmp/ws/app/package.blood"
+printf 'namespace app\n\npub fn one() -> u64 { 1 }\n' > "$tmp/ws/app/app.blood"
+rc=0
+./canary json "$tmp/ws" "$old" "$new" > "$tmp/ws.json" || rc=$?
+test "$rc" = 1
+test "$(grep -o '"verdict":"fail","category":"manifest-schema"' "$tmp/ws.json" | wc -l)" -eq 2
+test "$(./canary inputs "$tmp/ws")" = '{"schema":1,"mirrors":[],"toolchain":"0.0.26","absent":["pkg/abi"],"patches":false}'
+# Badges come from published rows and only for plain owner/repository names.
+head -n 3 site/live/trial.jsonl > "$tmp/rows.jsonl"
+test "$(./canary badges "$tmp/rows.jsonl" "$tmp/badge" "upgrade trial")" = '3 badges'
+test "$(find "$tmp/badge" -name '*.svg' | wc -l)" -eq 3
+grep -rq 'upgrade trial: \(pass\|rejected\|unknown\)"' "$tmp/badge"
+rc=0
+./canary badges "$tmp/ws.json" "$tmp/badge" 2> /dev/null || rc=$?
+test "$rc" = 2
+echo 'PASS refused manifest, declared inputs and compatibility badges'

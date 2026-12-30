@@ -24,6 +24,8 @@ priv fn category(message: str) -> str {
     if message.contains("borrow") || message.contains("moved_") || message.contains("ownership") { return "ownership" }
     if message.contains("syntax_error") { return "syntax" }
     if message.contains("unbound_name") { return "unresolved-symbol" }
+    if message.contains("no .blood source files found") { return "no-sources" }
+    if message.contains("] unsupported ") { return "unsupported" }
     "unclassified"
 }
 
@@ -32,7 +34,30 @@ priv fn field(v: std.json.Value, key: str) -> str {
     ""
 }
 
-priv fn inspect_result(text: str, success: bool) -> (str, str, str) {
+/// The compiler's `MANIFEST: LINE:COL: reason` refusal of a manifest that belongs to the checkout at `home`.
+/// A manifest in a package store is a dependency's, and says nothing certain about the project.
+priv fn manifest_spot(message: str, home: str) -> bool {
+    if home.is_empty() || !message.starts_with("$home/") || message.contains("/.blood/") { return false }
+    let at = message.find(".blood: ") catch { NotFound { .. } => return false }
+    let path = message[0..at + 6]
+    if !path.ends_with("/package.blood") && !path.ends_with("/workspace.blood") { return false }
+    let digits: u64 = 0
+    let colons: u64 = 0
+    let i = at + 8
+    while i < message.len() {
+        let b = message.byte(i)
+        if b >= 48 && b <= 57 { digits += 1 }
+        else if b == 58 && digits > 0 {
+            colons += 1
+            digits = 0
+            if colons == 2 { return i + 1 < message.len() && message.byte(i + 1) == 32 }
+        } else { return false }
+        i += 1
+    }
+    false
+}
+
+priv fn inspect_result(text: str, success: bool, home: str) -> (str, str, str) {
     let doc = std.json.Value.parse(text) catch { std.json.Bad { .. } => return ("error", "invalid-output", "Expected Blood JSON") }
     let .Some(ok) = doc.get_view("ok") else { return ("error", "invalid-output", "Missing ok") }
     if ok.as_bool() is .Some(value) {
@@ -42,12 +67,13 @@ priv fn inspect_result(text: str, success: bool) -> (str, str, str) {
         if message.contains("package.blood: ") && message.contains("is not allowed in 'ld_flags':") {
             return ("fail", "manifest-flags", message)
         }
+        if manifest_spot(message, home) { return ("fail", "manifest-schema", message) }
         if !message.is_empty() { return ("error", category(message), message) }
         if doc.get_view("diagnostics") is .Some(ds) {
             if ds.at_view(0) is .Some(first) {
                 let msg = first.as_str() ?? first.encode()
                 let kind = category(msg)
-                let verdict = if msg.contains("rejected ") && kind != "missing-member" && kind != "toolchain" && kind != "dependency" && kind != "lock-pin" && kind != "offline-cache" { "fail" } else { "error" }
+                let verdict = if (msg.contains("rejected ") || msg.contains("] unsupported ")) && kind != "missing-member" && kind != "toolchain" && kind != "dependency" && kind != "lock-pin" && kind != "offline-cache" { "fail" } else { "error" }
                 return (verdict, kind, msg.clone())
             }
         }
@@ -64,10 +90,10 @@ priv fn transition(before: str, after: str) -> str {
 }
 
 test "diagnostics distinguish unknown from rejection" {
-    let (v, k, _) = inspect_result(r#"{"ok":false,"diagnostics":["rejected unbound_name: x renamed to y"]}"#, false)
+    let (v, k, _) = inspect_result(r#"{"ok":false,"diagnostics":["rejected unbound_name: x renamed to y"]}"#, false, "")
     assert v == "fail"
     assert k == "api-rename"
-    let (bad, _, _) = inspect_result("bad", false)
+    let (bad, _, _) = inspect_result("bad", false, "")
     assert bad == "error"
 }
 
@@ -79,9 +105,9 @@ test "only adjacent comparable checks are regressions" {
 }
 
 test "invalid envelope never becomes a successful check" {
-    let (a, _, _) = inspect_result(r#"{"ok":true}"#, false)
-    let (b, _, _) = inspect_result("{}", true)
-    let (c, _, _) = inspect_result(r#"{"ok":false,"diagnostics":[]}"#, false)
+    let (a, _, _) = inspect_result(r#"{"ok":true}"#, false, "")
+    let (b, _, _) = inspect_result("{}", true, "")
+    let (c, _, _) = inspect_result(r#"{"ok":false,"diagnostics":[]}"#, false, "")
     assert a == "error"
     assert b == "error"
     assert c == "error"
@@ -116,7 +142,7 @@ test "discovery ignores nested projects without direct manifests" {
 }
 
 test "workspace refusals retain cause and stay inconclusive" {
-    let (v,k,m) = inspect_result(r#"{"ok":false,"message":"package.lock: ref pin mismatch"}"#, false)
+    let (v,k,m) = inspect_result(r#"{"ok":false,"message":"package.lock: ref pin mismatch"}"#, false, "")
     assert v == "error"
     assert k == "lock-pin"
     assert m.contains("mismatch")
@@ -140,9 +166,37 @@ test "workspace and service diagnostics stay distinct" {
 }
 
 test "manifest rejection needs a specific compiler message" {
-    let (a, b, _) = inspect_result(r#"{"ok":false,"message":"vendor/ui/package.blood: 46:40: '-Wl,-rpath,vendor/lib' is not allowed in 'ld_flags': a path stays inside its package"}"#, false)
+    let (a, b, _) = inspect_result(r#"{"ok":false,"message":"vendor/ui/package.blood: 46:40: '-Wl,-rpath,vendor/lib' is not allowed in 'ld_flags': a path stays inside its package"}"#, false, "")
     assert a == "fail"
     assert b == "manifest-flags"
-    let (c, _, _) = inspect_result(r#"{"ok":false,"diagnostics":["rejected pkg/svg: is not a directory inside the checkout"]}"#, false)
+    let (c, _, _) = inspect_result(r#"{"ok":false,"diagnostics":["rejected pkg/svg: is not a directory inside the checkout"]}"#, false, "")
     assert c == "error"
+}
+
+test "a located refusal of the checkout's own manifest is a rejection" {
+    let (a, b, _) = inspect_result(r#"{"ok":false,"error":"workspace_refused","message":"/job/p/workspace.blood: 4:9: Grant needs a field 'source'"}"#, false, "/job/p")
+    assert a == "fail"
+    assert b == "manifest-schema"
+    let (c, d, _) = inspect_result(r#"{"ok":false,"message":"/job/p/app/package.blood: 11:52: Grant has no field 'source'"}"#, false, "/job/p")
+    assert c == "fail"
+    assert d == "manifest-schema"
+    // Another checkout, a package store, a missing location and an unknown root all stay inconclusive.
+    assert !manifest_spot("/job/cache/ab/package.blood: 4:9: Grant needs a field 'source'", "/job/p")
+    assert !manifest_spot("/job/p/.blood/pkg/x/package.blood: 4:9: bad", "/job/p")
+    assert !manifest_spot("/job/p/package.blood: member `a` is not a directory inside the checkout", "/job/p")
+    assert !manifest_spot("/job/p/package.blood: 4:9: bad", "")
+    assert !manifest_spot("/job/p/notes.blood: 4:9: bad", "/job/p")
+    assert !manifest_spot("/job/p/package.blood: 4:x: bad", "/job/p")
+    let (e, _, _) = inspect_result(r#"{"ok":false,"message":"/job/q/workspace.blood: 4:9: Grant needs a field 'source'"}"#, false, "/job/p")
+    assert e == "error"
+}
+
+test "an unsupported construct is a compiler verdict on the source" {
+    let (a, b, _) = inspect_result(r#"{"ok":false,"diagnostics":["[check] unsupported generics (tape.run) at jobs.blood:92:20 (expr 222)"]}"#, false, "")
+    assert a == "fail"
+    assert b == "unsupported"
+    let (c, d, _) = inspect_result(r#"{"ok":false,"diagnostics":["[access] unsupported ownership: a value that is kept must be owned"]}"#, false, "")
+    assert c == "fail"
+    assert d == "ownership"
+    assert category("/p/package.blood: no .blood source files found under src") == "no-sources"
 }

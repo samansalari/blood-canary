@@ -23,21 +23,61 @@ priv fn regressed(r: Report) -> bool {
     false
 }
 
-/// A GitHub tree link, only for a plain owner/repository name and a full commit ID.
-priv fn commit_link(project: str, commit: str) -> Option<str> {
-    if commit.len() != 40 || project.len() > 140 || project.starts_with("/") || project.ends_with("/") || project.contains("..") { return .None }
-    for i in 0..commit.len() {
-        let b = commit.byte(i)
-        if !((b >= 48 && b <= 57) || (b >= 97 && b <= 102)) { return .None }
-    }
+/// A plain GitHub owner/repository name, safe in a URL path, a file path and an HTML attribute.
+priv fn repo_name(project: str) -> bool {
+    if project.len() > 140 || project.starts_with("/") || project.ends_with("/") || project.contains("..") { return false }
     let slashes: u64 = 0
     for i in 0..project.len() {
         let b = project.byte(i)
         let word = (b >= 48 && b <= 57) || (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 45 || b == 46 || b == 95
-        if b == 47 { slashes += 1 } else if !word { return .None }
+        if b == 47 { slashes += 1 } else if !word { return false }
     }
-    if slashes != 1 { return .None }
+    slashes == 1
+}
+
+/// A GitHub tree link, only for a plain owner/repository name and a full commit ID.
+priv fn commit_link(project: str, commit: str) -> Option<str> {
+    if !hex40(commit) || !repo_name(project) { return .None }
     .Some("https://github.com/$project/tree/$commit")
+}
+
+/// Compatibility with the newest compiler in the report. Unknown is stated, never rounded to a verdict.
+priv fn compat_badge(r: Report, note: str) -> str {
+    let row = r.rows[r.rows.len() - 1]
+    let (word, color) = match row.verdict {
+        "pass" => ("pass", "#157653"),
+        "fail" => ("rejected", "#b33540"),
+        _ => ("unknown", "#996213"),
+    }
+    let label = escape_html(if note.is_empty() { "Blood ${row.version}" } else { "Blood ${row.version} $note" })
+    let left = label.len() * 7 + 16
+    let right = word.len() * 7 + 18
+    let width = left + right
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"$width\" height=\"24\" role=\"img\" aria-label=\"$label: $word\"><title>$label: $word</title><rect width=\"$width\" height=\"24\" rx=\"5\" fill=\"#20262c\"/><path fill=\"$color\" d=\"M${left} 0h${right - 5}q5 0 5 5v14q0 5-5 5H${left}z\"/><g font-family=\"Verdana,sans-serif\" font-size=\"11\" fill=\"white\" text-anchor=\"middle\"><text x=\"${left / 2}\" y=\"16\">$label</text><text x=\"${left + right / 2}\" y=\"16\">$word</text></g></svg>"
+}
+
+/// One SVG per report at OUT/OWNER/REPOSITORY.svg, from the same rows as the dashboard.
+/// The count written, or None for a report, name or note that must not be published.
+priv fn badge_files(path: str, out: str, note: str) -> Option<u64> needs { std.sys.Fs } fails { std.sys.IoError } {
+    if !note.is_empty() && !plain(note, " ", 16) { return .None }
+    let n: u64 = 0
+    for line in load_text(path)?.lines() {
+        if line.trim().is_empty() { continue }
+        let r = std.json.decode<Report>(line) catch { std.json.Bad { .. } => return .None }
+        if !valid(r) || !repo_name(r.project) { return .None }
+        let slash = r.project.find("/") catch { NotFound { .. } => return .None }
+        std.sys.Fs.make_dir_all("$out/${r.project[0..slash]}")?
+        std.sys.write_text("$out/${r.project}.svg", compat_badge(r, note))?
+        n += 1
+    }
+    if n == 0 { return .None }
+    .Some(n)
+}
+
+priv fn badges(path: str, out: str, note: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let .Some(n) = badge_files(path, out, note)? else { std.sys.Stdio.eprintln("Invalid or empty reports"); return 2 }
+    std.sys.Stdio.write_out("$n badges\n")?
+    0
 }
 
 priv fn title(r: Report) -> str {
@@ -48,13 +88,25 @@ priv fn title(r: Report) -> str {
     name
 }
 
-priv fn card(r: Report) -> str {
+/// Where published badges and their dashboard page live. Both empty when no badges are published.
+struct Embed {
+    badges: str,
+    page: str,
+}
+
+priv fn card(r: Report, links: Embed) -> str {
     let tag = if regressed(r) { " regressed" } else { "" }
-    let h = "<details class='${status(r)}$tag'><summary><b>${title(r)}</b><span>"
+    let named = repo_name(r.project)
+    let anchor = if named { " id='${r.project}'" } else { "" }
+    let h = "<details$anchor class='${status(r)}$tag'><summary><b>${title(r)}</b><span>"
     for row in r.rows {
         h.push("<em class='${row.verdict}'>${escape_html(row.version)} · ${row.verdict}</em>")
     }
     h.push("</span></summary><article>")
+    if named && !links.badges.is_empty() {
+        let svg = "${links.badges}/${r.project}.svg"
+        h.push("<p class='embed'><img loading='lazy' height='24' alt='Compatibility badge' src='$svg'><code>[![Blood compatibility]($svg)](${links.page}#${r.project})</code></p>")
+    }
     for i in 0..r.rows.len() {
         let row = r.rows[i]
         let change = if i > 0 { r.transitions[i - 1].clone() } else { "baseline" }
@@ -69,7 +121,7 @@ priv fn card(r: Report) -> str {
 priv fn page(cards: str, count: u64, green: u64, red: u64, other: u64, changes: u64) -> str {
     let s = r#"<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blood Canary · Compatibility</title>
 <style>
-*{box-sizing:border-box}body{max-width:990px;margin:0 auto;padding:42px 5% 90px;background:#f6f6f0;color:#172624;font:16px/1.55 system-ui,sans-serif}header{font:700 15px monospace;letter-spacing:2px;border-bottom:2px solid;padding-bottom:18px}header i{background:#ffd749;color:#161d1a;padding:6px 9px;margin-right:10px}h1{font-size:clamp(32px,6vw,58px);letter-spacing:-.055em;line-height:1.1;margin:38px 0 10px}p{color:#4b5e5a}label,em{display:inline-block;font:600 13px monospace;padding:9px 12px;border-radius:6px;background:#e5e9e4;cursor:pointer}input{position:absolute;opacity:0}input:focus-visible+label{outline:3px solid #c75a31}input:checked+label{background:#183a36;color:white}label{margin:12px 4px 6px 0}main{margin-top:20px}details{border-top:1px solid #cbd3cd}summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;flex-wrap:wrap;overflow-wrap:anywhere}summary:hover{color:#147158}b:before{content:"+ ";font:18px monospace}details[open] b:before{content:"− "}em{margin:2px}.pass{background:#d7efdf;color:#145c3e}.fail{background:#f9d9d8;color:#962938}.error{background:#f6e8c9;color:#77480e}article{background:white;border-radius:9px;padding:8px 22px;margin-bottom:20px}pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px}h3{font:700 14px monospace}#g:checked~main details:not(.regressed),#p:checked~main details:not(.passing),#r:checked~main details:not(.rejected),#i:checked~main details:not(.incomplete){display:none}
+*{box-sizing:border-box}body{max-width:990px;margin:0 auto;padding:42px 5% 90px;background:#f6f6f0;color:#172624;font:16px/1.55 system-ui,sans-serif}header{font:700 15px monospace;letter-spacing:2px;border-bottom:2px solid;padding-bottom:18px}header i{background:#ffd749;color:#161d1a;padding:6px 9px;margin-right:10px}h1{font-size:clamp(32px,6vw,58px);letter-spacing:-.055em;line-height:1.1;margin:38px 0 10px}p{color:#4b5e5a}label,em{display:inline-block;font:600 13px monospace;padding:9px 12px;border-radius:6px;background:#e5e9e4;cursor:pointer}input{position:absolute;opacity:0}input:focus-visible+label{outline:3px solid #c75a31}input:checked+label{background:#183a36;color:white}label{margin:12px 4px 6px 0}main{margin-top:20px}details{border-top:1px solid #cbd3cd}summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;flex-wrap:wrap;overflow-wrap:anywhere}summary:hover{color:#147158}b:before{content:"+ ";font:18px monospace}details[open] b:before{content:"− "}em{margin:2px}.pass{background:#d7efdf;color:#145c3e}.fail{background:#f9d9d8;color:#962938}.error{background:#f6e8c9;color:#77480e}article{background:white;border-radius:9px;padding:8px 22px;margin-bottom:20px}pre{overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px}h3{font:700 14px monospace}.embed code{display:block;font-size:12px;overflow-wrap:anywhere;user-select:all}#g:checked~main details:not(.regressed),#p:checked~main details:not(.passing),#r:checked~main details:not(.rejected),#i:checked~main details:not(.incomplete){display:none}
 </style><header><i>BC</i>BLOOD CANARY / 1.0</header><h1>Compatibility matrix</h1><p>Local compiler checks in supplied order. Expand a project for evidence and next steps. Incomplete means at least one result is unknown. Regression is a pass followed by a rejection. No runtime tests are implied.</p>"#
     s.push("<input name='f' type='radio' id='a' checked><label for='a'>All $count</label><input name='f' type='radio' id='p'><label for='p'>Passing $green</label><input name='f' type='radio' id='r'><label for='r'>Rejected $red</label><input name='f' type='radio' id='i'><label for='i'>Incomplete $other</label><input name='f' type='radio' id='g'><label for='g'>Regressions $changes</label><main>")
     s.push(cards)
@@ -77,7 +129,12 @@ priv fn page(cards: str, count: u64, green: u64, red: u64, other: u64, changes: 
     s
 }
 
-priv fn publish(mode: str, path: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+priv fn web(url: str) -> bool {
+    url.starts_with("https://") && plain(url, ":/._-", 200)
+}
+
+priv fn publish(mode: str, path: str, links: Embed) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    if !links.badges.is_empty() && !(web(links.badges) && web(links.page)) { std.sys.Stdio.eprintln("Badge and page locations must be plain https URLs"); return 2 }
     let data = load_text(path)?
     let body = ""
     let changes: u64 = 0
@@ -96,7 +153,7 @@ priv fn publish(mode: str, path: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } 
             if n > 1 { std.sys.Stdio.eprintln("Badge requires one report"); return 2 }
             body.push(badge(r))
         } else if mode == "plan" { body.push(render(r)) }
-        else { body.push(card(r)) }
+        else { body.push(card(r, links)) }
     }
     if n == 0 { std.sys.Stdio.eprintln("Empty report"); return 2 }
     if mode == "dashboard" { std.sys.Stdio.write_out(page(body,n,green,red,n-green-red,changes))? }
@@ -120,4 +177,45 @@ test "a card links only a plain repository name to a full commit" {
     assert title(pinned) == "<a href='https://github.com/a/b/tree/$sha'>a/b</a>"
     let odd = std.json.decode<Report>("{\"schema\":1,\"project\":\"<a>/b\",\"rows\":[],\"transitions\":[],\"exit_code\":0,\"commit\":\"$sha\"}")?
     assert title(odd) == "&lt;a&gt;/b"
+}
+
+test "a card is addressable only by a plain repository name" {
+    let ok = std.json.decode<Report>("{\"schema\":1,\"project\":\"Owner/re.po\",\"rows\":[],\"transitions\":[],\"exit_code\":0}")?
+    assert card(ok, Embed { badges: "", page: "" }).starts_with("<details id='Owner/re.po' class='passing'>")
+    assert !card(ok, Embed { badges: "", page: "" }).contains("embed")
+    let shown = card(ok, Embed { badges: "https://h.example/live/badge/trial", page: "https://h.example/live/trial.html" })
+    assert shown.contains("<code>[![Blood compatibility](https://h.example/live/badge/trial/Owner/re.po.svg)](https://h.example/live/trial.html#Owner/re.po)</code>")
+    let odd = std.json.decode<Report>("{\"schema\":1,\"project\":\"a/b' onclick='x\",\"rows\":[],\"transitions\":[],\"exit_code\":0}")?
+    assert card(odd, Embed { badges: "https://h.example/b", page: "https://h.example/p" }).starts_with("<details class='passing'><summary>")
+    assert !card(odd, Embed { badges: "https://h.example/b", page: "https://h.example/p" }).contains("embed")
+    assert web("https://h.example/live/badge")
+    assert !web("http://h.example/b")
+    assert !web("https://h.example/b'x")
+    assert !web("https://h.example/../b")
+}
+
+test "a compatibility badge states the newest compiler's verdict and never hides unknown" {
+    let row = Row { compiler: "blood-0.0.27", version: "0.0.27", verdict: "error", category: "lock-pin", evidence: "", elapsed_ms: 0 }
+    let old = Row { compiler: "blood-0.0.26", version: "0.0.26", verdict: "pass", category: "none", evidence: "", elapsed_ms: 0 }
+    let r = Report { schema: 1, project: "o/p", rows: [old, row], transitions: ["inconclusive"], exit_code: 2 }
+    let svg = compat_badge(r, "")
+    assert svg.contains("aria-label=\"Blood 0.0.27: unknown\"")
+    assert !svg.contains(">pass<")
+    let trial = compat_badge(r, "upgrade trial")
+    assert trial.contains("Blood 0.0.27 upgrade trial: unknown")
+}
+
+test "badges are written per repository and refuse unsafe names" {
+    provide { std.sys.MemFs } {
+        std.sys.Fs.make_dir_all("site")?
+        let good = "{\"schema\":1,\"project\":\"o/p\",\"rows\":[{\"compiler\":\"b\",\"version\":\"0.0.27\",\"verdict\":\"fail\",\"category\":\"syntax\",\"evidence\":\"\",\"elapsed_ms\":1}],\"transitions\":[],\"exit_code\":1}"
+        std.sys.write_text("site/rows.jsonl", "$good\n")?
+        assert (badge_files("site/rows.jsonl", "site/badge", "")? ?? 0) == 1
+        assert std.sys.Fs.read_text("site/badge/o/p.svg")?.contains("Blood 0.0.27: rejected")
+        std.sys.write_text("site/bad.jsonl", good.replace("o/p", "../p"))?
+        assert badge_files("site/bad.jsonl", "site/badge", "")? is .None
+        assert badge_files("site/rows.jsonl", "site/badge", "<b>")? is .None
+        std.sys.write_text("site/none.jsonl", "\n")?
+        assert badge_files("site/none.jsonl", "site/badge", "")? is .None
+    }
 }

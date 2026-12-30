@@ -33,13 +33,13 @@ priv fn key(value: str) -> str {
     std.enc.hex_str(std.hash.blake3(value))
 }
 
-priv fn one(dir: str, bin: str, root: str, ns: u64) -> Row needs { std.sys.Process } {
-    probe(dir, bin, "$root/${key(bin)}", ns) catch {
+priv fn one(dir: str, bin: str, root: str, ns: u64, home: str) -> Row needs { std.sys.Process } {
+    probe(dir, bin, "$root/${key(bin)}", ns, home) catch {
         std.sys.IoError { .. } => Row { compiler: bin.clone(), version: "unknown", verdict: "error", category: "process", evidence: "Could not launch process", elapsed_ms: 0 },
     }
 }
 
-priv fn matrix(dir: str, a: Vec<str>, root: str) -> Report needs { std.sys.Process, std.sys.Env, std.tasks.Tasks } {
+priv fn matrix(dir: str, a: Vec<str>, root: str, home: str) -> Report needs { std.sys.Process, std.sys.Env, std.tasks.Tasks } {
     let ns = budget_ns(std.sys.Env.var_non_empty("CANARY_TIMEOUT"))
     let rows: Vec<Row> = []
     let changes: Vec<str> = []
@@ -47,12 +47,12 @@ priv fn matrix(dir: str, a: Vec<str>, root: str) -> Report needs { std.sys.Proce
     let i: u64 = 2
     while i < a.len() {
         if i + 1 < a.len() && a[i] != a[i + 1] {
-            let (x, y) = all { one(dir, a[i], root, ns), one(dir, a[i + 1], root, ns) }
+            let (x, y) = all { one(dir, a[i], root, ns, home), one(dir, a[i + 1], root, ns, home) }
             rows.push(move x)
             rows.push(move y)
             i += 2
         } else {
-            rows.push(one(dir, a[i], root, ns))
+            rows.push(one(dir, a[i], root, ns, home))
             i += 1
         }
     }
@@ -81,9 +81,10 @@ priv fn batch(keep: bool, a: Vec<str>, root: str) -> u8 needs { std.sys.Fs, std.
     if paths.is_empty() { std.sys.Stdio.eprintln("No child manifests"); return 2 }
     let code: u8 = 0
     for i in 0..paths.len() {
-        let store = "$root/${key(std.sys.Fs.resolve(paths[i])?)}"
+        let home = std.sys.Fs.resolve(paths[i])?
+        let store = "$root/${key(home)}"
         std.sys.Fs.make_dir_all(store)?
-        let report = matrix(paths[i], a, store)
+        let report = matrix(paths[i], a, store, home)
         if !keep { std.sys.Fs.remove_tree(store)? }
         std.sys.Stdio.write_out("${std.json.encode(report)}\n")?
         if report.exit_code > code { code = report.exit_code }
@@ -104,7 +105,7 @@ priv fn dispatch(keep: bool, a: Vec<str>, root: str) -> u8 needs { std.sys.Fs, s
         if !r.stderr.is_empty() { std.sys.Stdio.eprintln(r.stderr) }
         return if success(r) { 0 } else { 2 }
     }
-    let report = matrix(a[1], a, root)
+    let report = matrix(a[1], a, root, std.sys.Fs.resolve(a[1])?)
     let text = if a[0] == "json" { std.json.encode(report) } else { render(report) }
     std.sys.Stdio.write_out("$text\n")?
     report.exit_code
@@ -119,10 +120,16 @@ pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs, std.sys.Proc
     }
     if a.len() == 1 && a[0] == "--version" { std.sys.Stdio.write_out("blood-canary 1.0.0\n")?; return 0 }
     if a.len() == 0 || a[0] == "--help" {
-        std.sys.Stdio.write_out("Blood Canary 1.0.0\ncanary check|json DIR /absolute/blood [MORE ...]\ncanary preview DIR OLD_BIN NEW_BIN\ncanary scan PARENT /absolute/blood [MORE ...]\ncanary discover DIR\ncanary mcp REPORT.json\ncanary dashboard|badge|plan REPORT\ncanary migrate DIR OLD_BIN NEW_BIN NEW_DIR\ncanary diff OLD_DIR NEW_DIR BIN\nCANARY_CACHE=/absolute/path enables persistent compiler stores.\nCANARY_TIMEOUT=SECONDS (10-1800, default 60) bounds each compiler check.\n")?
+        std.sys.Stdio.write_out("Blood Canary 1.0.0\ncanary check|json DIR /absolute/blood [MORE ...]\ncanary preview DIR OLD_BIN NEW_BIN\ncanary scan PARENT /absolute/blood [MORE ...]\ncanary discover DIR\ncanary mcp REPORT.json\ncanary dashboard|badge|plan REPORT\ncanary dashboard REPORTS.jsonl BADGES_URL PAGE_URL\ncanary badges REPORTS.jsonl OUT_DIR [NOTE]\ncanary inputs DIR\ncanary migrate DIR OLD_BIN NEW_BIN NEW_DIR\ncanary diff OLD_DIR NEW_DIR BIN\nCANARY_CACHE=/absolute/path enables persistent compiler stores.\nCANARY_TIMEOUT=SECONDS (10-1800, default 60) bounds each compiler check.\n")?
         return 0
     }
-    if a.len() == 2 && (a[0] == "dashboard" || a[0] == "badge" || a[0] == "plan") { return publish(a[0], a[1])? }
+    if a.len() == 2 && a[0] == "inputs" {
+        std.sys.Stdio.write_out("${std.json.encode(inputs(a[1])?)}\n")?
+        return 0
+    }
+    if (a.len() == 3 || a.len() == 4) && a[0] == "badges" { return badges(a[1], a[2], if a.len() == 4 { a[3].clone() } else { "" })? }
+    if a.len() == 2 && (a[0] == "dashboard" || a[0] == "badge" || a[0] == "plan") { return publish(a[0], a[1], Embed { badges: "", page: "" })? }
+    if a.len() == 4 && a[0] == "dashboard" { return publish(a[0], a[1], Embed { badges: a[2].clone(), page: a[3].clone() })? }
     if a[0] == "mcp" && a.len() == 2 { return serve(a[1])? }
     if a[0] == "discover" && a.len() == 2 {
         let paths = discover(a[1])?
