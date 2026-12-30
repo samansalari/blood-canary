@@ -5,7 +5,7 @@
 ## Choose a dataset
 
 - [Pinned metadata](https://samansalari.github.io/blood-canary/latest.json) contains platform, versions, run, metrics and paths relative to the benchmark root. Resolve data for original locks, sources for repository and commit TSV, locks for before/after lock digests. Trial rows are in history/{last_version}-trial.jsonl.
-- [Live metadata](https://samansalari.github.io/blood-canary/live/latest.json) contains a rotating sample, commit map and a data path relative to the live directory. Each run pins the selected heads. Do not infer trends across changing revisions.
+- [Live metadata](https://samansalari.github.io/blood-canary/live/latest.json) contains a rotating sample, commit map and a data path relative to the live directory. Use trial.data and trial.metrics for the same projects after recovery when present. Each run pins the selected heads. Do not infer trends across changing revisions.
 - [Measurement rules](docs/AUTOMATION.md) cover isolation, eligibility and publication.
 
 ## Interpret schema 1

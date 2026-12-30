@@ -44,7 +44,7 @@ No new eligible release means no scan or deployment. Missing shards, invalid ver
 
 At 03:43 UTC each day and after a new benchmark snapshot, discovery queries GitHub for recently updated public repositories tagged `blood-lang`. The first 16 distinct non-fork, non-archived projects with a root package or workspace manifest are selected from at most two pages of 25 candidates. Each manifest and commit ID come from the same default-branch Git tree. Topic coverage and recency bias the sample. This is neither a census nor a ranking.
 
-Four shards use the benchmark's three compiler versions. Each live run publishes original-lock results at `live/history/RUN-ATTEMPT/original.jsonl` with a sibling `summary.json` containing the commit map. Resolve the latest data URL relative to `live/`. Compare compilers within the same run. A project may change between runs or leave the sample. Never merge these counts with the fixed cohort.
+Four shards use the benchmark's three compiler versions. Each live run publishes original-lock results at `live/history/RUN-ATTEMPT/original.jsonl` and upgrade results at the sibling `trial.jsonl` with a `summary.json` containing the commit map. Resolve the latest data URL relative to `live/`. Compare compilers within the same run. A project may change between runs or leave the sample. Never merge these counts with the fixed cohort.
 
 Incomplete discovery, mismatched shards, a column with no conclusive results or more than two worker errors in one column stop deployment. A duplicate release event skips an already indexed benchmark run. Manual runs on main force a new sample. Deployments share a queue with the pinned benchmark.
 

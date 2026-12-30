@@ -125,37 +125,45 @@ def render():
         if set(shard)!=set(list(cohort)[i::4]):
             raise ValueError('wrong live shard')
         rows.update(shard)
-    reports = [report.report(n,versions,rows[n],'original') for n in cohort]
-    for record in reports:
-        record['commit'] = cohort[record['project']]
-    for i in range(len(versions)):
-        cells = [r['rows'][i] for r in reports]
-        if sum(c['category']=='worker-error' for c in cells)>2 or not any(c['verdict']!='error' for c in cells):
-            raise ValueError('unhealthy live index')
     run = os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']
     if not re.fullmatch(r'\d+-\d+',run):
         raise ValueError('bad run')
     folder = ROOT/'history'/run
     folder.mkdir(parents=True)
-    data = folder/'original.jsonl'
-    data.write_text(''.join(json.dumps(r,separators=(',',':'))+'\n' for r in reports))
     meta = dict(schema=1,cohort='live',mode='original',platform='linux-x86_64',
                 source='topic:blood-lang, recent updates with root manifest and bounded source tree',run=run,
                 benchmark_run=benchmark['run'],versions=versions,repositories=len(cohort),
-                checks=len(cohort)*len(versions),commits=cohort,metrics=report.stats(reports),
-                date=datetime.now(timezone.utc).isoformat(),data=str(data.relative_to(ROOT)))
-    html = subprocess.check_output(['./canary','dashboard',data],text=True)
-    links = ' · '.join(f'<a href="https://github.com/{n}/tree/{s}">{n}@{s[:7]}</a>' for n,s in cohort.items())
-    intro = f"""<h1>Live ecosystem index</h1>
-    <p>{LIMIT} recently updated Blood projects · Original locks · {meta['date']} · Linux x86-64</p>
-    <p>Revisions rotate. Compare compilers within a run. Use the <a href="../">pinned benchmark</a> for trends.</p>
-    <p><a href="latest.json">Metadata</a> · <a href="{meta['data']}">JSONL</a></p>
-    <details><summary>Source commits</summary>{links}</details>"""
-    marker = '<h1>Compatibility matrix</h1>'
-    if marker not in html:
-        raise ValueError('unexpected dashboard template')
+                checks=len(cohort)*len(versions),commits=cohort,date=datetime.now(timezone.utc).isoformat())
+    pages = {}
+    for mode,filename,title in [('original','index.html','Original locks'),('trial','trial.html','Upgrade trial')]:
+        reports = [report.report(n,versions,rows[n],mode) for n in cohort]
+        for record in reports:
+            record['commit'] = cohort[record['project']]
+        for i in range(len(versions)):
+            cells = [r['rows'][i] for r in reports]
+            if sum(c['category']=='worker-error' for c in cells)>2 or not any(c['verdict']!='error' for c in cells):
+                raise ValueError('unhealthy live index')
+        data = folder/(mode+'.jsonl')
+        data.write_text(''.join(json.dumps(r,separators=(',',':'))+'\n' for r in reports))
+        summary = dict(metrics=report.stats(reports),data=str(data.relative_to(ROOT)))
+        if mode=='original':
+            meta.update(summary)
+        else:
+            meta['trial']=summary
+        html = subprocess.check_output(['./canary','dashboard',data],text=True)
+        note = 'A trial may refresh dependencies or stage reviewed inputs.' if mode=='trial' else 'Original locks only.'
+        intro = f"""<h1>Live ecosystem index</h1>
+        <p>{LIMIT} recently updated Blood projects · {title} · {meta['date']} · Linux x86-64</p>
+        <p>{note} Follow a project name to its checked commit. Compare versions within a run.</p>
+        <p><a href="../">Pinned benchmark</a> · <a href="index.html">Original locks</a> ·
+        <a href="trial.html">Upgrade trial</a> · <a href="latest.json">Metadata</a> · <a href="{summary['data']}">JSONL</a></p>"""
+        marker = '<h1>Compatibility matrix</h1>'
+        if marker not in html:
+            raise ValueError('unexpected dashboard template')
+        pages[filename]=html.replace(marker,intro)
     link_benchmark(ROOT.parent)
-    (ROOT/'index.html').write_text(html.replace(marker,intro))
+    for filename,html in pages.items():
+        (ROOT/filename).write_text(html)
     for path in (ROOT/'latest.json',folder/'summary.json'):
         path.write_text(json.dumps(meta,indent=2)+'\n')
 
