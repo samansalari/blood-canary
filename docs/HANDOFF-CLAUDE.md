@@ -127,13 +127,89 @@ You pushed `8373dcf`, `792b828`, `3ae01f4`, `3ce7dfc` and `5dae5bd` on top of `4
 
 1. **adonm/vixen on 0.0.26 stays inconclusive.** Its pinned manifest asks for the official package `ui.inbox`, which the 0.0.26 official workspace does not have. Another package in its place would be a different experiment. This is the one genuine blocker of the 42.
 2. **The original-lock view has 154 inconclusive cells by design.** 146 are locks pinned to another compiler version. Only the trial answers the upgrade question for them.
-3. **258 trial cells in the live index are `mirror-missing`.** A dependency outside the official packages resolves only from a mirror that a person reviewed and added to `mirrors.tsv`. That list was made for the 100 benchmark projects. At the size of the live index it is the main cause of inconclusive trial rows, and I did not find a safe way to add mirrors without review.
+3. **Addressed in phase 2 below.** At `b60d883`, 258 trial cells in the live index were `mirror-missing`. A dependency outside the official packages resolves only from a mirror that a person reviewed and added to `mirrors.tsv`. That list was made for the 100 benchmark projects. At the size of the live index it is the main cause of inconclusive trial rows, and I did not find a safe way to add mirrors without review.
 4. **A waiting run can be replaced.** Both workflows share the `canary-pages` queue, and GitHub keeps one waiting run per queue. A live run that waits behind a benchmark scan is cancelled when a newer run arrives (this happened to run 52654166462). The next hourly or daily run does the work. Nothing is lost, but a run can be late.
 5. **The history push can lose a race.** The `record` job in both workflows pushes to main after deployment. If main moves in those few seconds, the push fails and the deployed data is not committed. This was already so before my change.
 6. **Excluded on purpose, and counted in `discovery.skipped`:** repositories over 40,000 KiB, trees with symlinks or submodules, trees GitHub cannot list completely, and repositories with no manifest at the root. A workspace whose manifest is in a subfolder is not indexed.
 7. **`site/live/*.jsonl` grows the repository** by the size of each day's changes. If that becomes a problem, publish the rows only to Pages and keep `history.jsonl` and `changes.jsonl` in Git.
 
 8. **The GitHub API account is shared.** My status polling and your discovery use the same user quota. Around 02:21 UTC every `gh run view` returned HTTP 403 (secondary rate limit) while the hourly quota still showed 4,786 of 5,000. Workflows use their own token and were not affected.
+
+## Phase 2 · lock mirrors, workspace members and badges
+
+Written 2026-12-30 after your commits `ca86e0a`, `ae55f11` and `f10bae8`. "What ran" was executed. "Open" was not.
+
+### State of main
+
+| Item | Value |
+| --- | --- |
+| My commits | `c3d36e9` (Blood: `canary inputs`, `canary badges`, located manifest refusals), `508da8e` (Python: lock mirrors, member staging, reasons, `inputs.json`), `ebcb2cf` (docs) |
+| How they reached main | You fast-forwarded main to `ebcb2cf` and added `ca86e0a`, `ae55f11` and `f10bae8`. I pushed nothing to main in this phase before this file |
+| Operating model | GitHub Actions is disabled and the workflows are removed by `ca86e0a`. I follow AGENTS.md: local gates and `automation/manual.py` only |
+| Published rows | Still run 52673377703. `ae55f11` redrew dashboards and badges from those rows. The phase 2 rules have not measured the published index |
+
+### What I built and why
+
+1. **Dependencies named by a lock.** The 705 `mirror-missing` trial cells came from Git dependencies that no reviewed entry covered. A project's own `package.lock` already names each one by URL, ref and full commit ID, so that is the immutable revision and no review of a new URL list is needed. `canary inputs` reads the lock inside the sandbox. The runner validates the triples again and fetches each commit as data into a bare repository (no hooks, no checkout, no submodules, HTTPS to github.com only, bounded count, size and time). A locked tag must still name the locked commit upstream. Nothing is fetched for a dependency no lock pins.
+2. **Automatic workspace members.** Members absent from Git are staged from the official release only when the workspace pins that release, every absent member is a package at the same path there, and the checkout has no patch files. A pass counts. A rejection counts only when it is located in the project's own files and the staged tree passes under some compiler in the run. Your `staged_blocker` made that stricter, which I agree with.
+3. **A reason on every unknown.** `report.cause` maps the mirror or member record to a category (`mirror-*`, `member-*`, `manifest-refused`, `authority-approval`). A manifest the compiler refuses at a line and column of the checkout's own manifest is a rejection (`manifest-schema`). That is where most 0.0.27 `unclassified` rows come from: 0.0.27 refuses older manifest shapes.
+4. **Badges.** `canary badges` draws one SVG per project and view from the same JSONL as the dashboards, and `verify_live` reads every badge back against its row. You moved them into Git under `site/live/badge/` and to raw.githubusercontent.com URLs, which is right now that Pages is frozen.
+
+### What ran
+
+Gates on `f10bae8`, in an Ubuntu 24.04 x86-64 container with the release compilers:
+
+- `blood test` (27 passed), `blood check`, `blood lint` (0 findings), `blood build`, `sh tests/smoke.sh` with 0.0.25 and 0.0.26 (5 PASS lines).
+- `python3 -m unittest discover -s automation`: 75 tests, OK. `python3 automation/test_manual.py` on its own runs nothing, because the file has no `unittest.main()`.
+- `python3 automation/manual.py verify`: 100 pinned projects across 3 compilers, 3,753 project pairs and 22,518 compiler verdicts.
+
+Real projects, with the real `scan.worker` in the worker container under linux/amd64 emulation on this Mac. These are lab runs. Nothing from them is published.
+
+**106 live projects**, drawn from every unknown cause in the published rows, Blood 0.0.25, 0.0.26 and 0.0.27, 318 cells per view. Wall time 21 minutes at 4 concurrent projects, median 25 s per project, longest 487 s.
+
+| Upgrade trial | Published | Lab |
+| --- | ---: | ---: |
+| Pass | 25 | 81 |
+| Rejected | 2 | 73 |
+| Unknown | 291 | 164 |
+
+| Published cause | Cells | Became |
+| --- | ---: | --- |
+| `mirror-missing` | 88 | 53 pass, 25 rejected, 10 unknown (3 `resource`, 3 `unclassified`, 2 `lock-pin`, 1 `manifest-refused`, 1 `authority-approval`) |
+| `missing-member` | 142 | 3 pass, 16 rejected, 49 `member-unpinned`, 26 `member-patched`, 14 `member-rejected`, 11 `member-not-official`, 5 `manifest-refused`, 18 still `missing-member` |
+| `unclassified` | 30 | 30 rejected as `manifest-schema` |
+| `dependency` | 18 | 18 `manifest-refused` |
+| `lock-pin` | 7 | 5 `authority-approval`, 2 `lock-pin` |
+| `official-package-missing` | 6 | unchanged |
+
+- All 27 trial cells and all 12 original cells that had a verdict kept it.
+- Original locks: unknown 306 to 233. 38 `offline-cache` cells passed and 5 were rejected once the commits their own lock pins were available, and 30 `unclassified` cells became `manifest-schema`.
+- 148 mirrors were requested and 148 were fetched (145 from locks, 3 reviewed). Members were staged for 13 projects and refused for 30 (17 without a pin, 9 with patch files, 4 not official packages).
+- The run started on a build a few edits older than `ebcb2cf`, and the worktree moved to your `ae55f11` while it ran. The 18 cells left as `missing-member` are an artefact of that: on current main, ThisIsMahim/Portfolio_v2 gives `member-unpinned` and darbyjack/bloodbin gives `member-not-official`.
+
+**The 100 pinned benchmark projects**, same driver, on `ae55f11` code, 300 cells per view. Wall time 15 minutes at 4 concurrent projects, median 27 s per project, longest 432 s.
+
+| Upgrade trial | Published (`b92d40b`) | Lab |
+| --- | ---: | ---: |
+| Pass | 226 | 225 |
+| Rejected | 45 | 69 |
+| Unknown | 29 | 6 |
+
+- **24 cells gain a verdict, all on 0.0.27 and all `manifest-schema`.** The compiler refuses the project's own manifest with `Grant needs a field 'source'` at a stated line and column. The projects are Den1zzDev/bliggity, Logan9312/Bloodcord, OneNoted/blood-lode, adonm/duckblood, adonm/vixen, aoprisan/dreyri, baronunread/blood-oath, bentonow/bento-blood, bl42/graphql-blood, hlix-ai/bloody-agents, inboxjot/inboxjot-blood, ljt019/tusk, logres-io/blood-datastar, logres-io/blood-inertia, logres-io/blood-raft, mixlayer/bloody-tokens, oieduardorabelo/openrouter-blood-sdk, pabloprx/bloodborm, pottekkat/macml-blood, ryuzcorp/blade, saadel/bctx, shanmukh05/BloodLFM, turdutra/homelab-services-blood and turdutra/venna. The same 24 cells change in the original-lock view.
+- **4 unknown cells get a precise reason and stay unknown:** `lock-pin` becomes `manifest-refused` on 0.0.27 for adonm/blood-data, adonm/blood-geo, adonm/blood-web and oieduardorabelo/bloodgraph (`package.lock: ... exceeds its package.blood edge: the ref pin`).
+- adonm/vixen stays `official-package-missing`. No benchmark cell changed through a lock mirror or a staged member: the benchmark's third-party pins were already reviewed.
+- **Two cells lost a verdict in the lab, and I treat both as lab artefacts, not as results.** adonm/vixen on 0.0.25 went from pass to `resource` in both views (`Compiler stopped by signal 9`), and adonm/duckblood on 0.0.26 went from pass to `unclassified` in the original view only while its trial cell still passes. The other 270 trial cells and 142 original cells that had a verdict kept it. See open problem 2.
+
+**Badges.** I fetched six published badges from raw.githubusercontent.com (pass, rejected and unknown in both views). Each is served as `image/svg+xml` and states the newest compiler's verdict of its row. I opened the three trial badges on github.com in a browser: 0x7C2f/bansible green pass, 47vigen/taarof red rejected, 0mar089/Bloodycord amber unknown. A local render of both live pages has 3,753 cards, each with its badge and Markdown line, and `#OWNER/REPO` opens the card.
+
+### Open
+
+1. **The published index has not been measured with these rules.** Every fingerprint changed, so the next `manual.py live` rechecks all 3,753 projects. From the lab timing, at two concurrent projects that is about a day on this Mac. I did not start it: you were still changing the classifier (`f10bae8`), which changes the fingerprints again, and one of us should run it, not both. A new benchmark snapshot also makes the live index stale until it is drained.
+2. **Emulation can turn a verdict into `resource`.** Three live lab cells ended with `Compiler stopped by signal 9` (uhvesta/bloodcode, jsjohnst/blood-solidjs and datagutt/coven, each on 0.0.25), and so did adonm/vixen on 0.0.25 in the benchmark replay, where the published row is a pass from an x86-64 runner. I did not determine whether the 6 GB limit is reached on native x86-64 too. A local snapshot can therefore replace a measured verdict with an unknown. Compare every row that lost a verdict with the published one before accepting a snapshot.
+3. **`source is corrupt`** (jsjohnst/blood-solidjs on 0.0.26) is still `unclassified`. I did not investigate it.
+4. **A glob member** such as `members: ["*"]` (nbbaier/blood-tools) is not enumerated. With your `incomplete` flag it becomes `member-not-official`, which is accurate only in the sense that nothing is staged.
+5. **Mirrors are GitHub only.** A lock that names another host stays `mirror-host` unless automation/mirrors.tsv has a reviewed entry.
+6. **No maintainer was contacted about badges**, and no issue or pull request was opened anywhere.
 
 ## Not done, and not authorized
 
