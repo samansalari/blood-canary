@@ -124,7 +124,7 @@ def main():
     </section>"""
     for mode,filename,title in [('original','index.html','Original locks'),('trial','trial.html','Upgrade trial')]:
         html=subprocess.check_output(['./canary','dashboard',files[mode]],text=True)
-        intro='Only cached or fetched dependencies matching the original lock.' if mode=='original' else 'For blocked checks only, retry with refreshed dependencies in a separate copy. An upgrade pass does not certify the original lock.'
+        intro='Only cached or fetched dependencies matching the original lock.' if mode=='original' else 'For blocked checks only, retry with refreshed dependencies or reviewed workspace inputs in a separate copy. An upgrade pass does not certify the original lock.'
         html=html.replace('<h1>Compatibility matrix</h1>',f'<h1>{title}</h1>{header}<p>{intro} <a href="{files[mode].relative_to(SITE)}">Download JSONL</a></p>')
         (SITE/filename).write_text(html)
 

@@ -40,6 +40,31 @@ class LockProvenance(unittest.TestCase):
                 self.assertFalse((root / PIN).exists())
 
 
+    def test_staged_sources_are_trial_only(self):
+        blocked = dict(version=PIN, verdict='error', category='missing-member', evidence='', elapsed_ms=0)
+        passed = dict(blocked, verdict='pass',category='none')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'src').mkdir()
+            folder = root/'inputs/pkg/svg'
+            folder.mkdir(parents=True)
+            (folder/'package.blood').write_text('fixture')
+            def inspect(path, *args):
+                return passed if (path/'pkg/svg/package.blood').exists() else blocked
+            with patch.object(worker,'ROOT',root), patch.dict(worker.os.environ,RESTORE='scar'), patch.object(
+                    worker,'seed'), patch.object(worker,'check',side_effect=inspect):
+                cell = worker.measure(PIN)
+            self.assertEqual(cell['cold'],blocked)
+            self.assertEqual(cell['original'],blocked)
+            self.assertEqual(cell['trial'],passed)
+            self.assertFalse((root/'src/pkg').exists())
+            self.assertIn('staged',report('r',[PIN],[cell],'trial')['rows'][0]['evidence'])
+
+    def test_refuse_unreviewed_patch_set(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError,'unexpected vendor patches'):
+                worker.members.prepare_blade(Path(tmp))
+
     def test_cleanup_on_exception(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

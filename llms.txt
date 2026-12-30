@@ -12,7 +12,7 @@
 
 One JSONL record per project. Each rows entry has version, compiler, verdict, category, evidence and elapsed_ms. The transitions array compares adjacent rows in supplied order. Match project, commit, mode, platform and compiler version before comparing runs. Pin the run ID and save the inputs you cite.
 
-pass means check succeeded. fail means a rejection. error means inconclusive. A pass followed by a fail is a regression candidate. Check the evidence and lock state before attributing cause. A trial may change dependencies. Report counts for all three outcomes and include the denominator. A successful check makes no runtime guarantees.
+pass means check succeeded. fail means a rejection. error means inconclusive. A pass followed by a fail is a regression candidate. Check the evidence and lock state before attributing cause. A trial may change dependencies or stage reviewed workspace inputs. Check the per-version lock state. Report counts for all three outcomes and include the denominator. A successful check makes no runtime guarantees.
 
 ## Local tools
 

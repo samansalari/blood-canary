@@ -50,10 +50,19 @@ Incomplete discovery, mismatched shards, a column with no conclusive results or 
 
 ## Offline recovery
 
-The builder derives the Git mirror directory name with Blood's `blood.pkg.git-mirror.v1` key. After the cold check, workers copy reviewed bare repositories and the matching official release mirror into a fresh per-version Git cache. The package manager resolves with `--offline` and creates its own receipts. A Git object alone does not certify a dependency. Neither manifests nor missing workspace directories are patched.
+The builder derives the Git mirror directory name with Blood's `blood.pkg.git-mirror.v1` key. After the cold check, workers copy reviewed bare repositories and the matching official release mirror into a fresh per-version Git cache. The package manager resolves with `--offline` and creates its own receipts. A Git object alone does not certify a dependency. The shipped copy is kept intact. The only workspace staging exceptions in trial mode are described below.
 
 For an audit, compare the same versioned file at two Git revisions. A forced run refreshes the release paths. Git retains the prior snapshot. Historical lock digests recorded before the worker cleanup fix may be null even when a lock was present.
 
 Live discovery skips repositories whose GitHub disk estimate exceeds 40,000 KiB. Before selecting a head it checks the recursive tree for actual Blood source, complete enumeration, fewer than 30,000 entries, at most 38 MB of file content, and no symlinks or submodules. The downloader independently enforces a 40 MB compressed limit.
 
 Use [Replay pinned project](../.github/workflows/replay.yml) on main with the exact owner/repository from the source list to rerun a single project. Three independent jobs report the compiler, commit, mode, lock hashes and result without publishing or updating benchmark statistics.
+
+## Reviewed workspace inputs
+
+Two exact repository revisions declare required workspace directories that Git does not contain. The original and cold modes retain the missing-member result. In trial mode [members.py](../automation/members.py) stages additional files only for the reviewed repository and commit pair. The archive reader accepts only bounded regular files and directories. Project setup scripts are never executed.
+
+- [Blotion setup](https://github.com/OxFrancesco/blotion/blob/0ceb18a1d53da0a4cc0bb6bebe21515fe48d23ac/setup.sh) specifies six package directories from [Blood 0.0.19](https://github.com/anomalyco/blood/tree/2d107f137191b2c89b36998034017627a48fbf34/pkg).
+- [Blade dependency staging](https://github.com/ryuzcorp/blade/blob/f37fc78488e11eeb4e1d333d63848a1352f41073/scripts/deps.sh) specifies three trees from [Blood 0.0.25](https://github.com/anomalyco/blood/tree/427981f4d5a53da52eaa1f70b75170bd23c2de46/pkg). The worker reproduces the manifest edits, checks the ordered filenames and contents of all 14 patches against a single pinned SHA-256 digest, applies them with zero fuzz and renames the vendored TLS namespace. This is a reconstruction of the project's declared setup.
+
+Lock metadata marks staged trials as `restored`, `restored-refreshed` when the lock was also regenerated, or `restored-blocked` when dependency resolution failed. A rejection in a staged checkout does not identify which component caused it. Automatic recovery never applies these recipes to a newer revision.

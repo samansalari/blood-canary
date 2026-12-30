@@ -85,7 +85,7 @@ A **regression** means a pass followed by a rejection in the order supplied. It 
 | Question | Data | How to interpret it |
 | --- | --- | --- |
 | Did a compiler change affect the same source? | [Pinned benchmark](https://samansalari.github.io/blood-canary/) · 100 revisions × 3 compilers | Uses the original lock. Compare adjacent columns. |
-| Could a dependency refresh unblock it? | [Upgrade trial](https://samansalari.github.io/blood-canary/trial.html) · same 300 cells | Eligible blocked checks retry in a disposable copy. A pass can depend on a changed lock. |
+| Could a dependency refresh unblock it? | [Upgrade trial](https://samansalari.github.io/blood-canary/trial.html) · same 300 cells | Retry in a disposable copy with a refreshed lock or [reviewed workspace inputs](docs/AUTOMATION.md#reviewed-workspace-inputs). |
 | What are people building now? | [Live index](https://samansalari.github.io/blood-canary/live/) · 16 recent projects × 3 compilers | A rotating sample of public projects tagged `blood-lang`. Compare columns within a run. |
 
 The live sample can overlap the benchmark. Adding the two totals would double-count projects. A missing dependency, an incomplete checkout or a worker failure leaves a question open.
