@@ -1,1 +1,65 @@
-{"schema":1,"date":"2026-12-29","platform":"macOS-arm64","data":"history/2026-12-29.jsonl","sources":"sources.tsv","repositories":100,"checks":300,"all_pass":28,"rejected_with_complete_matrix":5,"incomplete":67,"repeated_pass_to_fail":4}
+{
+  "schema": 1,
+  "platform": "linux-x86_64",
+  "versions": [
+    "0.0.24",
+    "0.0.25",
+    "0.0.26"
+  ],
+  "date": "2026-12-30",
+  "data": "history/0.0.26.jsonl",
+  "sources": "sources.tsv",
+  "repositories": 100,
+  "checks": 300,
+  "run": "52644754262",
+  "metrics": {
+    "cold": {
+      "verdicts": {
+        "pass": 92,
+        "fail": 7,
+        "error": 201
+      },
+      "unknowns": {
+        "lock-pin": 146,
+        "offline-cache": 46,
+        "missing-member": 6,
+        "unclassified": 3
+      },
+      "incomplete": 67,
+      "regressions": 4
+    },
+    "original": {
+      "verdicts": {
+        "pass": 127,
+        "fail": 7,
+        "error": 166
+      },
+      "unknowns": {
+        "lock-pin": 146,
+        "missing-member": 6,
+        "offline-cache": 10,
+        "worker-error": 1,
+        "unclassified": 3
+      },
+      "incomplete": 67,
+      "regressions": 4
+    },
+    "trial": {
+      "verdicts": {
+        "pass": 230,
+        "fail": 28,
+        "error": 42
+      },
+      "unknowns": {
+        "missing-member": 6,
+        "offline-cache": 10,
+        "lock-pin": 20,
+        "worker-error": 3,
+        "unclassified": 3
+      },
+      "incomplete": 14,
+      "regressions": 12
+    }
+  },
+  "locks": "history/0.0.26-locks.json"
+}
