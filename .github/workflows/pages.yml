@@ -19,9 +19,11 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       versions: ${{ steps.plan.outputs.versions }}
+      revision: ${{ steps.plan.outputs.revision }}
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: main
           persist-credentials: false
       - id: plan
         env:
@@ -29,6 +31,7 @@ jobs:
           FORCE: ${{ inputs.force }}
         run: |
           set -eo pipefail
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           gh api --paginate 'repos/anomalyco/blood/releases?per_page=100' --slurp | jq 'add' | python3 automation/scan.py plan >> "$GITHUB_OUTPUT"
   scan:
     needs: detect
@@ -42,6 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ needs.detect.outputs.revision }}
           persist-credentials: false
       - name: Check pinned projects
         env:
@@ -58,6 +62,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ needs.detect.outputs.revision }}
           persist-credentials: false
       - uses: actions/download-artifact@v8
         with:

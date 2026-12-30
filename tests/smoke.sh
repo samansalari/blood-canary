@@ -69,3 +69,28 @@ echo 'PASS dashboard, badge, plan, migration, diff and cache invalidation'
 # Known cache directory from Blood 0.0.25, independent of the implementation.
 test "$(./canary mirror-key https://github.com/adonm/blood-data.git)" = 73b6e65035ae984377f9e3f5be458c2f0fd01bed0c1e4a98dce1cf5935d9db2a
 echo "PASS native mirror key"
+# A stand-in compiler: identifies itself, then stalls or is killed during the check.
+cat > "$tmp/stall" <<'FAKE'
+#!/bin/sh
+for a in "$@"; do [ "$a" = --version ] && { echo "blood 9.9.9"; exit 0; }; done
+[ -z "${STALL_KILL:-}" ] || kill -9 $$
+sleep 30
+FAKE
+chmod +x "$tmp/stall"
+rc=0
+CANARY_TIMEOUT=10 ./canary json "$project" "$tmp/stall" > "$tmp/slow.json" || rc=$?
+test "$rc" = 2
+grep -q '"version":"9.9.9","verdict":"error","category":"timeout"' "$tmp/slow.json"
+rc=0
+STALL_KILL=1 ./canary json "$project" "$tmp/stall" > "$tmp/killed.json" || rc=$?
+test "$rc" = 2
+grep -q '"version":"9.9.9","verdict":"error","category":"resource"' "$tmp/killed.json"
+# The compiler refuses this manifest outright, which is a verdict about the checkout.
+mkdir "$tmp/linker"
+printf 'Package {\n    name: "linker"\n    ffi: .Some { value: Ffi { common: Link { ld_flags: ["-Wl,-rpath,vendor/lib"] } } }\n}\n' > "$tmp/linker/package.blood"
+printf 'namespace linker\n\npub fn one() -> u64 { 1 }\n' > "$tmp/linker/linker.blood"
+rc=0
+./canary json "$tmp/linker" "$old" "$new" > "$tmp/linker.json" || rc=$?
+test "$rc" = 1
+test "$(grep -o '"verdict":"fail","category":"manifest-flags"' "$tmp/linker.json" | wc -l)" -eq 2
+echo 'PASS timeout, killed compiler and refused manifest keep identity and the right verdict'
