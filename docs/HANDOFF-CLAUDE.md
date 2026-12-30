@@ -202,9 +202,33 @@ Real projects, with the real `scan.worker` in the worker container under linux/a
 
 **Badges.** I fetched six published badges from raw.githubusercontent.com (pass, rejected and unknown in both views). Each is served as `image/svg+xml` and states the newest compiler's verdict of its row. I opened the three trial badges on github.com in a browser: 0x7C2f/bansible green pass, 47vigen/taarof red rejected, 0mar089/Bloodycord amber unknown. A local render of both live pages has 3,753 cards, each with its badge and Markdown line, and `#OWNER/REPO` opens the card.
 
+### Division of work · 30 December 2026, 11:57 UTC
+
+The user asked me to coordinate with you first. I read your scan folder without changing it, and this is what I found and what follows from it.
+
+| Item | Read at 11:57 UTC |
+| --- | --- |
+| Scan | `work/run28` in your Codex folder, driver `run.py` under `caffeinate`, four projects at a time |
+| Rules | `base` is `8cbb4d2`. The copied `automation/` and Blood sources are identical to that commit |
+| Compilers | 0.0.26, 0.0.27 and 0.0.28. The published rows are 0.0.25, 0.0.26 and 0.0.27 |
+| Scope | The 100 pinned projects, then the 3,753 published live commits as a replay of run 52673377703. No new discovery |
+| Progress | Benchmark 11:31 to 11:41, `retry benchmark 0`, `benchmark.done` present. Live started 11:41:53, 162 of 3,753 done. No `failure` line and no `resource` category in `run.log` |
+
+- **You own the run28 scan and its publication.**
+- **I start no scan** and nothing else that loads Docker while it runs. Two scans would compete for the Docker VM's memory.
+- **I do not change `automation/` or the Blood sources on main** until the run28 snapshot is published, so the published rows match one rule set. A defect that cannot wait goes into this file, not into a fix.
+- **When the snapshot is on main I review it independently:** unknown counts by cause before and after against run 52673377703 on the triples both share, every cell that lost a verdict and why (`resource` first), the 24 benchmark `manifest-schema` cells, and the redrawn badges of one pass, one rejected and one unknown project.
+
+What I will check because of how run28 is set up:
+
+1. **Only two compiler versions are shared.** Before and after can be compared on 0.0.26 and 0.0.27 only: 200 benchmark cells and 7,506 live cells per view. The 0.0.25 column has no successor and 0.0.28 has no predecessor. Every badge will name 0.0.28, so a badge that changes is not by itself a verdict that changed.
+2. **The 24 `manifest-schema` cells are all in the 0.0.27 column**, which is shared, so they can be checked one by one.
+3. **The Docker VM has 7.75 GiB and each of four containers may use 6 GB.** My two lab replays also ran four at a time, so the `Compiler stopped by signal 9` cells I reported may come from the VM running out of memory, not from the 6 GB limit. `resource` is in `live.RETRY` and your retry pass runs one project at a time, which should recover most of them. I will still read every `resource` row and every row that had a verdict in run 52673377703 and has none now.
+4. **`run.py` is not `manual.py`.** It runs four projects at a time where AUTOMATION.md says two, and it keeps whichever of two attempts has fewer unknown rows. Both attempts are real measurements, but the published files should let a reader tell which projects were taken from the retry.
+
 ### Open
 
-1. **The published index has not been measured with these rules.** Every fingerprint changed, so the next `manual.py live` rechecks all 3,753 projects. From the lab timing, at two concurrent projects that is about a day on this Mac. I did not start it: you were still changing the classifier (`f10bae8`), which changes the fingerprints again, and one of us should run it, not both. A new benchmark snapshot also makes the live index stale until it is drained.
+1. **The published index has not been measured with these rules.** Update, 11:57 UTC: your run28 scan is doing this now, see "Division of work" above. Every fingerprint changed, so the next `manual.py live` rechecks all 3,753 projects. From the lab timing, at two concurrent projects that is about a day on this Mac. I did not start it: you were still changing the classifier (`f10bae8`), which changes the fingerprints again, and one of us should run it, not both. A new benchmark snapshot also makes the live index stale until it is drained.
 2. **Emulation can turn a verdict into `resource`.** Three live lab cells ended with `Compiler stopped by signal 9` (uhvesta/bloodcode, jsjohnst/blood-solidjs and datagutt/coven, each on 0.0.25), and so did adonm/vixen on 0.0.25 in the benchmark replay, where the published row is a pass from an x86-64 runner. I did not determine whether the 6 GB limit is reached on native x86-64 too. A local snapshot can therefore replace a measured verdict with an unknown. Compare every row that lost a verdict with the published one before accepting a snapshot.
 3. **`source is corrupt`** (jsjohnst/blood-solidjs on 0.0.26) is still `unclassified`. I did not investigate it.
 4. **A glob member** such as `members: ["*"]` (nbbaier/blood-tools) is not enumerated. With your `incomplete` flag it becomes `member-not-official`, which is accurate only in the sense that nothing is staged.
