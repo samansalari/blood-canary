@@ -66,3 +66,5 @@ Two exact repository revisions declare required workspace directories that Git d
 - [Blade dependency staging](https://github.com/ryuzcorp/blade/blob/f37fc78488e11eeb4e1d333d63848a1352f41073/scripts/deps.sh) specifies three trees from [Blood 0.0.25](https://github.com/anomalyco/blood/tree/427981f4d5a53da52eaa1f70b75170bd23c2de46/pkg). The worker reproduces the manifest edits, checks the ordered filenames and contents of all 14 patches against a single pinned SHA-256 digest, applies them with zero fuzz and renames the vendored TLS namespace. This is a reconstruction of the project's declared setup.
 
 Lock metadata marks staged trials as `restored`, `restored-refreshed` when the lock was also regenerated, or `restored-blocked` when dependency resolution failed. A rejection in a staged checkout does not identify which component caused it. Automatic recovery never applies these recipes to a newer revision.
+
+For a controlled comparison after a worker change, select **replay** on the manual Live ecosystem index workflow. It reuses the last 16 recorded SHAs and records `replay_of` in the new summary. Scheduled discovery continues to rotate the sample.

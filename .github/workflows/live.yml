@@ -1,6 +1,11 @@
 name: Live ecosystem index
 on:
   workflow_dispatch:
+    inputs:
+      replay:
+        description: Keep the latest live project SHAs for a controlled rerun
+        type: boolean
+        default: false
   schedule:
     - cron: '43 3 * * *'
   workflow_run:
@@ -19,6 +24,7 @@ jobs:
     outputs:
       versions: ${{ steps.plan.outputs.versions }}
       cohort: ${{ steps.plan.outputs.cohort }}
+      replay_of: ${{ steps.plan.outputs.replay_of }}
       revision: ${{ steps.plan.outputs.revision }}
     steps:
       - uses: actions/checkout@v6
@@ -28,6 +34,7 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
+          REPLAY_LIVE: ${{ inputs.replay }}
         run: |
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           python3 automation/live.py prepare >> "$GITHUB_OUTPUT"
@@ -69,6 +76,7 @@ jobs:
           merge-multiple: true
       - name: Validate and render live index
         env:
+          REPLAY_OF: ${{ needs.detect.outputs.replay_of }}
           COHORT: ${{ needs.detect.outputs.cohort }}
           VERSIONS: ${{ needs.detect.outputs.versions }}
         run: |

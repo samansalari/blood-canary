@@ -87,7 +87,16 @@ def prepare():
     if os.getenv('GITHUB_EVENT_NAME')=='workflow_run' and (ROOT/'latest.json').exists():
         if json.loads((ROOT/'latest.json').read_text())['benchmark_run']==benchmark['run']:
             return
-    cohort = discover()
+    if os.getenv('REPLAY_LIVE')=='true':
+        prior = json.loads((ROOT/'latest.json').read_text())
+        cohort = prior['commits']
+        if len(cohort)!=LIMIT or any(not re.fullmatch(r'[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+',name)
+                or name.split('/')[1] in ('.','..') or not re.fullmatch('[a-f0-9]{40}',sha)
+                for name,sha in cohort.items()):
+            raise ValueError('invalid live replay inputs')
+        print('replay_of='+prior['run'])
+    else:
+        cohort = discover()
     releases = json.loads(subprocess.check_output(
         ['gh','api','--paginate','--slurp','repos/anomalyco/blood/releases?per_page=100'],timeout=90))
     target = benchmark['versions'][-1]
@@ -134,6 +143,8 @@ def render():
                 source='topic:blood-lang, recent updates with root manifest and bounded source tree',run=run,
                 benchmark_run=benchmark['run'],versions=versions,repositories=len(cohort),
                 checks=len(cohort)*len(versions),commits=cohort,date=datetime.now(timezone.utc).isoformat())
+    if os.getenv('REPLAY_OF'):
+        meta['replay_of'] = os.environ['REPLAY_OF']
     pages = {}
     for mode,filename,title in [('original','index.html','Original locks'),('trial','trial.html','Upgrade trial')]:
         reports = [report.report(n,versions,rows[n],mode) for n in cohort]
