@@ -56,7 +56,7 @@ For an audit, compare the same versioned file at two Git revisions. A forced run
 
 Live discovery skips repositories whose GitHub disk estimate exceeds 40,000 KiB. Before selecting a head it checks the recursive tree for actual Blood source, complete enumeration, fewer than 30,000 entries, at most 38 MB of file content, and no symlinks or submodules. The downloader independently enforces a 40 MB compressed limit.
 
-Use [Replay pinned project](../.github/workflows/replay.yml) on main with the exact owner/repository from the source list to rerun a single project. Three independent jobs report the compiler, commit, mode, lock hashes and result without publishing or updating benchmark statistics.
+Use [Replay pinned project](../.github/workflows/replay.yml) on main with the exact owner/repository from the benchmark or the latest live index to rerun a single project. The pinned cohort takes precedence on overlap. Three independent jobs report the compiler, commit, mode, lock hashes and result without publishing or updating benchmark statistics.
 
 ## Reviewed workspace inputs
 

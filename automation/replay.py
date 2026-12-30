@@ -8,7 +8,11 @@ import scan
 
 def main():
     name = os.environ['PROJECT']
-    sha = scan.sources()[name]
+    pinned = scan.sources()
+    if name in pinned:
+        sha = pinned[name]
+    else:
+        sha = json.loads(Path('site/live/latest.json').read_text())['commits'][name]
     versions = json.loads(os.environ['VERSIONS'])
     if list(versions) != json.loads(Path('site/latest.json').read_text())['versions']:
         raise ValueError('Wait for the pending release matrix to complete')

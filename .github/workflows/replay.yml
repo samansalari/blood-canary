@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       project:
-        description: Exact owner/repository in site/sources.tsv
+        description: Exact owner/repository in the benchmark or latest live index (benchmark takes precedence)
         required: true
         type: string
 permissions:
