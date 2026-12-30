@@ -18,7 +18,7 @@ The CLI and dashboard are built from this repository in Blood 0.0.26. Python orc
 2. **Original** retries inconclusive checks after fetching locked packages. A changed lock invalidates the result. The source archive is never rewritten.
 3. **Trial** tries package update or lock generation only for eligible unresolved cells, inside the disposable project copy. Completed verdicts are reused. A failed resolution retains the original result. Regenerated rows are marked individually. Comparing these rows can reflect dependency changes as well as compiler differences.
 
-Every project has its own network-disabled, resource-limited Linux container. The runner downloads pinned public source archives, verified toolchains and official tagged package mirrors before starting the worker. The worker has a read-only root, scratch filesystems and no publishing token. The reviewed automation/mirrors.tsv list supplies pinned third-party Git dependencies from local mirrors. Arbitrary remote Git dependencies, submodules, missing manifests and unsupported platforms can still leave unknowns. Each project is retried once on worker failure.
+Every project has its own network-disabled, resource-limited Linux container. The runner downloads pinned public source archives, verified toolchains and official tagged package mirrors before starting the worker. The worker has a read-only root, scratch filesystems and no publishing token. Pinned third-party Git dependencies come from local mirrors: the reviewed automation/mirrors.tsv list, and [every revision the project's own lock pins](#dependencies-named-by-a-lock). Dependencies no lock pins, hosts other than GitHub, submodules, missing manifests and unsupported platforms can still leave unknowns, each with a [stated reason](#why-a-trial-check-stays-unknown). Each project is retried once on worker failure.
 
 ## Reading the data
 
@@ -65,9 +65,9 @@ Discovery reads GitHub metadata only. It runs no code from a project. Each accep
 
 ### Incremental checks
 
-The cache unit is a project and its pair of reports. Both commits and the ordered versions must match. The SHA-256 input key includes the commit, compiler digests, builder, container image reference, measurement code and policy version, applicable mirror entries and revision-specific workspace recipe. A missing mode or changed key schedules both modes. Bump `MEASUREMENT` for changes to the measurement environment outside the hashed files. The container tag alone cannot detect a changed image behind the same tag.
+The cache unit is a project and its pair of reports. Both commits and the ordered versions must match. The SHA-256 input key includes the commit, compiler digests, builder, container image reference, measurement code and policy version, applicable mirror entries and revision-specific workspace recipe. Mirrors and members derived from a checkout need no entry of their own: they are a function of the commit and of the hashed code that reads it. A missing mode or changed key schedules both modes. Bump `MEASUREMENT` for changes to the measurement environment outside the hashed files. The container tag alone cannot detect a changed image behind the same tag.
 
-A run inspects up to 700 new trees and checks up to 3,200 projects across at most 32 shards, with two concurrent projects per runner. Previously queued work goes first. Transient worker, timeout, resource, process and malformed-output errors in either mode get one additional incremental retry per unchanged input. Persistent errors remain visible. Use **replay** for a deliberate recheck.
+A run inspects up to 700 new trees and checks up to 3,200 projects across at most 32 shards, with two concurrent projects per runner. Previously queued work goes first. Transient worker, timeout, resource, process and malformed-output errors in either mode get one additional incremental retry per unchanged input, as does a mirror or an official release that could not be downloaded. Persistent errors remain visible. Use **replay** for a deliberate recheck.
 
 The dashboard distinguishes the discovered SHA in `index.json` from the measured SHA in each report. A waiting project can retain earlier rows when the compiler set still matches. With different toolchains the old columns are omitted. A project awaiting its first result appears in the queue. The next successful hourly release poll drains outstanding checks against the same index when tree inspection is complete and the benchmark is unchanged. Manual **resume** uses the fully inspected index without fetching new heads. A no-op skips workers, rendering and deployment. Metadata-only changes publish without workers.
 
@@ -86,7 +86,9 @@ All paths are relative to `live/`. Resolve `data` and `trial.data` from `latest.
 | `index.json` | The discovery index described above |
 | `history.jsonl` | One line per run: coverage and verdict counts per compiler for both modes |
 | `changes.jsonl` | One line per verdict that changed between two runs, with both commits |
-| `index.html`, `trial.html` | The two dashboards. Each project name links to the checked commit |
+| `inputs.json` | For each project that was given something: every mirror with its URL, commit, tree, origin and status, and the workspace members that were staged or the reason they were not |
+| `badge/original/OWNER/REPO.svg`, `badge/trial/OWNER/REPO.svg` | One [compatibility badge](#compatibility-badges) per project and view |
+| `index.html`, `trial.html` | The two dashboards. Each project name links to the checked commit, and each card carries its badge and an anchor `#OWNER/REPO` |
 
 `changes.jsonl` gives a cause for each change. `project-revision` means the project moved to another commit. `recheck-of-same-revision` means the same commit and the same compiler gave another verdict, which points at dependencies or infrastructure. The same compiler version judged both rows, so a change in this file is never evidence of a compiler regression. Compare compilers within one row, and use the pinned benchmark for trends across releases.
 
@@ -103,17 +105,87 @@ Any of these stops a run before deployment, and the last published index stays i
 - No conclusive result in the whole index.
 - A compiler set that differs from the benchmark's.
 
-Before upload, `python3 automation/verify_live.py` reconciles the two reports, rendered commit links, queue labels, metrics and discovery totals. History is committed to main only after the deployment succeeds. A concurrent push is handled by rebasing the snapshot commit and retrying up to twice. A conflict stops publication history updates for review. Deployments share a queue with the pinned benchmark. GitHub keeps one waiting run per queue, so a live run that waits behind a benchmark scan can be replaced by a newer one. The next scheduled or hourly run does the work.
+Before upload, `python3 automation/verify_live.py` reconciles the two reports, rendered commit links, queue labels, metrics and discovery totals. It also reads every badge back and stops the deployment if one says anything other than its row, if a badge has no row, or if a mirror in `inputs.json` lacks a full commit ID. History is committed to main only after the deployment succeeds. A concurrent push is handled by rebasing the snapshot commit and retrying up to twice. A conflict stops publication history updates for review. Deployments share a queue with the pinned benchmark. GitHub keeps one waiting run per queue, so a live run that waits behind a benchmark scan can be replaced by a newer one. The next scheduled or hourly run does the work.
 
 ## Offline recovery
 
-The builder derives the Git mirror directory name with Blood's `blood.pkg.git-mirror.v1` key. After the cold check, workers copy reviewed bare repositories and the matching official release mirror into a fresh per-version Git cache. The package manager resolves with `--offline` and creates its own receipts. A Git object alone does not certify a dependency. The shipped copy is kept intact. The only workspace staging exceptions in trial mode are described below.
+The builder derives the Git mirror directory name with Blood's `blood.pkg.git-mirror.v1` key. After the cold check, workers copy the supplied bare repositories and the matching official release mirror into a fresh per-version Git cache. The package manager resolves with `--offline` and creates its own receipts. A Git object alone does not certify a dependency. The shipped copy is kept intact. The only workspace staging exceptions in trial mode are described below.
 
 For an audit, compare the same versioned file at two Git revisions. A forced run refreshes the release paths. Git retains the prior snapshot. Historical lock digests recorded before the worker cleanup fix may be null even when a lock was present.
 
 The downloader enforces a 40 MB compressed limit on every source archive, independent of the limits that live discovery applies.
 
 Use [Replay pinned project](../.github/workflows/replay.yml) on main with the exact owner/repository from the benchmark or the latest live index to rerun a single project. The pinned cohort takes precedence on overlap. Three independent jobs report the compiler, commit, mode, lock hashes and result without publishing or updating benchmark statistics.
+
+## Dependencies named by a lock
+
+A project's `package.lock` names each Git dependency by URL, ref and 40-character commit. That is the only statement Canary accepts about which revision a dependency is. Before the worker starts, `canary inputs` reads the lock inside the sandbox and prints those triples as data. The runner validates them again, then downloads each commit into a bare repository and hands it to the offline worker.
+
+| Rule | How it is enforced |
+| --- | --- |
+| Immutable revision | Only a full commit ID from the lock is fetched. A tag in the lock must still name that commit upstream, otherwise the lock cannot be reproduced. A branch is held at the locked commit. |
+| Data only | `git fetch --depth=1 --no-tags --no-recurse-submodules` over HTTPS into a bare repository created without a template, so there are no hooks, no checkout, no submodules and no credentials. Object checks are on. Nothing from a dependency is executed. |
+| Bounded | At most 24 mirrors per project, 96 MB per downloaded pack and 90 seconds per fetch. |
+| One host | `https://github.com/OWNER/REPO` only. Other hosts need a reviewed entry in automation/mirrors.tsv. |
+| Shared | A commit is downloaded once per runner and reused by every project that locks it. |
+| Recorded | `inputs.json` lists the URL, commit, Git tree ID, ref, origin (`reviewed` or `lock`) and status of every mirror, staged or not. |
+
+A lock that pins an official Blood revision other than the release under test gets that revision added to the worker's copy of the official mirror. Release tags are never replaced.
+
+The upgrade trial therefore refreshes a lock against the compiler under test while third-party dependencies stay at the commits the shipped lock names. A dependency without a lock entry has no immutable revision and is not fetched.
+
+## Automatic workspace members
+
+Some projects list workspace members that Git does not contain, because a setup script copies official Blood packages into the tree. Canary never runs that script. It stages the members itself only when the checkout determines the answer:
+
+1. the root `workspace.blood` pins a `toolchain` that is an official release,
+2. every absent member is a package at the same path in that release, and
+3. the checkout carries no `.patch` or `.diff` file, which would mean the members are generated instead of copied.
+
+The official release is fetched once per runner at the commit its tag names. Members are staged in the trial copy only, and never over a file the project ships.
+
+A pass is reported as a pass. A rejection needs two more things before it counts, because a setup script may change the packages it copies:
+
+- The first rejection must be located in the project's own files. Inside a staged package the row stays unknown as `member-rejected`, because the project's files were not judged.
+- The same staged tree must pass under at least one compiler in the run. Otherwise nothing shows the staged members are the ones the project builds against, and the row stays unknown as `member-unverified`. `inputs.json` records the outcome as `control`. The two reviewed recipes below take precedence. The original and cold views always keep the missing-member result.
+
+In the 50 live projects with absent members on 30 December 2026, every project that names its Blood source revision in its own setup files (7 of 7) names the release its `toolchain` pins.
+
+## Why a trial check stays unknown
+
+A reason is a category on the row. It never turns into a pass or a rejection.
+
+| Category | Meaning |
+| --- | --- |
+| `mirror-unlocked` | The package manager asked for a revision the lock does not pin, or there is no lock |
+| `mirror-host` | The lock names a host other than GitHub |
+| `mirror-limit` | More than 24 mirrors, or a download over 96 MB |
+| `mirror-ref-moved` | A locked tag no longer names the locked commit upstream |
+| `mirror-unavailable` | The locked commit could not be downloaded. Retried once |
+| `mirror-missing` | A dependency was unavailable and the checkout could not be inspected |
+| `official-package-missing` | The official release under test has no package of that name |
+| `authority-approval` | The refreshed dependencies ask for authority that only the maintainer can approve |
+| `manifest-refused` | The package manager refuses the manifests once dependencies resolve |
+| `member-unpinned` | Members are absent and the workspace pins no official release |
+| `member-not-official` | An absent member is not a package at that path in the pinned release |
+| `member-patched` | Members are absent and the checkout carries patch files |
+| `member-rejected` | The compiler rejects a staged official package |
+| `member-unverified` | Members were staged, the result is not a pass, and no compiler under test accepts the staged tree |
+| `member-overlap` | A staged member would replace a shipped file |
+| `member-unavailable` | The pinned release could not be downloaded. Retried once |
+
+A manifest that the compiler itself refuses at a stated line and column of the checkout's own `package.blood` or `workspace.blood` is a rejection (`manifest-schema`), as is a construct the compiler reports as unsupported. A refusal located in a fetched dependency stays unknown.
+
+## Compatibility badges
+
+Every deployment draws two SVG badges per live project from the same rows as the dashboards:
+
+```text
+https://samansalari.github.io/blood-canary/live/badge/original/OWNER/REPO.svg
+https://samansalari.github.io/blood-canary/live/badge/trial/OWNER/REPO.svg
+```
+
+A badge states the verdict of the newest compiler in the index for the commit the card links to: `pass`, `rejected` or `unknown`. The trial badge is labelled `upgrade trial`. Badges are static files written by `canary badges`, are not kept in Git, and are drawn again on every benchmark or live deployment. GitHub Pages caches them for about ten minutes, and GitHub's image proxy can add to that. A project that leaves the index loses its badge at the next deployment.
 
 ## Reviewed workspace inputs
 

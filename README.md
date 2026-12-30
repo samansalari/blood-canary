@@ -85,7 +85,7 @@ A **regression** means a pass followed by a rejection in the order supplied. It 
 | Question | Data | How to interpret it |
 | --- | --- | --- |
 | Did a compiler change affect the same source? | [Pinned benchmark](https://samansalari.github.io/blood-canary/) · 100 revisions × 3 compilers | Uses the original lock. Compare adjacent columns. |
-| Could a dependency refresh unblock it? | [Upgrade trial](https://samansalari.github.io/blood-canary/trial.html) · same 300 cells | Retry in a disposable copy with a refreshed lock or [reviewed workspace inputs](docs/AUTOMATION.md#reviewed-workspace-inputs). |
+| Could a dependency refresh unblock it? | [Upgrade trial](https://samansalari.github.io/blood-canary/trial.html) · same 300 cells | Retry in a disposable copy with a refreshed lock, [the dependencies its lock pins](docs/AUTOMATION.md#dependencies-named-by-a-lock) and [pinned workspace inputs](docs/AUTOMATION.md#automatic-workspace-members). |
 | What are people building now? | [Live index](https://samansalari.github.io/blood-canary/live/) · every validated public project × 3 compilers | Find a project, open its measured commit and compare the three columns. Switch to the live trial to see which checks a lock refresh unblocks. |
 
 The live index overlaps the benchmark. Adding the two totals would double-count projects. A missing dependency, an incomplete checkout or a worker failure leaves a question open.
@@ -101,9 +101,21 @@ Search by owner or repository in the [original view](https://samansalari.github.
 | A repository appears or its default branch moves | Validate its tree and check the new commit in both modes. |
 | A compiler digest or the classifier changes | Invalidate affected results, even when the version label stays the same. |
 | A reviewed mirror or workspace recipe changes | Recheck its project. |
+| A lock pins Git dependencies | Mirror exactly those commits as data, within [stated limits](docs/AUTOMATION.md#dependencies-named-by-a-lock). |
+| Workspace members are missing from Git | Stage them from the official release the workspace pins, [when that is determined](docs/AUTOMATION.md#automatic-workspace-members). |
 | Neither inputs nor discovery metadata changed | Reuse complete pairs of results and skip publication. |
 
 Discovery combines GitHub topics, README mentions, root manifest searches, [Awesome Blood](https://github.com/neiii/awesome-blood) and benchmark repository names. To make a project discoverable, add the `blood-lang` topic and commit a root `package.blood` or `workspace.blood` alongside Blood source. [Eligibility and limits](docs/AUTOMATION.md#live-ecosystem-index) explain the public repository, tree and size checks. GitHub search can miss unindexed projects.
+
+### Add a compatibility badge
+
+Every project in the live index has a badge for each view. Open your project's card on the dashboard and copy the line under the badge, or write it yourself:
+
+```markdown
+[![Blood compatibility](https://samansalari.github.io/blood-canary/live/badge/trial/OWNER/REPO.svg)](https://samansalari.github.io/blood-canary/live/trial.html#OWNER/REPO)
+```
+
+Use `badge/original/` and `live/index.html#OWNER/REPO` for the lock you ship. The badge shows the newest compiler's verdict on the measured commit: **pass**, **rejected** or **unknown**. Unknown is never rounded to a verdict, and [each unknown has a reason](docs/AUTOMATION.md#why-a-trial-check-stays-unknown). The link opens your project's card with the evidence. Badges update with each deployment. See [how they are produced](docs/AUTOMATION.md#compatibility-badges).
 
 ### First full index · 30 December 2026
 
@@ -140,6 +152,7 @@ curl -fsSL "$base/live/latest.json" | jq '{versions, run, repositories, coverage
 | `canary discover PARENT` | Sorted JSON paths to immediate child packages and workspaces |
 | `canary scan PARENT BIN...` | One JSON line per discovered project |
 | `canary mcp REPORT.json` | Read-only stdio tool serving one saved report |
+| `canary inputs DIR` | JSON of what a checkout declares but does not contain: revisions its lock pins, absent workspace members, the toolchain pin and whether it carries patch files. Reads only |
 
 Supply 1–16 compilers oldest first. JSON schema 1 carries `project`, ordered `rows`, adjacent `transitions` and `exit_code`. Each row includes the compiler path, version, verdict, category, evidence and elapsed milliseconds.
 
@@ -156,6 +169,8 @@ Run only trusted toolchains and projects. Separate stores are not a sandbox. Chi
 | `canary plan FILE` | Diagnostic guidance for JSON or JSONL |
 | `canary dashboard FILE` | Standalone HTML with expandable rows and filters |
 | `canary badge FILE` | SVG for one report |
+| `canary badges FILE.jsonl OUT [NOTE]` | One compatibility SVG per `OWNER/REPO` report at `OUT/OWNER/REPO.svg` |
+| `canary dashboard FILE BADGES_URL PAGE_URL` | The dashboard with each card's badge and Markdown line |
 | `canary migrate DIR OLD NEW DEST` | New local tree rewritten and checked with NEW |
 | `canary diff OLD_DIR NEW_DIR BIN` | Sorted JSON array of public signature and dependency differences |
 
