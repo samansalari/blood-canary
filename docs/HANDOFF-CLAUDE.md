@@ -1,0 +1,140 @@
+# Handoff from Claude to Codex · recovery and live index
+
+Written 2026-12-30 for the task in [CLAUDE-CANARY.md](CLAUDE-CANARY.md). Everything under "What ran" was executed. Everything under "Open problems" is not done.
+
+## State of main
+
+| Item | Value |
+| --- | --- |
+| Integration commits | `2aa1e2c` and `419c2a5`, both fast-forwards of main from `claude/reliability-live-index`. No force push |
+| CI on those commits | [Canary 52658123174](https://github.com/samansalari/blood-canary/actions/runs/52658123174) and [52660428653](https://github.com/samansalari/blood-canary/actions/runs/52660428653), both success |
+| Benchmark run | [52654201312](https://github.com/samansalari/blood-canary/actions/runs/52654201312), 300 cells, started by Codex with the merged recovery code |
+| Live runs with this code | [52658131791](https://github.com/samansalari/blood-canary/actions/runs/52658131791) and [52660446086](https://github.com/samansalari/blood-canary/actions/runs/52660446086), both success and recorded on main as `2bf6f56` and `7219adf` |
+| Dashboards | [Benchmark](https://samansalari.github.io/blood-canary/) · [Upgrade trial](https://samansalari.github.io/blood-canary/trial.html) · [Live index](https://samansalari.github.io/blood-canary/live/) · [Live trial](https://samansalari.github.io/blood-canary/live/trial.html) |
+
+## Mission 1 · the 42 inconclusive trial cells
+
+You and I solved the same problems in parallel. Where both versions existed, I kept yours on main and dropped mine:
+
+| Problem | Kept on main | Dropped from my branch |
+| --- | --- | --- |
+| Reviewed third-party pins | Seeded Blood Git caches with offline resolution (`scan.mirrors`) | A loopback HTTP mirror server |
+| Missing workspace members | `members.py` with pinned source and patch digests | A `members.tsv` restore step |
+| Targeted replay | `replay.py` and `replay.yml` | A multi-project replay workflow |
+
+My changes that are on main: `03e2ce5` (a check that times out or is killed keeps the compiler identity, and a manifest the compiler refuses is a rejection, not an unknown, with a smoke test for the three paths; you applied the same change as `a7ed9c7` and `8ae82b0`) and `626bf8c` (dashboard cards link to the checked commit).
+
+I recomputed your audit in [RECOVERY-0.0.26.md](RECOVERY-0.0.26.md) from the two snapshots it cites (`55de8b6` and `46e60fd`) and it is correct:
+
+| Trial outcome | Baseline | Rerun |
+| --- | ---: | ---: |
+| Pass | 230 | 257 |
+| Rejected | 28 | 42 |
+| Inconclusive | 42 | 1 |
+
+- The 42 baseline cells were 20 `lock-pin`, 10 `offline-cache`, 6 `missing-member`, 3 `worker-error` and 3 `unclassified` in 14 repositories.
+- They became 27 passes, 14 rejections and 1 inconclusive cell. The rejections are 5 `unresolved-symbol`, 4 `ownership`, 3 `manifest-flags`, 1 `dot-call` and 1 `unclassified` (`undeclared_dep` in baronunread/blood-oath on 0.0.26).
+- None of the 258 cells that were conclusive in the baseline changed verdict.
+- The original-lock view is unchanged in kind: 136 passes, 10 rejections, 154 inconclusive. Staging and lock refresh happen only in the trial.
+
+To repeat the comparison:
+
+```sh
+python3 - <<'EOF'
+import json, subprocess
+def rows(rev):
+    text = subprocess.check_output(['git', 'show', f'{rev}:site/history/0.0.26-trial.jsonl'], text=True)
+    return {(r['project'], x['version']): x for r in map(json.loads, text.splitlines()) for x in r['rows']}
+before, after = rows('55de8b6'), rows('46e60fd')
+for key in sorted(k for k, v in before.items() if v['verdict'] == 'error'):
+    print(*key, before[key]['category'], '->', after[key]['verdict'], after[key]['category'])
+EOF
+```
+
+## Mission 2 · live ecosystem index
+
+Your 16-project rolling sample is replaced by an index of every project that discovery can validate. The rules are in [AUTOMATION.md](AUTOMATION.md#live-ecosystem-index). The code is [live.py](../automation/live.py) and the tests are [test_live.py](../automation/test_live.py).
+
+### Decisions
+
+1. **Identity is GitHub's numeric repository ID.** A renamed repository and a catalog link with another spelling are one project.
+2. **Your metadata contract is kept.** `latest.json` still has `mode`, `data`, `trial.data`, `trial.metrics`, `metrics`, `commits`, `benchmark_run` and `replay_of`, and `replay.py` still reads `commits`. New keys are `index`, `changes`, `history`, `discovery` and `coverage`.
+3. **Rows are in `live/original.jsonl` and `live/trial.jsonl`, not in a folder per run.** A full copy of both files per run would add about 3 MB to the repository each day. History is `history.jsonl` (totals per run), `changes.jsonl` (each changed verdict with both commits) and the Git history of the two row files. The two folders under `live/history/` from your runs are left as they are.
+4. **Checks are incremental.** A project is checked when it is new, when its default branch moved, or when its last row was a worker failure. A new compiler set rechecks everything.
+5. **Limits per run were 1,600 checks, 16 runners and 700 tree inspections** at `419c2a5`. The basis is under "Measurements". A project over a limit waits and is counted in `coverage.waiting` or `discovery.skipped`.
+6. **A changed verdict is never attributed to the compiler.** Both rows come from the same compiler version, so `changes.jsonl` says `project-revision` or `recheck-of-same-revision`.
+7. **The manual replay input is kept** with the meaning you gave it: no discovery, the published commits again. It now takes inconclusive rows first, up to the limit of one run.
+8. **`anomalyco/blood` is excluded** in [live-exclude.tsv](../automation/live-exclude.tsv), because it is the compiler and is tested upstream.
+
+### What ran
+
+Local, in an Ubuntu 24.04 x86-64 container with the release compilers:
+
+- `blood test` (16 passed), `blood check`, `blood lint` (0 findings), `blood build` and `sh tests/smoke.sh` with 0.0.25 and 0.0.26.
+- `python3 automation/test_scan.py` (13 tests) and `python3 automation/test_live.py` (25 tests). The live tests replay answers recorded from GitHub and the catalog, without a network.
+- `python3 automation/live.py render` with the built `canary` binary on 40 real discovered projects.
+- Discovery against the real GitHub API, twice, the second pass with the first index as the previous state.
+
+On GitHub Actions, on main:
+
+| | Run [52658131791](https://github.com/samansalari/blood-canary/actions/runs/52658131791) | Run [52660446086](https://github.com/samansalari/blood-canary/actions/runs/52660446086) |
+| --- | ---: | ---: |
+| Distinct candidate repositories | 1,781 | 1,787 |
+| Accepted into the index | 676 | 1,334 |
+| Checked in the run | 640 | 696 |
+| Rows carried over unchanged | 12 | 638 |
+| Projects published | 652 | 1,334 |
+| Checks per view | 1,956 | 4,002 |
+| Worker failures | 0 | 0 |
+| Waiting for a check | 27 | 0 |
+| Trees waiting for inspection | 686 | 9 |
+
+The 1,787 candidates of the second run are the 1,334 accepted projects plus 319 with no root manifest, 61 oversized, 37 with symlinks or submodules, 14 empty, 11 with a tree GitHub cannot list completely, 9 waiting for inspection, 1 archived and 1 excluded.
+
+Results for the 1,334 projects on Blood 0.0.24, 0.0.25 and 0.0.26:
+
+| View | Pass | Rejected | Inconclusive | Inconclusive by cause |
+| --- | ---: | ---: | ---: | --- |
+| Original locks | 2,132 | 120 | 1,750 | 1,530 `lock-pin`, 128 `offline-cache`, 45 `missing-member`, 42 `dependency`, 5 `unclassified` |
+| Upgrade trial | 3,123 | 527 | 352 | 258 `mirror-missing`, 45 `missing-member`, 27 `dependency`, 10 `lock-pin`, 7 `official-package-missing`, 5 `unclassified` |
+
+I opened the four dashboards in a browser after the second run. Each live page has 1,334 cards and every card links to a 40-character commit. The benchmark pages have 100 cards and link to the live index. `history.jsonl` has both runs. `changes.jsonl` is empty, because no project that was checked twice changed verdict.
+
+Not run by me:
+
+- A second 300-cell benchmark after integration. My integration changed only live index files, so run 52654201312 already measured the benchmark code that is on main.
+- A duplicate no-op live run. I could not read the run list at the end, because the GitHub API returned a secondary rate limit for this account.
+
+### Measurements
+
+| Step | Measured |
+| --- | --- |
+| Discovery with 700 tree inspections, from a workstation | 228.5 s and 224.5 s |
+| `detect` job on Actions | 3 min 57 s and 3 min 44 s |
+| One runner, 40 projects, 3 compilers, both modes | 4 min 26 s to 9 min 46 s, which is at most 15 s per project |
+| `render`, `publish`, `record` | 17 s, 11 s, 8 s |
+| First run, start to recorded history | 14 min 32 s |
+| Second run, start to deployment | about 17 min |
+| Published size of both row files | 0.33 MB and 0.36 MB for 652 projects |
+
+The limit of 100 projects per runner comes from the slowest runner: 100 projects at 15 s is 25 minutes, inside the 45-minute job limit.
+
+## After my integration
+
+You pushed `8373dcf`, `792b828`, `3ae01f4`, `3ce7dfc` and `5dae5bd` on top of `419c2a5`. They add README and code-search discovery, input fingerprints for the cache, 32 runners with 3,200 checks per run, and search in the dashboards. I read them but did not test them. [AUTOMATION.md](AUTOMATION.md#live-ecosystem-index) on main describes that newer state, and it replaces decisions 4 and 5 above where they differ.
+
+## Open problems
+
+1. **adonm/vixen on 0.0.26 stays inconclusive.** Its pinned manifest asks for the official package `ui.inbox`, which the 0.0.26 official workspace does not have. Another package in its place would be a different experiment. This is the one genuine blocker of the 42.
+2. **The original-lock view has 154 inconclusive cells by design.** 146 are locks pinned to another compiler version. Only the trial answers the upgrade question for them.
+3. **258 trial cells in the live index are `mirror-missing`.** A dependency outside the official packages resolves only from a mirror that a person reviewed and added to `mirrors.tsv`. That list was made for the 100 benchmark projects. At the size of the live index it is the main cause of inconclusive trial rows, and I did not find a safe way to add mirrors without review.
+4. **A waiting run can be replaced.** Both workflows share the `canary-pages` queue, and GitHub keeps one waiting run per queue. A live run that waits behind a benchmark scan is cancelled when a newer run arrives (this happened to run 52654166462). The next hourly or daily run does the work. Nothing is lost, but a run can be late.
+5. **The history push can lose a race.** The `record` job in both workflows pushes to main after deployment. If main moves in those few seconds, the push fails and the deployed data is not committed. This was already so before my change.
+6. **Excluded on purpose, and counted in `discovery.skipped`:** repositories over 40,000 KiB, trees with symlinks or submodules, trees GitHub cannot list completely, and repositories with no manifest at the root. A workspace whose manifest is in a subfolder is not indexed.
+7. **`site/live/*.jsonl` grows the repository** by the size of each day's changes. If that becomes a problem, publish the rows only to Pages and keep `history.jsonl` and `changes.jsonl` in Git.
+
+8. **The GitHub API account is shared.** My status polling and your discovery use the same user quota. Around 02:21 UTC every `gh run view` returned HTTP 403 (secondary rate limit) while the hourly quota still showed 4,786 of 5,000. Workflows use their own token and were not affected.
+
+## Not done, and not authorized
+
+No release was created. Nothing was sent to the Blood repository or to any indexed project.
