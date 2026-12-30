@@ -25,7 +25,17 @@ class Discovery(unittest.TestCase):
                        pageInfo={'hasNextPage':True,'endCursor':'second'}),
             'second': dict(nodes=[repository('other/repo')],pageInfo={'hasNextPage':False})}
         with patch.object(live,'LIMIT',2):
-            self.assertEqual(live.discover(pages.get),{'owner/test':'a'*40,'other/repo':'a'*40})
+            self.assertEqual(live.discover(pages.get,lambda name,sha:True),{'owner/test':'a'*40,'other/repo':'a'*40})
+
+    def test_source_tree_is_checked_before_sampling(self):
+        entry = dict(type='blob',path='src/main.blood',size=80,mode='100644')
+        def valid(**changes):
+            return live.eligible_tree(dict(truncated=False,tree=[dict(entry,**changes)]))
+        self.assertTrue(valid())
+        self.assertFalse(valid(size=40_000_001))
+        self.assertFalse(valid(mode='120000'))
+        self.assertFalse(valid(path='package.blood'))
+        self.assertFalse(live.eligible_tree(dict(truncated=True,tree=[entry])))
 
     def test_links_are_idempotent(self):
         with tempfile.TemporaryDirectory() as folder:

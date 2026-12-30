@@ -53,3 +53,7 @@ Incomplete discovery, mismatched shards, a column with no conclusive results or 
 The builder derives the Git mirror directory name with Blood's `blood.pkg.git-mirror.v1` key. After the cold check, workers copy reviewed bare repositories and the matching official release mirror into a fresh per-version Git cache. The package manager resolves with `--offline` and creates its own receipts. A Git object alone does not certify a dependency. Neither manifests nor missing workspace directories are patched.
 
 For an audit, compare the same versioned file at two Git revisions. A forced run refreshes the release paths. Git retains the prior snapshot. Historical lock digests recorded before the worker cleanup fix may be null even when a lock was present.
+
+Live discovery skips repositories whose GitHub disk estimate exceeds 40,000 KiB. Before selecting a head it checks the recursive tree for actual Blood source, complete enumeration, fewer than 30,000 entries, at most 38 MB of file content, and no symlinks or submodules. The downloader independently enforces a 40 MB compressed limit.
+
+Use [Replay pinned project](../.github/workflows/replay.yml) on main with the exact owner/repository from the source list to rerun a single project. Three independent jobs report the compiler, commit, mode, lock hashes and result without publishing or updating benchmark statistics.

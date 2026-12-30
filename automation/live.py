@@ -17,7 +17,7 @@ QUERY = """query($cursor:String) {
          type:REPOSITORY,first:25,after:$cursor) {
     pageInfo { hasNextPage endCursor }
     nodes { ... on Repository {
-      nameWithOwner isArchived isFork isPrivate
+      nameWithOwner isArchived isFork isPrivate diskUsage
       defaultBranchRef { target { ... on Commit {
         oid tree { entries { name type } }
       } } }
@@ -36,7 +36,24 @@ def page(cursor):
     return response['data']['search']
 
 
-def discover(fetch=page):
+def has_source(name, sha):
+    # Resolve the tree from the same commit, even if HEAD moves after discovery.
+    tree = json.loads(subprocess.check_output([
+        'gh','api',f'repos/{name}/git/trees/{sha}?recursive=1'],timeout=45))
+    return eligible_tree(tree)
+
+
+def eligible_tree(tree):
+    entries = tree['tree']
+    return (not tree['truncated'] and len(entries) < 30000
+            and sum(e.get('size',0) for e in entries) <= 38_000_000
+            and all(e['mode'] not in ('120000','160000') for e in entries)
+            and any(e['type']=='blob' and e['path'].endswith('.blood')
+                    and e['path'].split('/')[-1] not in ('package.blood','workspace.blood')
+                    for e in entries))
+
+
+def discover(fetch=page, inspect=has_source):
     selected = {}
     cursor = None
     for _ in range(2):
@@ -45,13 +62,15 @@ def discover(fetch=page):
             if not repo or repo['isFork'] or repo['isArchived'] or repo['isPrivate']:
                 continue
             name = repo['nameWithOwner']
+            if name.lower() in selected or (repo.get('diskUsage') or 0)>40000:
+                continue
             if not re.fullmatch('[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+',name) or name.split('/')[1] in ('.','..'):
                 continue
             head = (repo['defaultBranchRef'] or {}).get('target')
             if not head or not re.fullmatch('[0-9a-f]{40}',head['oid']):
                 continue
             files = {f['name'] for f in head['tree']['entries'] if f['type']=='blob'}
-            if files.intersection({'package.blood','workspace.blood'}):
+            if files.intersection({'package.blood','workspace.blood'}) and inspect(name,head['oid']):
                 selected.setdefault(name.lower(),(name,head['oid']))
             if len(selected)==LIMIT:
                 break
@@ -119,7 +138,7 @@ def render():
     data = folder/'original.jsonl'
     data.write_text(''.join(json.dumps(r,separators=(',',':'))+'\n' for r in reports))
     meta = dict(schema=1,cohort='live',mode='original',platform='linux-x86_64',
-                source='topic:blood-lang, recent updates with root manifest',run=run,
+                source='topic:blood-lang, recent updates with root manifest and bounded source tree',run=run,
                 benchmark_run=benchmark['run'],versions=versions,repositories=len(cohort),
                 checks=len(cohort)*len(versions),commits=cohort,metrics=report.stats(reports),
                 date=datetime.now(timezone.utc).isoformat(),data=str(data.relative_to(ROOT)))
