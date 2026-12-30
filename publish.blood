@@ -23,9 +23,34 @@ priv fn regressed(r: Report) -> bool {
     false
 }
 
+/// A GitHub tree link, only for a plain owner/repository name and a full commit ID.
+priv fn commit_link(project: str, commit: str) -> Option<str> {
+    if commit.len() != 40 || project.len() > 140 || project.starts_with("/") || project.ends_with("/") || project.contains("..") { return .None }
+    for i in 0..commit.len() {
+        let b = commit.byte(i)
+        if !((b >= 48 && b <= 57) || (b >= 97 && b <= 102)) { return .None }
+    }
+    let slashes: u64 = 0
+    for i in 0..project.len() {
+        let b = project.byte(i)
+        let word = (b >= 48 && b <= 57) || (b >= 65 && b <= 90) || (b >= 97 && b <= 122) || b == 45 || b == 46 || b == 95
+        if b == 47 { slashes += 1 } else if !word { return .None }
+    }
+    if slashes != 1 { return .None }
+    .Some("https://github.com/$project/tree/$commit")
+}
+
+priv fn title(r: Report) -> str {
+    let name = escape_html(r.project)
+    if r.commit is .Some(sha) {
+        if commit_link(r.project, sha) is .Some(url) { return "<a href='$url'>$name</a>" }
+    }
+    name
+}
+
 priv fn card(r: Report) -> str {
     let tag = if regressed(r) { " regressed" } else { "" }
-    let h = "<details class='${status(r)}$tag'><summary><b>${escape_html(r.project)}</b><span>"
+    let h = "<details class='${status(r)}$tag'><summary><b>${title(r)}</b><span>"
     for row in r.rows {
         h.push("<em class='${row.verdict}'>${escape_html(row.version)} · ${row.verdict}</em>")
     }
@@ -77,4 +102,22 @@ priv fn publish(mode: str, path: str) -> u8 needs { std.sys.Fs, std.sys.Stdio } 
     if mode == "dashboard" { std.sys.Stdio.write_out(page(body,n,green,red,n-green-red,changes))? }
     else { std.sys.Stdio.write_out(body)? }
     0
+}
+
+test "a card links only a plain repository name to a full commit" {
+    let sha = "0123456789abcdef0123456789abcdef01234567"
+    assert (commit_link("Owner/repo.blood", sha) ?? "") == "https://github.com/Owner/repo.blood/tree/$sha"
+    assert commit_link("owner/repo", "0123456") is .None
+    assert commit_link("owner/repo", "0123456789ABCDEF0123456789abcdef01234567") is .None
+    assert commit_link("owner", sha) is .None
+    assert commit_link("a/b/c", sha) is .None
+    assert commit_link("a/../b", sha) is .None
+    assert commit_link("a/b'onclick", sha) is .None
+    let plain = std.json.decode<Report>("{\"schema\":1,\"project\":\"a/b\",\"rows\":[],\"transitions\":[],\"exit_code\":0}")?
+    assert title(plain) == "a/b"
+    assert !std.json.encode(plain).contains("commit")
+    let pinned = std.json.decode<Report>("{\"schema\":1,\"project\":\"a/b\",\"rows\":[],\"transitions\":[],\"exit_code\":0,\"commit\":\"$sha\"}")?
+    assert title(pinned) == "<a href='https://github.com/a/b/tree/$sha'>a/b</a>"
+    let odd = std.json.decode<Report>("{\"schema\":1,\"project\":\"<a>/b\",\"rows\":[],\"transitions\":[],\"exit_code\":0,\"commit\":\"$sha\"}")?
+    assert title(odd) == "&lt;a&gt;/b"
 }
