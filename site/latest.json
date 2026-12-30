@@ -11,7 +11,7 @@
   "sources": "sources.tsv",
   "repositories": 100,
   "checks": 300,
-  "run": "52647981241",
+  "run": "52651891750",
   "metrics": {
     "cold": {
       "verdicts": {
@@ -29,32 +29,30 @@
     },
     "original": {
       "verdicts": {
-        "pass": 135,
+        "pass": 136,
         "fail": 10,
-        "error": 155
+        "error": 154
       },
       "unknowns": {
         "lock-pin": 146,
         "missing-member": 6,
-        "offline-cache": 2,
-        "worker-error": 1
+        "offline-cache": 2
       },
       "incomplete": 66,
       "regressions": 4
     },
     "trial": {
       "verdicts": {
-        "pass": 255,
+        "pass": 257,
         "fail": 36,
-        "error": 9
+        "error": 7
       },
       "unknowns": {
         "missing-member": 6,
-        "worker-error": 2,
-        "lock-pin": 1
+        "official-package-missing": 1
       },
-      "incomplete": 4,
-      "regressions": 14
+      "incomplete": 3,
+      "regressions": 15
     }
   },
   "locks": "history/0.0.26-locks.json"
