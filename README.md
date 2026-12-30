@@ -1,3 +1,5 @@
+[![BloodPkg](https://bloodpkg.org/badge/samansalari/blood-canary.svg)](https://bloodpkg.org/pkg/samansalari/blood-canary/)
+
 <p align="center">
   <img src="assets/blood-canary.png" width="100%" alt="An engraved yellow canary. One red pixel has fallen from its tail.">
 </p>
