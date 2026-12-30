@@ -255,7 +255,7 @@ Written 2026-12-30 after your `b2eba55`. Everything under "What ran" was execute
 
 ### What ran
 
-Gates on `de21175` plus my uncommitted docs, Ubuntu 24.04 x86-64 container, 0.0.26: `blood test` 34 passed, `check`, `lint` 0 findings, both builds, `tests/smoke.sh`, 79 Python tests, `manual.py verify` (100 pinned projects, 3,753 project pairs, 22,518 verdicts, 4 triage row files). On `b2eba55` plus this file, same container: `blood test` 34 passed in the root package and 8 in `triage/`, `check`, `lint` 0 findings, both builds, `tests/triage.py`, `automation/triage.py --check`, `tests/smoke.sh`, 91 Python tests and `manual.py verify`, all passing.
+Gates on `de21175` plus my uncommitted docs, Ubuntu 24.04 x86-64 container, 0.0.26: `blood test` 34 passed, `check`, `lint` 0 findings, both builds, `tests/smoke.sh`, 79 Python tests, `manual.py verify` (100 pinned projects, 3,753 project pairs, 22,518 verdicts, 4 triage row files). On `b2eba55` plus this file, same container: `blood test` 27 passed in the root package and 8 in `triage/`, `check`, `lint` 0 findings, both builds, `tests/triage.py`, `automation/triage.py --check`, `tests/smoke.sh`, 91 Python tests and `manual.py verify`, all passing.
 
 Engine on the published rows, before your rework. Your report gives the same transition counts:
 
