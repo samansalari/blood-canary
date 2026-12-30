@@ -7,6 +7,9 @@ pub struct Report {
     rows: Vec<Row>,
     transitions: Vec<str>,
     exit_code: u8,
+    /// Revision that was checked, when an index supplies one. Local reports leave it out.
+    @std.Json(omit_empty)
+    commit: Option<str> = .None,
 }
 
 priv fn render(report: Report) -> str {
