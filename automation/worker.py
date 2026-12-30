@@ -84,6 +84,7 @@ def _measure(version):
         shipped = check(project, binary, env)
     trial = shipped
     state = 'unchanged'
+    reason = None
     if shipped['verdict'] == 'error' and shipped['category'] not in ('missing-member','toolchain','timeout'):
         command = 'update' if original else 'lock'
         result = run([binary, 'pkg', command, '--offline'], project, env)
@@ -92,9 +93,15 @@ def _measure(version):
             trial = check(project, binary, env)
         else:
             state = 'resolution-failed'
+            # Retain a bounded reason, never third-party diagnostic text.
+            detail = (result.stderr or '') + (result.stdout or '')
+            if "official package '" in detail and 'not found in workspace.blood of fetched repository' in detail:
+                reason = 'official-package-missing'
+            elif 'unavailable offline' in detail:
+                reason = 'mirror-missing'
     final_lock = lock_id(project)
     return dict(cold=baseline, original=shipped, trial=trial, state=state,
-                before=original, after=final_lock)
+                before=original, after=final_lock, resolution=reason)
 
 
 if __name__ == '__main__':

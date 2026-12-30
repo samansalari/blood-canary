@@ -48,7 +48,12 @@ def report(name, versions, cells, mode):
             if mode=='trial' and cell['state']=='refreshed':
                 row['evidence']='Lock regenerated for this compiler. '+row['evidence']
             if mode=='trial' and cell['state']=='resolution-failed':
-                row['evidence']='Dependency resolution failed. Original result retained.'
+                reason = cell.get('resolution')
+                if reason in ('official-package-missing','mirror-missing') and row['verdict']=='error':
+                    row['category']=reason
+                    row['evidence']='Upgrade blocked. See the original view for the shipped lock result.'
+                else:
+                    row['evidence']='Dependency resolution failed. Original result retained.'
         rows.append(row)
     results=[r['verdict'] for r in rows]
     return dict(schema=1, project=name, rows=rows,

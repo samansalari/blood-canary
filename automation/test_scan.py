@@ -91,6 +91,16 @@ class Scan(unittest.TestCase):
         self.assertNotIn('/private',str(before))
         self.assertEqual(stats([before])['unknowns']['lock-pin'],1)
 
+    def test_recovery_diagnostic_preserves_uncertainty(self):
+        raw=dict(version=PIN, verdict='error', category='lock-pin', elapsed_ms=1, evidence='')
+        cell=dict(original=raw,trial=raw,state='resolution-failed',resolution='official-package-missing')
+        self.assertEqual(report('r',[PIN],[cell],'original')['rows'][0]['category'],'lock-pin')
+        trial=report('r',[PIN],[cell],'trial')
+        self.assertEqual(trial['rows'][0]['category'],'official-package-missing')
+        self.assertEqual(trial['exit_code'],2)
+        cell['resolution']='private path'
+        self.assertNotIn('private path',str(report('r',[PIN],[cell],'trial')))
+
     def test_missing_worker(self):
         self.assertEqual(report('a',[PIN],[None],'cold')['exit_code'],2)
         with self.assertRaises(ValueError):

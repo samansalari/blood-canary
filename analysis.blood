@@ -3,6 +3,9 @@ namespace blood_canary
 priv fn advice(kind: str) -> str {
     match kind {
         "service-wiring" => "Check the entry declaration and the service provider at the program root.",
+        "official-package-missing" => "Check whether this release still lists the dependency in its official workspace.",
+        "mirror-missing" => "Check the reviewed mirror list for the required repository, tag and commit.",
+        "manifest-flags" => "Review ld_flags in the package manifest against the target compiler rules.",
         "missing-member" => "Inspect workspace members and any submodules missing from this snapshot.",
         "api-rename" => "Preview the target compiler rewrite, inspect the diff, then check and test a disposable copy.",
         "visibility" => "Replace private field reads with a public accessor from the owning package.",
