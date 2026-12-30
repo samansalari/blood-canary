@@ -113,7 +113,7 @@ def main():
     header=f"""<section style="padding:16px;background:#fff;border-left:4px solid #e5b500">
     <strong>Blood {v} · Linux x86-64 · {meta['date']}</strong>
     <p>100 pinned projects · 300 cells · Unknowns before recovery: {counts[0]} · Original locks: {counts[1]} · Upgrade trial: {counts[2]}</p>
-    <a href="index.html">Original locks</a> · <a href="trial.html">Upgrade trial</a> · <a href="latest.json">Statistics</a> · <a href="sources.tsv">Commits</a> · <a href="https://github.com/samansalari/blood-canary/actions/runs/{meta['run']}">Run</a>
+    <a href="index.html">Original locks</a> · <a href="trial.html">Upgrade trial</a> · <a href="latest.json">Statistics</a> · <a href="live/">Live index</a> · <a href="sources.tsv">Commits</a> · <a href="https://github.com/samansalari/blood-canary/actions/runs/{meta['run']}">Run</a>
     </section>"""
     for mode,filename,title in [('original','index.html','Original locks'),('trial','trial.html','Upgrade trial')]:
         html=subprocess.check_output(['./canary','dashboard',files[mode]],text=True)

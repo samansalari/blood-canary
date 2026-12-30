@@ -27,6 +27,16 @@ class Discovery(unittest.TestCase):
         with patch.object(live,'LIMIT',2):
             self.assertEqual(live.discover(pages.get),{'owner/test':'a'*40,'other/repo':'a'*40})
 
+    def test_links_are_idempotent(self):
+        with tempfile.TemporaryDirectory() as folder:
+            paths = [Path(folder)/f for f in ('index.html','trial.html')]
+            for path in paths:
+                path.write_text('<a href="latest.json">Statistics</a>')
+            for _ in range(2):
+                live.link_benchmark(Path(folder))
+            for path in paths:
+                self.assertEqual(path.read_text().count('href="live/"'),1)
+
     def test_partial_sample_cannot_publish(self):
         with self.assertRaises(ValueError):
             live.discover(lambda _: dict(nodes=[],pageInfo={'hasNextPage':False}))

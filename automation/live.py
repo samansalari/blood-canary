@@ -82,6 +82,18 @@ def prepare():
     print('cohort='+json.dumps(cohort,separators=(',',':')))
 
 
+def link_benchmark(site):
+    # The benchmark can predate the first live deployment.
+    for filename in ('index.html', 'trial.html'):
+        path = site / filename
+        html = path.read_text()
+        marker = '<a href="latest.json">Statistics</a>'
+        if 'href="live/"' not in html:
+            if marker not in html:
+                raise ValueError('missing benchmark navigation')
+            path.write_text(html.replace(marker, marker+' · <a href="live/">Live index</a>',1))
+
+
 def render():
     cohort = json.loads(os.environ['COHORT'])
     versions = list(json.loads(os.environ['VERSIONS']))
@@ -121,6 +133,7 @@ def render():
     marker = '<h1>Compatibility matrix</h1>'
     if marker not in html:
         raise ValueError('unexpected dashboard template')
+    link_benchmark(ROOT.parent)
     (ROOT/'index.html').write_text(html.replace(marker,intro))
     for path in (ROOT/'latest.json',folder/'summary.json'):
         path.write_text(json.dumps(meta,indent=2)+'\n')
