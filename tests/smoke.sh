@@ -65,3 +65,28 @@ rc=0
 test "$rc" = 1
 grep -q 'unresolved-symbol' "$tmp/changed"
 echo 'PASS dashboard, badge, plan, migration, diff and cache invalidation'
+# A stand-in compiler: identifies itself, then stalls or is killed during the check.
+cat > "$tmp/stall" <<'FAKE'
+#!/bin/sh
+for a in "$@"; do [ "$a" = --version ] && { echo "blood 9.9.9"; exit 0; }; done
+[ -z "${STALL_KILL:-}" ] || kill -9 $$
+sleep 30
+FAKE
+chmod +x "$tmp/stall"
+rc=0
+CANARY_TIMEOUT=10 ./canary json "$project" "$tmp/stall" > "$tmp/slow.json" || rc=$?
+test "$rc" = 2
+grep -q '"version":"9.9.9","verdict":"error","category":"timeout"' "$tmp/slow.json"
+rc=0
+STALL_KILL=1 ./canary json "$project" "$tmp/stall" > "$tmp/killed.json" || rc=$?
+test "$rc" = 2
+grep -q '"version":"9.9.9","verdict":"error","category":"resource"' "$tmp/killed.json"
+# The compiler refuses this manifest outright, which is a verdict about the checkout.
+mkdir "$tmp/linker"
+printf 'Package {\n    name: "linker"\n    ffi: .Some { value: Ffi { common: Link { ld_flags: ["-Wl,-rpath,vendor/lib"] } } }\n}\n' > "$tmp/linker/package.blood"
+printf 'namespace linker\n\npub fn one() -> u64 { 1 }\n' > "$tmp/linker/linker.blood"
+rc=0
+./canary json "$tmp/linker" "$old" "$new" > "$tmp/linker.json" || rc=$?
+test "$rc" = 1
+test "$(grep -o '"verdict":"fail","category":"manifest-policy"' "$tmp/linker.json" | wc -l)" -eq 2
+echo 'PASS timeout, killed compiler and refused manifest keep identity and the right verdict'

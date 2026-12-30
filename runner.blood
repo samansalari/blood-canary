@@ -1,10 +1,21 @@
 namespace blood_canary
 
+/// Nanoseconds one compiler check may run. CANARY_TIMEOUT gives whole seconds from 10 to 1800.
+/// Anything else keeps the 60 second default.
+priv fn budget_ns(raw: Option<str>) -> u64 {
+    let seconds: u64 = 60
+    if raw is .Some(text) {
+        let n = std.num.parse_u64(text.trim()) catch { std.Malformed { .. } => 0, std.Overflow { .. } => 0 }
+        if n >= 10 && n <= 1800 { seconds = n }
+    }
+    seconds * 1000000000
+}
+
 /// Run an explicit local toolchain in a separate store. No shell expansion.
-priv fn invoke(dir: str, bin: str, db: str, args: Vec<str>) -> std.sys.Output needs { std.sys.Process } fails { std.sys.IoError } {
+priv fn invoke_within(dir: str, bin: str, db: str, args: Vec<str>, ns: u64) -> std.sys.Output needs { std.sys.Process } fails { std.sys.IoError } {
     let c = std.sys.command("/usr/bin/env")
     std.sys.in_dir(mut c, dir)
-    std.sys.timeout(mut c, 60000000000)
+    std.sys.timeout(mut c, ns)
     std.sys.arg(mut c, "BLOOD_TOOLCHAIN=local")
     std.sys.arg(mut c, "BLOOD_TOOLCHAIN_AUTO=0")
     std.sys.arg(mut c, "BLOOD_OFFLINE=1")
@@ -13,6 +24,10 @@ priv fn invoke(dir: str, bin: str, db: str, args: Vec<str>) -> std.sys.Output ne
     std.sys.arg(mut c, db)
     for a in args { std.sys.arg(mut c, a) }
     std.sys.Process.run_status(c)?
+}
+
+priv fn invoke(dir: str, bin: str, db: str, args: Vec<str>) -> std.sys.Output needs { std.sys.Process } fails { std.sys.IoError } {
+    invoke_within(dir, bin, db, args, 60000000000)?
 }
 
 priv fn success(out: std.sys.Output) -> bool {
@@ -30,13 +45,47 @@ priv fn version_of(dir: str, bin: str, db: str) -> str needs { std.sys.Process }
     ""
 }
 
-priv fn probe(dir: str, bin: str, db: str) -> Row needs { std.sys.Process } fails { std.sys.IoError } {
+/// A check the host stopped says nothing about the source. Keep the compiler identity and name the limit.
+priv fn stopped(seen: Row, kind: str, ms: u64) -> Row {
+    let why = if kind == "timeout" { "Check exceeded its time budget" } else { "Compiler stopped by a signal" }
+    Row { compiler: seen.compiler.clone(), version: seen.version.clone(), verdict: "error", category: kind.clone(), evidence: why, elapsed_ms: ms }
+}
+
+priv fn probe(dir: str, bin: str, db: str, ns: u64) -> Row needs { std.sys.Process } fails { std.sys.IoError } {
     let ver = version_of(dir, bin, db)?
     if ver.is_empty() {
         return Row { compiler: bin.clone(), version: "unknown", verdict: "error", category: "toolchain", evidence: "Cannot identify compiler", elapsed_ms: 0 }
     }
-    let out = invoke(dir, bin, db, ["--json","check"])?
+    let seen = Row { compiler: bin.clone(), version: ver.clone(), verdict: "error", category: "", evidence: "", elapsed_ms: 0 }
+    // A blown run budget arrives as IoError(TimedOut) and the child's output is gone.
+    let out = invoke_within(dir, bin, db, ["--json","check"], ns) catch {
+        std.sys.IoError { kind, path } => {
+            if kind == std.sys.IoKind.TimedOut { return stopped(seen, "timeout", ns / 1000000) }
+            fail std.sys.io(kind, path)
+        },
+    }
+    if out.timed_out { return stopped(seen, "timeout", out.elapsed_ms) }
+    if out.status is .Signal { .. } { return stopped(seen, "resource", out.elapsed_ms) }
     let (v, k, msg) = inspect_result(out.stdout, success(out))
     let detail = if v == "error" && !out.stderr.is_empty() { out.stderr.clone() } else { msg.clone() }
-    Row { compiler: bin.clone(), version: ver, verdict: if out.timed_out { "error" } else { v }, category: if out.timed_out { "timeout" } else { k }, evidence: detail, elapsed_ms: out.elapsed_ms }
+    Row { compiler: bin.clone(), version: ver, verdict: v, category: k, evidence: detail, elapsed_ms: out.elapsed_ms }
+}
+
+test "check budget accepts bounded whole seconds only" {
+    assert budget_ns(.None) == 60000000000
+    assert budget_ns(.Some("300")) == 300000000000
+    assert budget_ns(.Some(" 10 ")) == 10000000000
+    assert budget_ns(.Some("9")) == 60000000000
+    assert budget_ns(.Some("1801")) == 60000000000
+    assert budget_ns(.Some("2m")) == 60000000000
+    assert budget_ns(.Some("-5")) == 60000000000
+}
+
+test "a stopped check keeps the compiler identity and stays unknown" {
+    let seen = Row { compiler: "/b/blood", version: "0.0.26", verdict: "error", category: "", evidence: "", elapsed_ms: 0 }
+    let row = stopped(seen, "timeout", 60000)
+    assert row.version == "0.0.26"
+    assert stopped(seen, "resource", 1).evidence.contains("signal")
+    assert row.verdict == "error"
+    assert row.category == "timeout"
 }

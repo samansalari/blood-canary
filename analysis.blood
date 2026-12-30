@@ -11,6 +11,9 @@ priv fn advice(kind: str) -> str {
         "offline-cache" => "Fetch verified, locked dependencies for this compiler in a trusted environment and repeat.",
         "dependency" => "Inspect the manifest, grants and lockfile before interpreting compatibility.",
         "toolchain" => "Confirm the compiler path and project toolchain requirement.",
+        "manifest-policy" => "The compiler refused a link path or flag in a package manifest. Keep link inputs inside the package.",
+        "timeout" => "The check ran out of time. Raise CANARY_TIMEOUT or use a faster machine before judging the source.",
+        "resource" => "The host stopped the compiler. Check memory and scratch space, then repeat.",
         "none" => "Check passed. Run the project's own tests separately.",
         _ => "Reproduce the first diagnostic with the same toolchain and a clean checkout.",
     }
