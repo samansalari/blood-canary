@@ -1,0 +1,518 @@
+{
+  "benchmark": {
+    "original": {
+      "previous_run": "52670732932",
+      "run": "1798630912868828",
+      "shared": {
+        "checks": 200,
+        "before": 110,
+        "after": 86,
+        "transitions": {
+          "pass->pass": 78,
+          "fail->fail": 12,
+          "error->error": 86,
+          "error->fail": 24
+        },
+        "resolved_by_prior_reason": {
+          "unclassified": 24
+        },
+        "lost": []
+      },
+      "by_version": {
+        "0.0.26": {
+          "checks": 100,
+          "before": 44,
+          "after": 44,
+          "transitions": {
+            "pass->pass": 50,
+            "fail->fail": 6,
+            "error->error": 44
+          },
+          "resolved_by_prior_reason": {},
+          "lost": []
+        },
+        "0.0.27": {
+          "checks": 100,
+          "before": 66,
+          "after": 42,
+          "transitions": {
+            "pass->pass": 28,
+            "fail->fail": 6,
+            "error->fail": 24,
+            "error->error": 42
+          },
+          "resolved_by_prior_reason": {
+            "unclassified": 24
+          },
+          "lost": []
+        }
+      },
+      "previous_window": {
+        "pass": 130,
+        "fail": 14,
+        "error": 156
+      },
+      "current_window": {
+        "pass": 106,
+        "fail": 66,
+        "error": 128
+      }
+    },
+    "trial": {
+      "previous_run": "52670732932",
+      "run": "1798630912868828",
+      "shared": {
+        "checks": 200,
+        "before": 29,
+        "after": 5,
+        "transitions": {
+          "pass->pass": 136,
+          "fail->fail": 35,
+          "error->fail": 24,
+          "error->error": 5
+        },
+        "resolved_by_prior_reason": {
+          "unclassified": 24
+        },
+        "lost": []
+      },
+      "by_version": {
+        "0.0.26": {
+          "checks": 100,
+          "before": 1,
+          "after": 1,
+          "transitions": {
+            "pass->pass": 77,
+            "fail->fail": 22,
+            "error->error": 1
+          },
+          "resolved_by_prior_reason": {},
+          "lost": []
+        },
+        "0.0.27": {
+          "checks": 100,
+          "before": 28,
+          "after": 4,
+          "transitions": {
+            "pass->pass": 59,
+            "fail->fail": 13,
+            "error->fail": 24,
+            "error->error": 4
+          },
+          "resolved_by_prior_reason": {
+            "unclassified": 24
+          },
+          "lost": []
+        }
+      },
+      "previous_window": {
+        "pass": 226,
+        "fail": 45,
+        "error": 29
+      },
+      "current_window": {
+        "pass": 195,
+        "fail": 96,
+        "error": 9
+      }
+    }
+  },
+  "live": {
+    "original": {
+      "previous_run": "52673377703-1",
+      "run": "1798655123043115-1",
+      "shared": {
+        "checks": 7506,
+        "before": 3966,
+        "after": 2889,
+        "transitions": {
+          "pass->pass": 3239,
+          "error->fail": 919,
+          "error->error": 2881,
+          "error->pass": 166,
+          "fail->fail": 293,
+          "pass->error": 6,
+          "fail->error": 2
+        },
+        "resolved_by_prior_reason": {
+          "unclassified": 873,
+          "ownership": 14,
+          "offline-cache": 198
+        },
+        "lost": [
+          {
+            "project": "LoserDenji/blood-racer",
+            "commit": "360925fb2345af6c8b3b0fb62b83c1c9e24c0b10",
+            "version": "0.0.26",
+            "was": "pass",
+            "reason": "worker-error"
+          },
+          {
+            "project": "LoserDenji/blood-racer",
+            "commit": "360925fb2345af6c8b3b0fb62b83c1c9e24c0b10",
+            "version": "0.0.27",
+            "was": "pass",
+            "reason": "worker-error"
+          },
+          {
+            "project": "aintoniodev/teseo-blood",
+            "commit": "2605702b84c558c7668a974b290af5324dbcfa4e",
+            "version": "0.0.26",
+            "was": "fail",
+            "reason": "timeout"
+          },
+          {
+            "project": "aintoniodev/teseo-blood",
+            "commit": "2605702b84c558c7668a974b290af5324dbcfa4e",
+            "version": "0.0.27",
+            "was": "fail",
+            "reason": "timeout"
+          },
+          {
+            "project": "nntechnn/discord_rpc",
+            "commit": "6e19832b44c746c651c577cc3650cf1d667267d3",
+            "version": "0.0.26",
+            "was": "pass",
+            "reason": "worker-error"
+          },
+          {
+            "project": "nntechnn/discord_rpc",
+            "commit": "6e19832b44c746c651c577cc3650cf1d667267d3",
+            "version": "0.0.27",
+            "was": "pass",
+            "reason": "worker-error"
+          },
+          {
+            "project": "santhosh-mw/grave-shift",
+            "commit": "a194366bb29afdefdd62941ebb89eba1e844b9c2",
+            "version": "0.0.26",
+            "was": "pass",
+            "reason": "worker-error"
+          },
+          {
+            "project": "santhosh-mw/grave-shift",
+            "commit": "a194366bb29afdefdd62941ebb89eba1e844b9c2",
+            "version": "0.0.27",
+            "was": "pass",
+            "reason": "worker-error"
+          }
+        ]
+      },
+      "by_version": {
+        "0.0.26": {
+          "checks": 3753,
+          "before": 1712,
+          "after": 1570,
+          "transitions": {
+            "pass->pass": 1885,
+            "error->error": 1566,
+            "error->pass": 120,
+            "fail->fail": 152,
+            "error->fail": 26,
+            "pass->error": 3,
+            "fail->error": 1
+          },
+          "resolved_by_prior_reason": {
+            "offline-cache": 137,
+            "unclassified": 8,
+            "ownership": 1
+          },
+          "lost": [
+            {
+              "project": "LoserDenji/blood-racer",
+              "commit": "360925fb2345af6c8b3b0fb62b83c1c9e24c0b10",
+              "version": "0.0.26",
+              "was": "pass",
+              "reason": "worker-error"
+            },
+            {
+              "project": "aintoniodev/teseo-blood",
+              "commit": "2605702b84c558c7668a974b290af5324dbcfa4e",
+              "version": "0.0.26",
+              "was": "fail",
+              "reason": "timeout"
+            },
+            {
+              "project": "nntechnn/discord_rpc",
+              "commit": "6e19832b44c746c651c577cc3650cf1d667267d3",
+              "version": "0.0.26",
+              "was": "pass",
+              "reason": "worker-error"
+            },
+            {
+              "project": "santhosh-mw/grave-shift",
+              "commit": "a194366bb29afdefdd62941ebb89eba1e844b9c2",
+              "version": "0.0.26",
+              "was": "pass",
+              "reason": "worker-error"
+            }
+          ]
+        },
+        "0.0.27": {
+          "checks": 3753,
+          "before": 2254,
+          "after": 1319,
+          "transitions": {
+            "error->fail": 893,
+            "error->error": 1315,
+            "pass->pass": 1354,
+            "error->pass": 46,
+            "fail->fail": 141,
+            "pass->error": 3,
+            "fail->error": 1
+          },
+          "resolved_by_prior_reason": {
+            "unclassified": 865,
+            "ownership": 13,
+            "offline-cache": 61
+          },
+          "lost": [
+            {
+              "project": "LoserDenji/blood-racer",
+              "commit": "360925fb2345af6c8b3b0fb62b83c1c9e24c0b10",
+              "version": "0.0.27",
+              "was": "pass",
+              "reason": "worker-error"
+            },
+            {
+              "project": "aintoniodev/teseo-blood",
+              "commit": "2605702b84c558c7668a974b290af5324dbcfa4e",
+              "version": "0.0.27",
+              "was": "fail",
+              "reason": "timeout"
+            },
+            {
+              "project": "nntechnn/discord_rpc",
+              "commit": "6e19832b44c746c651c577cc3650cf1d667267d3",
+              "version": "0.0.27",
+              "was": "pass",
+              "reason": "worker-error"
+            },
+            {
+              "project": "santhosh-mw/grave-shift",
+              "commit": "a194366bb29afdefdd62941ebb89eba1e844b9c2",
+              "version": "0.0.27",
+              "was": "pass",
+              "reason": "worker-error"
+            }
+          ]
+        }
+      },
+      "previous_window": {
+        "error": 5776,
+        "pass": 5079,
+        "fail": 404
+      },
+      "current_window": {
+        "pass": 4790,
+        "fail": 2246,
+        "error": 4223
+      }
+    },
+    "trial": {
+      "previous_run": "52673377703-1",
+      "run": "1798655123043115-1",
+      "shared": {
+        "checks": 7506,
+        "before": 1599,
+        "after": 306,
+        "transitions": {
+          "pass->pass": 4610,
+          "error->fail": 1045,
+          "fail->fail": 1288,
+          "error->pass": 257,
+          "error->error": 297,
+          "pass->error": 6,
+          "fail->error": 3
+        },
+        "resolved_by_prior_reason": {
+          "unclassified": 875,
+          "ownership": 35,
+          "mirror-missing": 392
+        },
+        "lost": [
+          {
+            "project": "LoserDenji/blood-racer",
+            "commit": "360925fb2345af6c8b3b0fb62b83c1c9e24c0b10",
+            "version": "0.0.26",
+            "was": "pass",
+            "reason": "worker-error"
+          },
+          {
+            "project": "LoserDenji/blood-racer",
+            "commit": "360925fb2345af6c8b3b0fb62b83c1c9e24c0b10",
+            "version": "0.0.27",
+            "was": "pass",
+            "reason": "worker-error"
+          },
+          {
+            "project": "aintoniodev/teseo-blood",
+            "commit": "2605702b84c558c7668a974b290af5324dbcfa4e",
+            "version": "0.0.26",
+            "was": "fail",
+            "reason": "timeout"
+          },
+          {
+            "project": "aintoniodev/teseo-blood",
+            "commit": "2605702b84c558c7668a974b290af5324dbcfa4e",
+            "version": "0.0.27",
+            "was": "fail",
+            "reason": "timeout"
+          },
+          {
+            "project": "nntechnn/discord_rpc",
+            "commit": "6e19832b44c746c651c577cc3650cf1d667267d3",
+            "version": "0.0.26",
+            "was": "pass",
+            "reason": "worker-error"
+          },
+          {
+            "project": "nntechnn/discord_rpc",
+            "commit": "6e19832b44c746c651c577cc3650cf1d667267d3",
+            "version": "0.0.27",
+            "was": "pass",
+            "reason": "worker-error"
+          },
+          {
+            "project": "santhosh-mw/grave-shift",
+            "commit": "a194366bb29afdefdd62941ebb89eba1e844b9c2",
+            "version": "0.0.26",
+            "was": "pass",
+            "reason": "worker-error"
+          },
+          {
+            "project": "santhosh-mw/grave-shift",
+            "commit": "a194366bb29afdefdd62941ebb89eba1e844b9c2",
+            "version": "0.0.27",
+            "was": "pass",
+            "reason": "worker-error"
+          },
+          {
+            "project": "xorwyrm/draconisplusplus-blood",
+            "commit": "7c29ba0dacab8b974aa6376ee3ca6e95c49e94cc",
+            "version": "0.0.26",
+            "was": "fail",
+            "reason": "worker-error"
+          }
+        ]
+      },
+      "by_version": {
+        "0.0.26": {
+          "checks": 3753,
+          "before": 387,
+          "after": 134,
+          "transitions": {
+            "pass->pass": 2585,
+            "fail->fail": 776,
+            "error->pass": 166,
+            "error->error": 129,
+            "error->fail": 92,
+            "pass->error": 3,
+            "fail->error": 2
+          },
+          "resolved_by_prior_reason": {
+            "mirror-missing": 248,
+            "unclassified": 9,
+            "ownership": 1
+          },
+          "lost": [
+            {
+              "project": "LoserDenji/blood-racer",
+              "commit": "360925fb2345af6c8b3b0fb62b83c1c9e24c0b10",
+              "version": "0.0.26",
+              "was": "pass",
+              "reason": "worker-error"
+            },
+            {
+              "project": "aintoniodev/teseo-blood",
+              "commit": "2605702b84c558c7668a974b290af5324dbcfa4e",
+              "version": "0.0.26",
+              "was": "fail",
+              "reason": "timeout"
+            },
+            {
+              "project": "nntechnn/discord_rpc",
+              "commit": "6e19832b44c746c651c577cc3650cf1d667267d3",
+              "version": "0.0.26",
+              "was": "pass",
+              "reason": "worker-error"
+            },
+            {
+              "project": "santhosh-mw/grave-shift",
+              "commit": "a194366bb29afdefdd62941ebb89eba1e844b9c2",
+              "version": "0.0.26",
+              "was": "pass",
+              "reason": "worker-error"
+            },
+            {
+              "project": "xorwyrm/draconisplusplus-blood",
+              "commit": "7c29ba0dacab8b974aa6376ee3ca6e95c49e94cc",
+              "version": "0.0.26",
+              "was": "fail",
+              "reason": "worker-error"
+            }
+          ]
+        },
+        "0.0.27": {
+          "checks": 3753,
+          "before": 1212,
+          "after": 172,
+          "transitions": {
+            "error->fail": 953,
+            "pass->pass": 2025,
+            "error->pass": 91,
+            "error->error": 168,
+            "fail->fail": 512,
+            "pass->error": 3,
+            "fail->error": 1
+          },
+          "resolved_by_prior_reason": {
+            "unclassified": 866,
+            "ownership": 34,
+            "mirror-missing": 144
+          },
+          "lost": [
+            {
+              "project": "LoserDenji/blood-racer",
+              "commit": "360925fb2345af6c8b3b0fb62b83c1c9e24c0b10",
+              "version": "0.0.27",
+              "was": "pass",
+              "reason": "worker-error"
+            },
+            {
+              "project": "aintoniodev/teseo-blood",
+              "commit": "2605702b84c558c7668a974b290af5324dbcfa4e",
+              "version": "0.0.27",
+              "was": "fail",
+              "reason": "timeout"
+            },
+            {
+              "project": "nntechnn/discord_rpc",
+              "commit": "6e19832b44c746c651c577cc3650cf1d667267d3",
+              "version": "0.0.27",
+              "was": "pass",
+              "reason": "worker-error"
+            },
+            {
+              "project": "santhosh-mw/grave-shift",
+              "commit": "a194366bb29afdefdd62941ebb89eba1e844b9c2",
+              "version": "0.0.27",
+              "was": "pass",
+              "reason": "worker-error"
+            }
+          ]
+        }
+      },
+      "previous_window": {
+        "fail": 1819,
+        "pass": 7424,
+        "error": 2016
+      },
+      "current_window": {
+        "pass": 6983,
+        "fail": 3798,
+        "error": 478
+      }
+    }
+  }
+}

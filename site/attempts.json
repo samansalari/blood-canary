@@ -1,0 +1,1045 @@
+{
+  "benchmark": {},
+  "live": {
+    "aintoniodev/teseo-blood": {
+      "commit": "2605702b84c558c7668a974b290af5324dbcfa4e",
+      "selected": "first",
+      "first": {
+        "cold": [
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ]
+        ]
+      },
+      "retry": {
+        "cold": [
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ],
+          [
+            "error",
+            "timeout"
+          ]
+        ]
+      }
+    },
+    "librelifecode/av1enc": {
+      "commit": "c7e423c1fd5f4ed3b44295058353561f9d926a96",
+      "selected": "retry",
+      "first": {
+        "cold": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ]
+      },
+      "retry": {
+        "cold": [
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "pass",
+            "none"
+          ]
+        ],
+        "original": [
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "pass",
+            "none"
+          ]
+        ],
+        "trial": [
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "pass",
+            "none"
+          ]
+        ]
+      }
+    },
+    "LoserDenji/blood-racer": {
+      "commit": "360925fb2345af6c8b3b0fb62b83c1c9e24c0b10",
+      "selected": "first",
+      "first": {
+        "cold": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ]
+      },
+      "retry": {
+        "cold": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ]
+      }
+    },
+    "nntechnn/discord_rpc": {
+      "commit": "6e19832b44c746c651c577cc3650cf1d667267d3",
+      "selected": "first",
+      "first": {
+        "cold": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ]
+      },
+      "retry": {
+        "cold": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ]
+      }
+    },
+    "pc-style/tsb": {
+      "commit": "41f39b686a24542f5405f92da8faff6867f22d5e",
+      "selected": "retry",
+      "first": {
+        "cold": [
+          [
+            "error",
+            "resource"
+          ],
+          [
+            "fail",
+            "ownership"
+          ],
+          [
+            "error",
+            "resource"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "resource"
+          ],
+          [
+            "fail",
+            "ownership"
+          ],
+          [
+            "error",
+            "resource"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "resource"
+          ],
+          [
+            "fail",
+            "ownership"
+          ],
+          [
+            "error",
+            "resource"
+          ]
+        ]
+      },
+      "retry": {
+        "cold": [
+          [
+            "fail",
+            "ownership"
+          ],
+          [
+            "fail",
+            "ownership"
+          ],
+          [
+            "fail",
+            "ownership"
+          ]
+        ],
+        "original": [
+          [
+            "fail",
+            "ownership"
+          ],
+          [
+            "fail",
+            "ownership"
+          ],
+          [
+            "fail",
+            "ownership"
+          ]
+        ],
+        "trial": [
+          [
+            "fail",
+            "ownership"
+          ],
+          [
+            "fail",
+            "ownership"
+          ],
+          [
+            "fail",
+            "ownership"
+          ]
+        ]
+      }
+    },
+    "pcstyleorg/bloody-markitdown": {
+      "commit": "0ac866327d220d85d7779438d7e86d95d9691a00",
+      "selected": "retry",
+      "first": {
+        "cold": [
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "compiler-store"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ]
+        ]
+      },
+      "retry": {
+        "cold": [
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ]
+        ],
+        "trial": [
+          [
+            "fail",
+            "unclassified"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ],
+          [
+            "fail",
+            "manifest-schema"
+          ]
+        ]
+      }
+    },
+    "pde201/mcplock-blood": {
+      "commit": "010e7da01b51c084701836626b46d1caa15b704f",
+      "selected": "retry",
+      "first": {
+        "cold": [
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "compiler-store"
+          ],
+          [
+            "error",
+            "authority-approval"
+          ],
+          [
+            "error",
+            "authority-approval"
+          ]
+        ]
+      },
+      "retry": {
+        "cold": [
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ]
+        ],
+        "trial": [
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "error",
+            "authority-approval"
+          ],
+          [
+            "error",
+            "authority-approval"
+          ]
+        ]
+      }
+    },
+    "Perquiro/drawblood3d": {
+      "commit": "f69c5477db0cfe4fc41566e6a0a4784915742dbd",
+      "selected": "retry",
+      "first": {
+        "cold": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ]
+      },
+      "retry": {
+        "cold": [
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ]
+        ],
+        "trial": [
+          [
+            "fail",
+            "unclassified"
+          ],
+          [
+            "fail",
+            "unclassified"
+          ],
+          [
+            "fail",
+            "unclassified"
+          ]
+        ]
+      }
+    },
+    "phughesmcr/bqtools": {
+      "commit": "53458c5f1da6449d3ea16a786b4f838f8c281dbd",
+      "selected": "retry",
+      "first": {
+        "cold": [
+          [
+            "error",
+            "offline-cache"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "unclassified"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ]
+        ],
+        "trial": [
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "pass",
+            "none"
+          ]
+        ]
+      },
+      "retry": {
+        "cold": [
+          [
+            "error",
+            "offline-cache"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ]
+        ],
+        "original": [
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ],
+          [
+            "error",
+            "lock-pin"
+          ]
+        ],
+        "trial": [
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "pass",
+            "none"
+          ],
+          [
+            "pass",
+            "none"
+          ]
+        ]
+      }
+    },
+    "santhosh-mw/grave-shift": {
+      "commit": "a194366bb29afdefdd62941ebb89eba1e844b9c2",
+      "selected": "first",
+      "first": {
+        "cold": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ]
+      },
+      "retry": {
+        "cold": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ]
+      }
+    },
+    "xorwyrm/draconisplusplus-blood": {
+      "commit": "7c29ba0dacab8b974aa6376ee3ca6e95c49e94cc",
+      "selected": "first",
+      "first": {
+        "cold": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ]
+      },
+      "retry": {
+        "cold": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "original": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ],
+        "trial": [
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ],
+          [
+            "error",
+            "worker-error"
+          ]
+        ]
+      }
+    }
+  },
+  "engine": "8cbb4d245e8044ae955e1f2127e22ddebeb52a32",
+  "workers": 4,
+  "platform": "linux-x86_64",
+  "host": "macOS-arm64",
+  "toolchains": {
+    "0.0.26": "48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6",
+    "0.0.27": "cf8ed8424b7a6bf28425c3464ba9f4d4c005bd0a3c424a14df612ece0e28878a",
+    "0.0.28": "6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b"
+  },
+  "policy": "Four concurrent projects in the first pass. Retry transient failures serially. Additional targeted attempts covered two alternate archives and an unreadable source diagnostic in phughesmcr/bqtools. Select the entire retry only when it has fewer unknowns across cold, original and trial. Ties keep the first measurement. Each pair lists verdict and category in compiler order.",
+  "source_recovery": [
+    {
+      "project": "librelifecode/av1enc",
+      "repository": "TheCoderMage/av1enc",
+      "commit": "c7e423c1fd5f4ed3b44295058353561f9d926a96"
+    },
+    {
+      "project": "Perquiro/drawblood3d",
+      "archive_sha256": "bca4a936d823d0353dbcea700020c1811047b16fb89f6614bfc6e6f355c30bba",
+      "commit": "f69c5477db0cfe4fc41566e6a0a4784915742dbd"
+    }
+  ],
+  "archive_http_404": [
+    "LoserDenji/blood-racer",
+    "nntechnn/discord_rpc",
+    "santhosh-mw/grave-shift",
+    "xorwyrm/draconisplusplus-blood"
+  ]
+}

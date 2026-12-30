@@ -122,14 +122,33 @@ Every project in the live index has a badge for each view. Open your project's c
 
 Replace `OWNER/REPO` with the exact project name. Use `badge/original/` for the shipped lock. The dashboard snippet links to the measured commit. The image tracks the newest compiler in the published matrix and changes on a manual snapshot update. A missing prerequisite stays **unknown**. [Badge semantics](docs/AUTOMATION.md#compatibility-badges) · [Unknown reasons](docs/AUTOMATION.md#why-a-trial-check-stays-unknown)
 
-### Live snapshot · 30 December 2026
+### Blood 0.0.28 · full replay · 30 December 2026
 
-The [recorded matrix](site/live/latest.json) covers **3,753 projects**. It checked 672 and reused 3,081. Both views use the same revisions. A dashboard rebuild preserves the original results. The new recovery rules apply on the next measurement.
+**Live upgrade trials went from 1,599 unknowns to 306 on the same 7,506 checks.** Each check uses the same repository, commit and compiler version as the [previous snapshot](https://github.com/samansalari/blood-canary/tree/8cbb4d2/site). The table only includes Blood 0.0.26 and 0.0.27. The new release has no prior measurement.
 
-| Blood 0.0.25 through 0.0.27 | Pass | Rejected | Unknown | Checks |
+| Matched checks | Checks | Unknown before | Unknown now | Reduction |
 | --- | ---: | ---: | ---: | ---: |
-| Original locks | 5,079 | 404 | 5,776 | 11,259 |
-| Upgrade trial | 7,424 | 1,819 | 2,016 | 11,259 |
+| Benchmark · original | 200 | 110 | 86 | 21.8% |
+| Benchmark · trial | 200 | 29 | 5 | 82.8% |
+| Live · original | 7,506 | 3,966 | 2,889 | 27.2% |
+| Live · trial | 7,506 | 1,599 | 306 | 80.9% |
+
+Of the previously unknown live trials, **257 passed** and **1,045 were rejected**. Nine prior verdicts became unknown. Seven lost their source archives and two timed out. In the fixed benchmark, all 24 newly conclusive trials were manifest rejections. The replay used Linux x86-64 containers on Apple Silicon. Host performance and input availability can affect results.
+
+#### What changed with 0.0.28?
+
+On 0.0.28 alone the live trial recorded **2,116 passes, 1,465 rejections and 172 unknowns**. The same projects received the same trial verdicts on 0.0.27. With their original locks, 15 projects moved from passing to blocked by a version pin. The pinned benchmark trial recorded 59 passes, 37 rejections and 4 unknowns on 0.0.28.
+
+| Current three-version window · 0.0.26 through 0.0.28 | Pass | Rejected | Unknown | Checks |
+| --- | ---: | ---: | ---: | ---: |
+| Benchmark · original | 106 | 66 | 128 | 300 |
+| Benchmark · trial | 195 | 96 | 9 | 300 |
+| Live · original | 4,790 | 2,246 | 4,223 | 11,259 |
+| Live · trial | 6,983 | 3,798 | 478 | 11,259 |
+
+All 3,753 published revisions were attempted again. **3,749 source trees were available**. Four repositories returned HTTP 404 and remain in the denominator as unknown. Two other checkouts were recovered by exact commit. No old rows were reused. This replay held the index fixed and did not discover new repositories.
+
+Open **Compare snapshots** in the [offline dashboard](#open-the-dashboard) to inspect changes. [Matched counts and lost verdicts](site/comparison.json) · [Attempts and alternate sources](site/attempts.json) · [Mirrors and staged members](site/live/inputs.json) · [Replay method](docs/AUTOMATION.md#blood-0028-replay)
 
 ### Field note · Blood 0.0.24 → 0.0.26
 

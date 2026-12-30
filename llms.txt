@@ -27,3 +27,7 @@ The read-only MCP command ./canary mcp REPORT.json serves a single saved JSON re
 ## Operating model
 
 Read site/latest.json and site/live/latest.json at the same Git revision. Scans require an explicit local invocation. Never trigger GitHub Actions. The old Pages deployment is frozen. Open site/index.html locally. Badges under site/live/badge/{original,trial}/OWNER/REPO.svg show the last column of the corresponding row. A dashboard redraw preserves measured results. When metadata lists provenance, read that file for mirror commits and restored workspace inputs. Older measurements lack this evidence.
+
+## Blood 0.0.28 replay
+
+For this snapshot use site/comparison.json for comparisons on identical commits and compiler versions, site/attempts.json for retry decisions and site/live/inputs.json for mirrors and workspace members. The shared versions are 0.0.26 and 0.0.27. The newer window drops 0.0.25 and adds 0.0.28. Do not infer a compiler regression from an unavailable archive or a timeout. Check run IDs before applying a comparison to a newer snapshot.

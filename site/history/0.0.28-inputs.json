@@ -1,0 +1,1416 @@
+{
+ "OneNoted/blood-daybook": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "OneNoted/blood-lode": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "adonm/blood-bm25": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "adonm/blood-web": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "absent": [],
+   "toolchain": "0.0.25",
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "baronunread/blood-oath": {
+  "mirrors": [
+   {
+    "url": "https://github.com/ericfode/blood-passkey.git",
+    "commit": "eb1194db63c35273033510c5f1fd85fe0213f97f",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "797d3007a8ba997bb134d32a10810ffff3c982ec",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "ferdousbhai/omashop": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+    "ref": "refs/tags/v0.0.22",
+    "origin": "lock",
+    "tree": "7ae5867110eccc4d41f4ccf36cbc830ad4546449",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "logres-io/blood-datastar": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "oieduardorabelo/bloodgraph": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+    "ref": "refs/tags/v0.0.20",
+    "origin": "lock",
+    "tree": "2a45883281772122df5c58df7d4abbf94ace4000",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "absent": [],
+   "toolchain": null,
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "ricfulop/MIT-CBA-Glimmer15-Blood": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+    "ref": "refs/tags/v0.0.22",
+    "origin": "lock",
+    "tree": "7ae5867110eccc4d41f4ccf36cbc830ad4546449",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "turdutra/venna": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "41b020de0f8213cccfbd1d538d937ca0eb4b9c1a",
+    "ref": "refs/tags/v0.0.24",
+    "origin": "lock",
+    "tree": "d77d666f70a5bae9e61d253c7430127ba1210e5a",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "41b020de0f8213cccfbd1d538d937ca0eb4b9c1a",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d77d666f70a5bae9e61d253c7430127ba1210e5a",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "OneNoted/blood-etch": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "OneNoted/blood-nightjar": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "adonm/blood-data": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "absent": [],
+   "toolchain": null,
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "adonm/blood-woff": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "bentonow/bento-blood": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": "refs/tags/v0.0.19",
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": null,
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "logres-io/blood-inertia": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "oieduardorabelo/openrouter-blood-sdk": {
+  "mirrors": [
+   {
+    "url": "https://github.com/oieduardorabelo/blood-dotenv.git",
+    "commit": "fc67135cd48518bfbfc69ea36057dbd7af5d384e",
+    "ref": "refs/tags/v0.0.5",
+    "origin": "reviewed",
+    "tree": "c1a584ef4e928642f98e5a1999b6f85f7446e562",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+    "ref": "refs/tags/v0.0.20",
+    "origin": "lock",
+    "tree": "2a45883281772122df5c58df7d4abbf94ace4000",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "aca318dd3399d2e5fd63f1c4ac201eb34419c615",
+    "ref": null,
+    "origin": "lock",
+    "tree": "2a45883281772122df5c58df7d4abbf94ace4000",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "absent": [],
+   "toolchain": null,
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "ryuzcorp/blade": {
+  "mirrors": [
+   {
+    "url": "https://github.com/ryuzcorp/bless.git",
+    "commit": "8b02d6ed6e07d6123ffa57f1ffe55e1688119848",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "f1c37ed1f78178b6fbcc01d5c5a5a97acc023deb",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/ryuzcorp/bless.git",
+    "commit": "8b02d6ed6e07d6123ffa57f1ffe55e1688119848",
+    "ref": "refs/tags/v0.1.0-beta.8",
+    "origin": "reviewed",
+    "tree": "f1c37ed1f78178b6fbcc01d5c5a5a97acc023deb",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/ryuzcorp/bxum.git",
+    "commit": "8a949dfa3b53789d475d22d23772c3fee20b2c27",
+    "ref": "refs/tags/v0.7.0",
+    "origin": "reviewed",
+    "tree": "a97d2af27c0f7c29247287607dedc317b3ca6de7",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "status": "staged",
+   "origin": "reviewed"
+  }
+ },
+ "shanmukh05/BloodLFM": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+    "ref": null,
+    "origin": "lock",
+    "tree": "7ae5867110eccc4d41f4ccf36cbc830ad4546449",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+    "ref": "refs/tags/v0.0.22",
+    "origin": "lock",
+    "tree": "7ae5867110eccc4d41f4ccf36cbc830ad4546449",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "yusakman/blood-gltf": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "37743b769c9addf5c6ed0357caede6d6e8979992",
+    "ref": "refs/tags/v0.0.21",
+    "origin": "lock",
+    "tree": "3aa0072fac6ee2a3a15b15cb3d468636ba2bd55d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "Den1zzDev/bliggity": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "OneNoted/blood-farad": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "OneNoted/blood-quarry": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "adonm/blood-font-raster": {
+  "mirrors": [
+   {
+    "url": "https://github.com/adonm/blood-woff.git",
+    "commit": "0f4c93d0d274ec03a1943d55e62f4fc19e95e441",
+    "ref": "refs/tags/v0.1.2",
+    "origin": "reviewed",
+    "tree": "b3769263ac1b020f4377adc7370ea1a9a5bc88ed",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://knot1.tangled.sh/did:plc:uvswugzpidf7go6hapeyoqgn",
+    "commit": "ae37ad24cc92e8dc81012828b6f8009e7d03afa7",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "6133637132875e134b5ecb4371cb08dea6881aa9",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "adonm/blood-xlsx": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "binoverfl0w/sennctl": {
+  "mirrors": [],
+  "members": {
+   "absent": [],
+   "toolchain": "0.0.23",
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "infinitytmbots/mongo.blood": {
+  "mirrors": [
+   {
+    "url": "https://github.com/infinitytmbots/bson.blood",
+    "commit": "729782e124a14ab64ab261182d9937ef1f813f7a",
+    "ref": "refs/tags/v0.1.3",
+    "origin": "reviewed",
+    "tree": "59889e4fab689f8ab12fb41220baa59dcb33ade8",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/infinitytmbots/bson.blood",
+    "commit": "50af60159d60721acb91f50c827646e07168bcb4",
+    "ref": "refs/tags/v0.1.4",
+    "origin": "reviewed",
+    "tree": "ce828711daa81c0dd912337774a0e2ff518f035a",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "logres-io/blood-raft": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "saadel/bctx": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "yusakman/blood-math3d": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": "refs/tags/v0.0.19",
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "Den1zzDev/qr.den1zz.dev": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "OneNoted/blood-folio": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "adonm/blood-geo": {
+  "mirrors": [
+   {
+    "url": "https://github.com/adonm/blood-data.git",
+    "commit": "d6c290f0786e7137c7df849df94fe5931b114ff0",
+    "ref": "refs/tags/v0.1.2",
+    "origin": "reviewed",
+    "tree": "e66dd0d2c2f0e8b78101598badc9e2d078298037",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "absent": [],
+   "toolchain": null,
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "adonm/duckblood": {
+  "mirrors": [
+   {
+    "url": "https://github.com/adonm/blood-aws.git",
+    "commit": "7d1369cff11fad7aa32c75a870f055c8ce8032b7",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "66da8dddc6d10661ca33536116006abb5e03bd2c",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/adonm/blood-bm25.git",
+    "commit": "fc1e5f56b66db800135d4d55b47ff6acfc9095cc",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "da8edd9b197af5006e4e7388942062fa29ecfcc6",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/adonm/blood-data.git",
+    "commit": "fccaa6bb208d5a6075fe34f8d002b8ec2292b057",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "5513bccc48cc181cb1023d38122ce4e4d8d1fc5e",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/adonm/blood-geo.git",
+    "commit": "36ecda454ab64889be8f39ecaf996e6c6472fe78",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "115639893c629dd2319a5a8d39a91b7b0961f3a4",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/adonm/blood-hnsw.git",
+    "commit": "b6ce5e95c540f28abc9eddb0843d27e9dd3b668c",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "55692a3438b0df2a792d5cc6bd8bc5c91cc822dd",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/adonm/blood-sql.git",
+    "commit": "7227c0f74ddff3916cac039b43736b5441d5fd87",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "0f635e08fd365575ea9a094e9664e2f5b09863ef",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/adonm/blood-xlsx.git",
+    "commit": "5b662a9e6a88427508e52405c3d68e1e5cc6ef30",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "fcbbe773cd1ccdf58550cbba3978f1abebd497f3",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "absent": [],
+   "toolchain": "0.0.26",
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "bl42/graphql-blood": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "hlix-ai/bloody-agents": {
+  "mirrors": [
+   {
+    "url": "https://github.com/oorestisime/type-o.git",
+    "commit": "b00f02506e10f2ee028bcda2f06c4b6ded5f6430",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "0ed68c4fbfec0e8902e0cc20dfed98335249d914",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "absent": [],
+   "toolchain": "0.0.25",
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "inxilpro/napkin": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": null,
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": "refs/tags/v0.0.19",
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "michidk/clot": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": "refs/tags/v0.0.19",
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": null,
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "pabloprx/bloodborm": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+    "ref": null,
+    "origin": "lock",
+    "tree": "7ae5867110eccc4d41f4ccf36cbc830ad4546449",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+    "ref": "refs/tags/v0.0.22",
+    "origin": "lock",
+    "tree": "7ae5867110eccc4d41f4ccf36cbc830ad4546449",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "socialitehermit/blood-infer": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": "refs/tags/v0.0.19",
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "yuseferi/blood-contrib": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+    "ref": "refs/tags/v0.0.23",
+    "origin": "lock",
+    "tree": "1837bf45c5913f4dbf947c8503bcf0dd1540f6aa",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "absent": [],
+   "toolchain": "0.0.23",
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "OneNoted/blood-galley": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "adonm/blood-hnsw": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "adonm/vixen": {
+  "mirrors": [
+   {
+    "url": "https://github.com/adonm/blood-font-raster.git",
+    "commit": "63c9e3f178a7e896459ea5a5b7bef2318ad24568",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "779e47756e12b2833cd175b5e5fc867c411d0e7d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/adonm/blood-wayland-shm.git",
+    "commit": "5feeccc362f944511c3c6745515976c228078ea7",
+    "ref": "refs/tags/v0.3.2",
+    "origin": "reviewed",
+    "tree": "d41e185922d601a2ee49bf93eab6773a136efc8e",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/adonm/blood-web.git",
+    "commit": "a366c3ea352b6d8554cdfc55ffdf3eea86898127",
+    "ref": "refs/tags/v0.14.0",
+    "origin": "reviewed",
+    "tree": "0e89ece5d76ed0403670a9fcd6697ea80ff4f4ef",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/adonm/blood-woff.git",
+    "commit": "0f4c93d0d274ec03a1943d55e62f4fc19e95e441",
+    "ref": "refs/tags/v0.1.2",
+    "origin": "reviewed",
+    "tree": "b3769263ac1b020f4377adc7370ea1a9a5bc88ed",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/stevepryde/thirtyfour-blood.git",
+    "commit": "1dfc76dd434f88493fbb73e26fd11e983d04e73b",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "83a9ce444a687e0a6bf39a0f99034b18f035aa81",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://knot1.tangled.sh/did:plc:uvswugzpidf7go6hapeyoqgn",
+    "commit": "ae37ad24cc92e8dc81012828b6f8009e7d03afa7",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "6133637132875e134b5ecb4371cb08dea6881aa9",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "absent": [],
+   "toolchain": "0.0.25",
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "caspiano/blood-cloc": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+    "ref": "refs/tags/v0.0.23",
+    "origin": "lock",
+    "tree": "1837bf45c5913f4dbf947c8503bcf0dd1540f6aa",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "hyein-cbio/bless": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "mixlayer/bloody-tokens": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": "refs/tags/v0.0.19",
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": null,
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "Logan9312/Bloodcord": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "OneNoted/blood-hearth": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "adonm/blood-inet": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "aoprisan/dreyri": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "dallas-ng/bsoup": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "lassenordahl/blood-earcut": {
+  "mirrors": [
+   {
+    "url": "https://github.com/lassenordahl/bloodvh.git",
+    "commit": "5a23c49ce6ee5e8c046c6ef3f364fcb9585198c7",
+    "ref": null,
+    "origin": "reviewed",
+    "tree": "0dfb00d52d29084d03d62cbe161bf726ee8dd154",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "pottekkat/macml-blood": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+    "ref": "refs/tags/v0.0.22",
+    "origin": "lock",
+    "tree": "7ae5867110eccc4d41f4ccf36cbc830ad4546449",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "0d07ddcf89721ce27cff19f8a346029fc0f28937",
+    "ref": null,
+    "origin": "lock",
+    "tree": "7ae5867110eccc4d41f4ccf36cbc830ad4546449",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "absent": [],
+   "toolchain": "0.0.22",
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "OneNoted/blood-kestrel": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "OxFrancesco/blotion": {
+  "mirrors": [],
+  "members": {
+   "status": "staged",
+   "origin": "reviewed"
+  }
+ },
+ "arch-fan/blood-brotli": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "lassenordahl/bloodvh": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "raythurman2386/muninn-vault-lint": {
+  "mirrors": [
+   {
+    "url": "https://github.com/raythurman2386/blood-wikilink.git",
+    "commit": "7552a061049df635d6375929b4043d7b74e76d2c",
+    "ref": "refs/tags/v0.1.0",
+    "origin": "reviewed",
+    "tree": "68898a5a06cd729722284210fb459777d8f99250",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "OneNoted/blood-atoll": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "OneNoted/blood-lantern": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "PranshuBasak/Traylit": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+    "ref": null,
+    "origin": "lock",
+    "tree": "1837bf45c5913f4dbf947c8503bcf0dd1540f6aa",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+    "ref": "refs/tags/v0.0.23",
+    "origin": "lock",
+    "tree": "1837bf45c5913f4dbf947c8503bcf0dd1540f6aa",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "adonm/blood-sql": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": "refs/tags/v0.0.25",
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d2645f8f6e8825259deb1effe81929de3c09bb8d",
+    "status": "mirrored"
+   }
+  ],
+  "members": {
+   "absent": [],
+   "toolchain": null,
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "atbender/blood-kernels": {
+  "mirrors": [],
+  "members": {
+   "absent": [],
+   "toolchain": null,
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "eznix86/undermind": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "5e39bf1df33b6f948a10ad29dc8060682bf0233d",
+    "ref": "refs/tags/v0.0.26",
+    "origin": "lock",
+    "tree": "d849a4d38ef0d33ebc3d328e848ef62a37265794",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "inboxjot/inboxjot-blood": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": "refs/tags/v0.0.19",
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": null,
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "ljt019/tusk": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": "refs/tags/v0.0.19",
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "2d107f137191b2c89b36998034017627a48fbf34",
+    "ref": null,
+    "origin": "lock",
+    "tree": "7490ea625fdf75b6237e7fe87e7fe14001f9dbb5",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "raythurman2386/rook": {
+  "mirrors": [],
+  "members": {
+   "absent": [],
+   "toolchain": "0.0.26",
+   "origin": "toolchain-pin",
+   "status": "unsafe-member-path"
+  }
+ },
+ "satyakwok/partial_json": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "f3fc22cb0beab5bef698feaf274a7d472deb61af",
+    "ref": "refs/tags/v0.0.23",
+    "origin": "lock",
+    "tree": "1837bf45c5913f4dbf947c8503bcf0dd1540f6aa",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ },
+ "turdutra/homelab-services-blood": {
+  "mirrors": [
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "41b020de0f8213cccfbd1d538d937ca0eb4b9c1a",
+    "ref": null,
+    "origin": "lock",
+    "tree": "d77d666f70a5bae9e61d253c7430127ba1210e5a",
+    "status": "mirrored"
+   },
+   {
+    "url": "https://github.com/anomalyco/blood.git",
+    "commit": "41b020de0f8213cccfbd1d538d937ca0eb4b9c1a",
+    "ref": "refs/tags/v0.0.24",
+    "origin": "lock",
+    "tree": "d77d666f70a5bae9e61d253c7430127ba1210e5a",
+    "status": "mirrored"
+   }
+  ],
+  "members": null
+ }
+}

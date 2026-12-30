@@ -2,61 +2,59 @@
   "schema": 1,
   "platform": "linux-x86_64",
   "versions": [
-    "0.0.25",
     "0.0.26",
-    "0.0.27"
+    "0.0.27",
+    "0.0.28"
   ],
   "date": "2026-12-30",
-  "data": "history/0.0.27.jsonl",
+  "data": "history/0.0.28.jsonl",
   "sources": "sources.tsv",
   "repositories": 100,
   "checks": 300,
-  "run": "52670732932",
+  "run": "1798630912868828",
   "metrics": {
     "cold": {
       "verdicts": {
-        "pass": 88,
-        "fail": 14,
-        "error": 198
+        "pass": 84,
+        "fail": 66,
+        "error": 150
       },
       "unknowns": {
-        "offline-cache": 44,
-        "lock-pin": 125,
-        "unclassified": 24,
-        "missing-member": 5
+        "lock-pin": 121,
+        "offline-cache": 25,
+        "missing-member": 4
       },
       "incomplete": 66,
-      "regressions": 4
+      "regressions": 0
     },
     "original": {
       "verdicts": {
-        "pass": 130,
-        "fail": 14,
-        "error": 156
+        "pass": 106,
+        "fail": 66,
+        "error": 128
       },
       "unknowns": {
-        "lock-pin": 125,
-        "unclassified": 24,
-        "missing-member": 5,
-        "offline-cache": 2
+        "lock-pin": 121,
+        "missing-member": 4,
+        "offline-cache": 3
       },
-      "incomplete": 66,
-      "regressions": 4
+      "incomplete": 61,
+      "regressions": 5
     },
     "trial": {
       "verdicts": {
-        "pass": 226,
-        "fail": 45,
-        "error": 29
+        "pass": 195,
+        "fail": 96,
+        "error": 9
       },
       "unknowns": {
-        "unclassified": 24,
-        "lock-pin": 4,
+        "manifest-refused": 8,
         "official-package-missing": 1
       },
-      "incomplete": 28,
-      "regressions": 16
+      "incomplete": 5,
+      "regressions": 17
     }
   },
-  "locks": "history/0.0.27-locks.json"
+  "locks": "history/0.0.28-locks.json",
+  "inputs": "history/0.0.28-inputs.json"
 }
