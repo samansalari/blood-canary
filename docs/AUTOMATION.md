@@ -106,7 +106,7 @@ For an audit, compare the same versioned file at two Git revisions. A forced run
 
 The downloader enforces a 40 MB compressed limit on every source archive, independent of the limits that live discovery applies.
 
-Use [Replay pinned project](../.github/workflows/replay.yml) on main with the exact owner/repository from the source list to rerun a single project. Three independent jobs report the compiler, commit, mode, lock hashes and result without publishing or updating benchmark statistics.
+Use [Replay pinned project](../.github/workflows/replay.yml) on main with the exact owner/repository from the benchmark or the latest live index to rerun a single project. The pinned cohort takes precedence on overlap. Three independent jobs report the compiler, commit, mode, lock hashes and result without publishing or updating benchmark statistics.
 
 ## Reviewed workspace inputs
 
@@ -116,3 +116,5 @@ Two exact repository revisions declare required workspace directories that Git d
 - [Blade dependency staging](https://github.com/ryuzcorp/blade/blob/f37fc78488e11eeb4e1d333d63848a1352f41073/scripts/deps.sh) specifies three trees from [Blood 0.0.25](https://github.com/anomalyco/blood/tree/427981f4d5a53da52eaa1f70b75170bd23c2de46/pkg). The worker reproduces the manifest edits, checks the ordered filenames and contents of all 14 patches against a single pinned SHA-256 digest, applies them with zero fuzz and renames the vendored TLS namespace. This is a reconstruction of the project's declared setup.
 
 Lock metadata marks staged trials as `restored`, `restored-refreshed` when the lock was also regenerated, or `restored-blocked` when dependency resolution failed. A rejection in a staged checkout does not identify which component caused it. Automatic recovery never applies these recipes to a newer revision.
+
+For a controlled comparison after a worker change, select **replay** on the manual Live ecosystem index workflow. It skips discovery, checks the commits of the published index again and records `replay_of` in the new metadata. A replay covers at most 640 projects, those with an inconclusive row first. Scheduled runs continue with discovery.

@@ -1,3 +1,5 @@
+import contextlib
+import io
 import unittest
 from unittest.mock import patch
 from datetime import date
@@ -353,6 +355,22 @@ class Publication(unittest.TestCase):
         second = self.publish({'a/one': SHA}, ['a/one'])
         self.assertEqual((second['coverage']['checked'], self.lines('changes.jsonl')), (1, []))
         self.assertTrue((folder / 'original.jsonl').is_file())
+
+    def test_a_replay_rechecks_published_commits_without_discovery(self):
+        self.publish({'a/one': SHA, 'b/two': SHA}, ['a/one', 'b/two'])
+        rows = self.lines('original.jsonl')
+        rows[1]['rows'][0]['verdict'] = 'error'
+        (live.ROOT / 'original.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+        with patch.dict(os.environ, REPLAY_LIVE='true'), patch.object(live, 'discover') as fetch, \
+                patch.object(live, 'toolchains', return_value={v: 'digest' for v in self.versions}), \
+                contextlib.redirect_stdout(io.StringIO()):
+            live.prepare()
+            fetch.assert_not_called()
+            plan = json.loads(live.PLAN.read_text())
+            self.assertEqual((list(plan['pending'].items()), plan['replay_of']), ([('b/two', SHA), ('a/one', SHA)], '77-1'))
+            (live.ROOT / 'index.json').unlink()
+            with self.assertRaisesRegex(ValueError, 'invalid live replay inputs'):
+                live.prepare()
 
     def test_links_are_idempotent(self):
         for _ in range(2):

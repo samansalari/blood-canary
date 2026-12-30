@@ -1,6 +1,11 @@
 name: Live ecosystem index
 on:
   workflow_dispatch:
+    inputs:
+      replay:
+        description: Check the published commits again without new discovery, inconclusive rows first
+        type: boolean
+        default: false
   schedule:
     - cron: '43 3 * * *'
   workflow_run:
@@ -29,6 +34,7 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
+          REPLAY_LIVE: ${{ inputs.replay }}
         run: |
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           python3 automation/live.py prepare >> "$GITHUB_OUTPUT"

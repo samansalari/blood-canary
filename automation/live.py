@@ -252,13 +252,23 @@ def prepare():
         return
     versions = toolchains(benchmark)
     previous = load(ROOT / 'index.json') or {}
-    index = discover(previous, datetime.now(timezone.utc).date())
-    # Rows made by another compiler set describe nothing here, so everything is checked again.
-    same = latest and latest['versions'] == list(versions)
     trial = published(latest, 'trial')
     rows = {name: row for name, row in published(latest, 'original').items() if name in trial}
-    todo = pending(index['projects'], rows if same else {})
-    PLAN.write_text(json.dumps(dict(index=index, pending=todo, versions=versions)))
+    plan = dict(versions=versions)
+    if os.getenv('REPLAY_LIVE') == 'true':
+        # A controlled rerun: the published commits again, inconclusive rows first, no new discovery.
+        if not previous.get('projects'):
+            raise ValueError('invalid live replay inputs')
+        conclusive = lambda name: all(r['verdict'] != 'error' for r in rows.get(name, {'rows': [{'verdict': 'error'}]})['rows'])
+        index = previous
+        todo = {name: index['projects'][name]['sha'] for name in sorted(index['projects'], key=conclusive)[:BATCH]}
+        plan['replay_of'] = latest['run']
+    else:
+        index = discover(previous, datetime.now(timezone.utc).date())
+        # Rows made by another compiler set describe nothing here, so everything is checked again.
+        same = latest and latest['versions'] == list(versions)
+        todo = pending(index['projects'], rows if same else {})
+    PLAN.write_text(json.dumps(dict(plan, index=index, pending=todo)))
     work = bool(todo) or set(index['projects']) != set(previous.get('projects', {}))
     print('versions=' + json.dumps(versions, separators=(',', ':')))
     print(f'pending={len(todo)}')
@@ -365,6 +375,8 @@ def render():
                 index='index.json', changes='changes.jsonl', history='history.jsonl',
                 discovery=dict(sources=index['sources'], candidates=index['candidates'], skipped=index['skipped']),
                 coverage=coverage)
+    if plan.get('replay_of'):
+        meta['replay_of'] = plan['replay_of']
     (ROOT / 'latest.json').write_text(json.dumps(meta, indent=2) + '\n')
     with (ROOT / 'history.jsonl').open('a') as log:
         log.write(json.dumps(dict(run=run, date=meta['date'], versions=versions, coverage=coverage,

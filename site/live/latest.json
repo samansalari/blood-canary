@@ -4,8 +4,8 @@
   "mode": "original",
   "platform": "linux-x86_64",
   "source": "topic:blood-lang, recent updates with root manifest and bounded source tree",
-  "run": "52654125242-1",
-  "benchmark_run": "52651891750",
+  "run": "52657170214-1",
+  "benchmark_run": "52654201312",
   "versions": [
     "0.0.24",
     "0.0.25",
@@ -14,36 +14,48 @@
   "repositories": 16,
   "checks": 48,
   "commits": {
-    "Chanzhaoyu/reblood": "0bfe6063b690c6d34a314b972df286c1053c30c6",
-    "New1Direction/marrow": "1e681b5666d3409f84eb32a9b4ca487c81185a33",
-    "blood-labs/blood-dav": "437807a411864eebba8daca6e90a841556921a1e",
-    "cinderflaer/octopus": "95344a771abed122b517cd42a26eb1796cf263d8",
-    "cjanietz/albumin.blood": "9f6273d2ff1ecdec9698a2e5cc0ab3ebccf9b494",
-    "dyxushuai/kura": "6f810797e11d009edd622019fe0f0de70fe5d8c8",
-    "hasnaina955/BWinfo": "11c394e858d76d4195134be92c54b8cbeb66545a",
-    "heves-si/BloodBench": "126eb7e228fe728b02ddc101f86425167acb97b1",
-    "heves-si/assay": "8f95d10f5f0f4944dd8ecccdba67208b86ba8972",
-    "heves-si/mri": "e1943d8a3c6309eb9d77d327d9bcd8952e6a5eae",
-    "karamage/vein": "87699a8a46e9c46f9bf3ef41a2d631336ae4f992",
-    "orloworks/blood-stats": "666286c876f8313038e60cfec9e596f5f613763f",
-    "s-kris/transfuse": "5e4335f200c4095bba1975cdbc873337406fbbd5",
-    "samansalari/blood-canary": "75531d712793d1f8f29f9a3bb7f4386d0b5ccbd2",
-    "ssraavi/venule": "2c0d1aed61c361af86cedbaeb3d1229f8c58991f",
-    "untacorp/vasa": "a26e1bca6bf556a975b55b9e53df59f5fb868fad"
+    "0x7C2f/bloodshell": "97e674a7203a721891cd5db7e7083d4002f935d2",
+    "aikhe/bloodterm": "5f29e7eafccf00ec0ee0758757582fc7071202a0",
+    "blood-finance/blood-eth-abi": "48dba26c6ce6c82517aa1d5cad4c77cfa0f56e98",
+    "blood-finance/blood-fix": "c21721a7f7ee12eb65a4d4c1aa033e0ad80ca49f",
+    "blood-finance/blood-hdwallet": "4932fdbda82938f7c72acd2b320eb5438e36f25d",
+    "blood-finance/blood-l402": "f9a936470ff8225f4e1b1258e27980566627b2ba",
+    "blood-finance/blood-orderbook": "9e35cdb088d9ab61ccb776b92b83740057769ef9",
+    "blood-finance/blood-pci": "dd2cf7bbe62aeb526a76ffcc7cc6624f285a4d66",
+    "blood-finance/blood-vsr": "e090513f1577e39f4303cd60eb81b35c0720937e",
+    "cinderflaer/octopus": "7ba74e5ce93d4854fe6ad5f20525532e86399242",
+    "heves-si/assay": "e217985300987548e54e7ea96b7f537edfe49999",
+    "joaovictorlongo/dictation-b": "0c4bb9b7d9e67dcbf24261618f44214d9171b1f9",
+    "kruumy/vocaster-one-editor": "cea26c1eb7b1b6a3001f1f1a6e12db56572df728",
+    "samansalari/blood-canary": "46e60fdf1e86219f835a18df171a666f2d9193af",
+    "tedin7/capsula": "2546cab7316b00f753c1908691eb22498b7a47b3",
+    "tedin7/sigillo": "1585011aec0f057465bddb86a22eff3d1a23f122"
   },
+  "date": "2026-12-30T01:48:02.050877+00:00",
+  "replay_of": "52656301792-1",
   "metrics": {
     "verdicts": {
-      "error": 17,
-      "pass": 29,
+      "error": 4,
+      "pass": 42,
       "fail": 2
     },
     "unknowns": {
-      "lock-pin": 14,
-      "dependency": 3
+      "lock-pin": 4
     },
-    "incomplete": 8,
+    "incomplete": 2,
     "regressions": 0
   },
-  "date": "2026-12-30T01:27:45.900468+00:00",
-  "data": "history/52654125242-1/original.jsonl"
+  "data": "history/52657170214-1/original.jsonl",
+  "trial": {
+    "metrics": {
+      "verdicts": {
+        "fail": 6,
+        "pass": 42
+      },
+      "unknowns": {},
+      "incomplete": 0,
+      "regressions": 0
+    },
+    "data": "history/52657170214-1/trial.jsonl"
+  }
 }

@@ -92,6 +92,12 @@ The live index overlaps the benchmark. Adding the two totals would double-count 
 
 [Benchmark JSON](https://samansalari.github.io/blood-canary/latest.json) · [Pinned SHAs](site/sources.tsv) · [Live trial](https://samansalari.github.io/blood-canary/live/trial.html) · [Live JSON](https://samansalari.github.io/blood-canary/live/latest.json) · [Original macOS study](docs/FIELD-REPORT.md)
 
+### Field note · Blood 0.0.24 → 0.0.26
+
+**299 / 300 conclusive checks** in the Linux upgrade trial. Of 42 previously blocked checks, 27 passed and 14 produced explicit rejections. One project required a package missing from the target release.
+
+[Inspect the 42 cells](docs/RECOVERY-0.0.26.md) · [Read the lockfile methodology](docs/AUTOMATION.md)
+
 ### Read the latest results from a terminal
 
 ```sh

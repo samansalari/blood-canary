@@ -11,7 +11,7 @@
   "sources": "sources.tsv",
   "repositories": 100,
   "checks": 300,
-  "run": "52651891750",
+  "run": "52654201312",
   "metrics": {
     "cold": {
       "verdicts": {
@@ -44,14 +44,13 @@
     "trial": {
       "verdicts": {
         "pass": 257,
-        "fail": 36,
-        "error": 7
+        "fail": 42,
+        "error": 1
       },
       "unknowns": {
-        "missing-member": 6,
         "official-package-missing": 1
       },
-      "incomplete": 3,
+      "incomplete": 1,
       "regressions": 15
     }
   },
