@@ -80,6 +80,9 @@ def consolidate(versions):
             raise ValueError('wrong cohort')
         merged.update(partial)
     records={m:[report(name,versions,merged[name],m) for name in cohort] for m in MODES}
+    for batch in records.values():
+        for record in batch:
+            record['commit'] = cohort[record['project']]
     for i in range(len(versions)):
         rows=[r['rows'][i] for r in records['original']]
         if sum(row['verdict']!='error' for row in rows)<10 or sum(row['category']=='worker-error' for row in rows)>5:

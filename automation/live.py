@@ -126,6 +126,8 @@ def render():
             raise ValueError('wrong live shard')
         rows.update(shard)
     reports = [report.report(n,versions,rows[n],'original') for n in cohort]
+    for record in reports:
+        record['commit'] = cohort[record['project']]
     for i in range(len(versions)):
         cells = [r['rows'][i] for r in reports]
         if sum(c['category']=='worker-error' for c in cells)>2 or not any(c['verdict']!='error' for c in cells):
