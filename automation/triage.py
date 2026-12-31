@@ -7,14 +7,11 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 
 REPO = "https://github.com/samansalari/blood-canary"
-COMPANIONS = (
-    "latest.json",
-    "live/latest.json",
-    "triage/report.md",
-    "triage/report.json",
-)
+COMPANIONS = ("latest.json", "live/latest.json")
+REPORTS = ("report.json", "report.md")
 HEADER = (
     """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -144,7 +141,7 @@ def manifest(checksums):
 
 def verify_manifest(site: Path):
     """Compare fixed source and report paths. No paths are read from the manifest."""
-    names = [*COMPANIONS, "triage/index.html"]
+    names = [*COMPANIONS, "triage/index.html", *("triage/" + r for r in REPORTS)]
     for key, _, source, _ in inputs(site):
         names.extend([source, f"triage/{key}.json"])
     expected = manifest(
@@ -155,12 +152,13 @@ def verify_manifest(site: Path):
 
 
 def build(binary, site):
-    outputs, links, sections = {}, [], []
+    outputs, links, sections, pairs = {}, [], [], []
     checksums = {
         name: sha256((site / name).read_bytes()).hexdigest() for name in COMPANIONS
     }
     for key, title, source, meta in inputs(site):
         path = site / source
+        pairs += [key.replace("-", "/"), str(path)]
         checksums[source] = sha256(path.read_bytes()).hexdigest()
         data = subprocess.check_output([binary, path])
         if checksums[source] != sha256(path.read_bytes()).hexdigest():
@@ -179,6 +177,13 @@ def build(binary, site):
     outputs["index.html"] = (
         HEADER + nav + "<main>" + "".join(sections) + "</main></body></html>\n"
     ).encode()
+    # Rebuild the combined report instead of trusting the copy on disk. Its labels,
+    # owners and representatives have no source but the reader, so a checksum alone
+    # would accept an edited file whose manifest line was updated to match.
+    with tempfile.TemporaryDirectory() as scratch:
+        subprocess.check_output([binary, scratch, *pairs])
+        for name in REPORTS:
+            outputs[name] = (Path(scratch) / name).read_bytes()
     for name, data in outputs.items():
         checksums["triage/" + name] = sha256(data).hexdigest()
     outputs["SHA256SUMS"] = manifest(checksums)

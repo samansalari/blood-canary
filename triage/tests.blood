@@ -50,7 +50,7 @@ test "case-folded owners count once and both locks affect representative choice"
     let result = finish(move index)
     let g = result.groups[0]
     assert g.projects == 2 && g.owners == 1
-    assert g.refreshed == 0 && g.label == "lock-changed"
+    assert g.refreshed == 0 && g.label == "needs-review" && g.reason.contains("Some members")
     assert g.representative == same.project
     let entry = section_group(g, "regression")
     assert entry.members.len() == 2 && entry.commit.is_some()
@@ -74,14 +74,40 @@ test "a recovery can have a regenerated lock on the older compiler" {
 test "hints follow release-specific evidence and expire" {
     let w = Window { before: "0.0.26", after: "0.0.27" }
     let next = Window { before: "0.0.27", after: "0.0.28" }
-    let (migration, why) = explain(w, "manifest-schema", "", false)
+    let (migration, why) = explain(w, "manifest-schema", "", 0, 3)
     assert migration == "migration-likely" && why.contains("Grant.source")
-    let (candidate, evidence) = explain(w, "ownership", "view_escapes", true)
+    let (candidate, evidence) = explain(w, "ownership", "view_escapes", 1, 3)
     assert candidate == "compiler-candidate" && evidence.contains("#9347")
-    let (mixed, _) = explain(w, "service-wiring", "service_wiring", true)
+    let (mixed, _) = explain(w, "service-wiring", "service_wiring", 1, 3)
     assert mixed == "needs-review"
-    let (later, _) = explain(next, "ownership", "view_escapes", false)
+    let (later, _) = explain(next, "ownership", "view_escapes", 0, 3)
     assert later == "needs-review"
-    let (later_schema, _) = explain(next, "manifest-schema", "", true)
+    let (later_schema, _) = explain(next, "manifest-schema", "", 3, 3)
     assert later_schema == "lock-changed"
+}
+
+test "a lock that moved for every member outranks a release hint, and for some members it does not" {
+    let w = Window { before: "0.0.26", after: "0.0.27" }
+    let next = Window { before: "0.0.27", after: "0.0.28" }
+    let (all, why) = explain(w, "ownership", "view_escapes", 2, 2)
+    assert all == "lock-changed" && why.contains("Every member")
+    let (schema, _) = explain(w, "manifest-schema", "", 1, 1)
+    assert schema == "lock-changed"
+    let (some, partly) = explain(next, "ownership", "view_escapes", 26, 36)
+    assert some == "needs-review" && partly.contains("Some members")
+}
+
+test "a skipped release compares nothing and counts every pair as inconclusive" {
+    let index = empty_index()
+    let r = pinned("org/project", [
+        sample("0.0.26", "pass", "", 1), sample("0.0.28", "fail", "view_escapes", 0), sample("0.0.29", "pass", "", 1),
+    ])
+    assert ingest(mut index, r)
+    let summary = finish(move index)
+    assert summary.pairs == 2 && summary.unknown_pairs == 1
+    assert summary.regressions == 0 && summary.groups.is_empty()
+    assert summary.recoveries.len() == 1 && summary.recoveries[0].before == "0.0.28"
+    assert summary.inconclusive.len() == 1 && summary.inconclusive[0].category == "release-gap"
+    let down = pinned("org/other", [sample("0.0.28", "pass", "", 1), sample("0.0.26", "fail", "", 0)])
+    assert !ingest(mut empty_index(), down)
 }

@@ -127,11 +127,19 @@ def triage_inputs():
 
 def triage():
     """Group changes and render the dashboard without running any project checks."""
-    names = [part for pair in triage_inputs() for part in pair]
-    subprocess.run(["./canary-triage", "site/triage", *names], check=True)
-    verify_triage()
     triage_dashboard.publish("./canary-triage", Path("site"))
+    verify_triage()
     triage_dashboard.verify_manifest(Path("site"))
+
+
+def consecutive(before, after):
+    """The reader's rule: the next patch, or the first release of the next minor or major."""
+    major, minor, patch = (int(part) for part in before.split("."))
+    return [int(part) for part in after.split(".")] in (
+        [major, minor, patch + 1],
+        [major, minor + 1, 0],
+        [major + 1, 0, 0],
+    )
 
 
 def verify_section(section, rows):
@@ -145,11 +153,15 @@ def verify_section(section, rows):
         for a, b in zip(cells, cells[1:]):
             pair = a["version"], b["version"]
             before, after = a["verdict"], b["verdict"]
-            kind = report.transition(before, after)
+            # Nothing is compared across a skipped release.
+            gap = not consecutive(*pair)
+            kind = "inconclusive" if gap else report.transition(before, after)
             pairs[pair][kind.replace("-", "_")] += 1
             if kind == "inconclusive":
                 reason = b if after == "error" else a
-                unknown[pair, before, after, reason["category"]] += 1
+                unknown[
+                    pair, before, after, "release-gap" if gap else reason["category"]
+                ] += 1
             elif kind in ("regression", "recovered"):
                 failed = b if after == "fail" else a
                 changes[pair, kind, failed["category"], row["project"]] += 1
@@ -181,8 +193,12 @@ def verify_section(section, rows):
     blocked = Counter()
     for item in section["inconclusive"]:
         before, after = item["before"], item["after"]
-        require("error" in (before, after), f"{name} counts an unknown as a verdict")
         pair = item["from"], item["to"]
+        require(
+            "error" in (before, after)
+            or (item["category"] == "release-gap" and not consecutive(*pair)),
+            f"{name} counts an unknown as a verdict",
+        )
         blocked[pair, before, after, item["category"]] += item["count"]
     require(
         blocked == unknown,

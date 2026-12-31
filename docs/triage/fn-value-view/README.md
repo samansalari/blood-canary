@@ -26,7 +26,7 @@ The `owned` control fails on 0.0.26 too, so 0.0.27 did not introduce the refusal
 
 [aayushbtw/solstice @ 3c048e6](https://github.com/aayushbtw/solstice/blob/3c048e61662621cd085ef768f2e4a1b2231b4bf8/word/labels_tests.blood#L218), `word/labels_tests.blood:218`: `for props in [choice(own), level, ...]`. The published row and a replay of the pinned commit both give pass on 0.0.26 and `view_escapes` on 0.0.27 and 0.0.28.
 
-The engine labels this group `compiler-candidate` and points at #9347. That fits the representative (JUVOJustin/mail-body-structure). This member is the #1955 shape instead.
+The engine labels this group `lock-changed`, because both members regenerated a lock in the upgrade trial. Until the label rule changed on 31 December 2026 it read `compiler-candidate` and pointed at #9347. That hint fits the representative (JUVOJustin/mail-body-structure). This member is the #1955 shape instead. Neither reproduction in this folder has a dependency, so neither refusal needs a changed lock.
 
 ## How it differs from #1955
 

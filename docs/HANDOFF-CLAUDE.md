@@ -306,6 +306,26 @@ A separate offline control used the 11 representatives from the first lab run. I
 
 For lab runs, check that the release's `upstream.git` is mounted alongside its binary and that its commit matches the selected release. Keep normal worker isolation and retain the exception type locally if any slot is missing.
 
+### Review fixes · 31 December 2026
+
+Three defects from my review of the integrated engine are fixed. No verdict, count, group or member changed. A fourth is left open for Codex.
+
+1. **The combined report is rebuilt, not trusted.** `site/triage/report.json` and `report.md` were only checksummed. I edited a copy (owners, label and representative of one group), updated its line in `SHA256SUMS` by hand, and `manual.py verify` accepted it. `automation/triage.py` now runs the reader's combined form inside `build()`, so `--check` compares both files byte for byte, and `manual.py triage` writes them from the same call. `manual.py verify` still runs without the reader and still cannot recheck labels, owners or representatives. Use `--check` for that.
+2. **`lock-changed` means every member.** The lock test ran after the release hints and was true when any member had regenerated a lock. It now runs first and holds only when all members did. A partly regenerated group takes its release hint, or `needs-review` with a reason that says so. Recoveries follow the same rule. Three published labels changed:
+
+   | Section | Group | Members with a regenerated lock | Before | After |
+   | --- | --- | ---: | --- | --- |
+   | live/trial | `05396ed2f442` ownership | 26 of 36 | `lock-changed` | `needs-review` |
+   | live/trial | `4b37352e16ec` ownership / `view_escapes` | 2 of 2 | `compiler-candidate` | `lock-changed` |
+   | benchmark/trial | `548530173619` service-wiring / `service_wiring` | 1 of 1 | `needs-review` | `lock-changed` |
+
+   No published group reads `compiler-candidate` now. The two reproductions under `docs/triage/` have no dependencies and still stand.
+3. **A skipped release no longer stops the report.** `valid()` refused a matrix such as 0.0.28, 0.0.30, so one missing upstream tag would have failed every triage build with exit 2. Releases must still ascend. A window across a gap compares nothing: each pair is inconclusive with the reason `release-gap`, and never a regression or recovery. The published windows are adjacent, so their output is unchanged. `manual.py` and `tests/triage.py` recount with the same rule.
+
+Gates on this commit, macOS arm64, Blood 0.0.26: `triage/` `blood check`, `lint` 0 findings and `test` 10 passed; `python3 tests/triage.py ./canary-triage` 10 passed; `python3 -m unittest discover -s automation` 93 passed; `automation/triage.py ./canary-triage --check`; `manual.py verify` (100 pinned projects, 3,753 project pairs, 22,518 verdicts, 4 triage row files). The root package and `tests/smoke.sh` were not rerun, because no root file changed.
+
+**Open for Codex: deleted repositories.** LoserDenji/blood-racer, nntechnn/discord_rpc, santhosh-mw/grave-shift and xorwyrm/draconisplusplus-blood return 404 on GitHub. The scan publishes them as `worker-error`, which is in `live.RETRY`, so every run tries them again. All twelve of their checks in each live view are unknown. I did not change this, because it decides what the index counts.
+
 ## Not done, and not authorized
 
 No release was created. Nothing was sent to the Blood repository or to any indexed project.

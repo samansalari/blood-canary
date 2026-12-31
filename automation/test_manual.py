@@ -197,6 +197,39 @@ class Triage(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "pair totals disagree"):
                 manual.verify_section(section, rows)
 
+    def test_skipped_release_is_recounted_as_inconclusive(self):
+        row = measured("a/p", "pass", "fail")
+        row["rows"][1]["version"] = "0.0.10"
+        pair = {"from": "0.0.8", "to": "0.0.10"}
+        section = dict(
+            name="live/trial",
+            projects=1,
+            groups=[],
+            pairs=[
+                dict(
+                    pair,
+                    regression=0,
+                    recovered=0,
+                    stable=0,
+                    still_failing=0,
+                    inconclusive=1,
+                )
+            ],
+            inconclusive=[
+                dict(
+                    pair, before="pass", after="fail", category="release-gap", count=1
+                )
+            ],
+        )
+        manual.verify_section(section, [row])
+        section["inconclusive"][0]["category"] = "x"
+        with self.assertRaisesRegex(ValueError, "counts an unknown as a verdict"):
+            manual.verify_section(section, [row])
+        for after, expected in (("0.0.10", True), ("0.1.0", True), ("1.0.0", True)):
+            self.assertEqual(manual.consecutive("0.0.9", after), expected)
+        for after in ("0.0.11", "0.0.9", "0.1.1", "0.0.8"):
+            self.assertFalse(manual.consecutive("0.0.9", after))
+
     def test_triage_command_reads_published_rows_and_runs_no_scan(self):
         with (
             tempfile.TemporaryDirectory() as tmp,
@@ -221,16 +254,8 @@ class Triage(unittest.TestCase):
             commands = [call.args[0] for call in run.call_args_list]
             self.assertEqual(commands[0][1:], ["build", "-o", "../canary-triage"])
             self.assertEqual(run.call_args_list[0].kwargs["cwd"], "triage")
-            self.assertEqual(
-                commands[1][:4],
-                [
-                    "./canary-triage",
-                    "site/triage",
-                    "live/trial",
-                    "site/live/trial.jsonl",
-                ],
-            )
-            self.assertEqual(len(commands), 2)
+            # The reader itself is run by the dashboard build, which rebuilds the report.
+            self.assertEqual(len(commands), 1)
             benchmark.assert_called_once()
             live.assert_called_once_with(manual.live.ROOT)
             verify.assert_called_once()

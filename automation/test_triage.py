@@ -62,15 +62,43 @@ class TriageDashboard(unittest.TestCase):
             windows=[window],
             groups=[group],
         )
+        self.views = None
+
+    def engine(self, command, **_):
+        """Stand in for the reader: one view per row file, then the combined report."""
+        if len(command) == 2:
+            view = self.views.pop(0) if self.views else self.report
+            if isinstance(view, Exception):
+                raise view
+            return json.dumps(view).encode()
+        for name in triage.REPORTS:
+            (Path(command[1]) / name).write_text("built " + name)
+        return b""
 
     @patch("triage.subprocess.check_output")
     def test_sources_links_and_read_only_verification(self, run):
-        run.return_value = json.dumps(self.report).encode()
+        run.side_effect = self.engine
         triage.publish("cli", self.site)
+        calls = [c.args[0] for c in run.call_args_list]
+        self.assertEqual(calls[:4], [["cli", self.site / s] for s in self.sources])
         self.assertEqual(
-            [c.args[0] for c in run.call_args_list],
-            [["cli", self.site / s] for s in self.sources],
+            calls[4][2:],
+            [
+                part
+                for name, source in zip(
+                    (
+                        "live/trial",
+                        "live/original",
+                        "benchmark/trial",
+                        "benchmark/original",
+                    ),
+                    self.sources,
+                )
+                for part in (name, str(self.site / source))
+            ],
         )
+        self.assertEqual(len(calls), 5)
+        self.assertEqual((self.out / "report.md").read_text(), "built report.md")
         html = (self.out / "index.html").read_text()
         for source in self.sources:
             self.assertIn(f'href="../{source}"', html)
@@ -95,14 +123,9 @@ class TriageDashboard(unittest.TestCase):
 
     @patch("triage.subprocess.check_output")
     def test_combined_reports_and_metadata_are_required_and_checksummed(self, run):
-        run.return_value = json.dumps(self.report).encode()
+        run.side_effect = self.engine
         triage.publish("cli", self.site)
-        for name in (
-            "latest.json",
-            "live/latest.json",
-            "triage/report.json",
-            "triage/report.md",
-        ):
+        for name in ("latest.json", "live/latest.json"):
             with self.subTest(name=name):
                 path = self.site / name
                 original = path.read_bytes()
@@ -115,8 +138,37 @@ class TriageDashboard(unittest.TestCase):
                 path.write_bytes(original)
 
     @patch("triage.subprocess.check_output")
+    def test_edited_combined_report_is_refused_even_with_a_matching_manifest(self, run):
+        run.side_effect = self.engine
+        triage.publish("cli", self.site)
+        sums = self.out / "SHA256SUMS"
+        for name in triage.REPORTS:
+            with self.subTest(name=name):
+                path, manifest = self.out / name, sums.read_bytes()
+                original = path.read_bytes()
+                path.write_bytes(original + b" ")
+                with self.assertRaisesRegex(ValueError, "Stale triage"):
+                    triage.verify_manifest(self.site)
+                # Updating the checksum line by hand satisfies the manifest and nothing else.
+                sums.write_bytes(
+                    manifest.replace(
+                        sha256(original).hexdigest().encode(),
+                        sha256(path.read_bytes()).hexdigest().encode(),
+                    )
+                )
+                triage.verify_manifest(self.site)
+                with self.assertRaisesRegex(ValueError, "stale triage output"):
+                    triage.publish("cli", self.site, check=True)
+                path.unlink()
+                with self.assertRaisesRegex(ValueError, "Missing or stale"):
+                    triage.publish("cli", self.site, check=True)
+                path.write_bytes(original)
+                sums.write_bytes(manifest)
+                triage.publish("cli", self.site, check=True)
+
+    @patch("triage.subprocess.check_output")
     def test_extra_paths_in_manifest_are_rejected_without_opening_them(self, run):
-        run.return_value = json.dumps(self.report).encode()
+        run.side_effect = self.engine
         triage.publish("cli", self.site)
         with (self.out / "SHA256SUMS").open("a") as file:
             file.write("0" * 64 + "  ../absent\n")
@@ -139,9 +191,9 @@ class TriageDashboard(unittest.TestCase):
         path.write_text(json.dumps(meta))
         for source in self.sources[2:]:
             (self.site / source.replace("27", "28")).touch()
-        run.side_effect = [json.dumps(self.report).encode()] * 2 + [
-            json.dumps(dict(self.report, versions=meta["versions"])).encode()
-        ] * 2
+        newer = dict(self.report, versions=meta["versions"])
+        self.views = [self.report, self.report, newer, newer]
+        run.side_effect = self.engine
         triage.publish("cli", self.site)
         self.assertIn(
             "history/0.0.28-trial.jsonl", (self.out / "index.html").read_text()
@@ -149,9 +201,8 @@ class TriageDashboard(unittest.TestCase):
 
     @patch("triage.subprocess.check_output")
     def test_failed_last_report_publishes_nothing(self, run):
-        run.side_effect = [json.dumps(self.report).encode()] * 3 + [
-            subprocess.CalledProcessError(1, "cli")
-        ]
+        self.views = [self.report] * 3 + [subprocess.CalledProcessError(1, "cli")]
+        run.side_effect = self.engine
         with self.assertRaises(subprocess.CalledProcessError):
             triage.publish("cli", self.site)
         self.assertEqual(
@@ -160,7 +211,8 @@ class TriageDashboard(unittest.TestCase):
 
     @patch("triage.subprocess.check_output")
     def test_incomplete_snapshot_rejected(self, run):
-        run.return_value = json.dumps(dict(self.report, projects=0)).encode()
+        self.views = [dict(self.report, projects=0)]
+        run.side_effect = self.engine
         with self.assertRaisesRegex(ValueError, "Snapshot mismatch"):
             triage.publish("cli", self.site)
         self.assertEqual(
@@ -170,9 +222,8 @@ class TriageDashboard(unittest.TestCase):
     @patch("triage.subprocess.check_output")
     def test_no_regressions_is_a_valid_report(self, run):
         self.report["windows"][0].update(unknown_pairs=1, regressions=0)
-        run.return_value = json.dumps(
-            dict(self.report, groups=[], regressions=0)
-        ).encode()
+        self.views = [dict(self.report, groups=[], regressions=0)] * 4
+        run.side_effect = self.engine
         html = triage.build("cli", self.site)["index.html"].decode()
         self.assertEqual(html.count("No pass-to-rejection transitions."), 4)
 

@@ -96,6 +96,19 @@ priv fn consecutive(a: Release, b: Release) -> bool {
     b.patch > a.patch && b.patch - a.patch == 1
 }
 
+priv fn ascending(a: Release, b: Release) -> bool {
+    if b.major != a.major { return b.major > a.major }
+    if b.minor != a.minor { return b.minor > a.minor }
+    b.patch > a.patch
+}
+
+// A skipped release leaves a window whose two checks are never compared.
+priv fn adjacent(a: str, b: str) -> bool {
+    let .Some(x) = release(a) else { return false }
+    let .Some(y) = release(b) else { return false }
+    consecutive(x, y)
+}
+
 // Worker and dependency failures never establish a compiler rejection.
 // Reject contradictory records instead of silently rewriting their verdicts.
 priv fn blocked(category: str) -> bool {
@@ -114,7 +127,7 @@ priv fn valid(r: Report) -> bool {
         let .Some(current) = release(row.version) else { return false }
         if row.compiler != "blood-${row.version}" { return false }
         if previous is .Some(last) {
-            if !consecutive(last, current) { return false }
+            if !ascending(last, current) { return false }
         }
         previous = .Some(current)
         if row.verdict != "pass" && row.verdict != "fail" && row.verdict != "error" { return false }
@@ -138,6 +151,10 @@ test "stable releases are adjacent numerically and canonical" {
     assert consecutive(b, c)
     assert !consecutive(b, a)
     assert !consecutive(a, a)
+    let .Some(d) = release("0.0.11") else { assert false; return }
+    assert ascending(a, d) && !consecutive(a, d)
+    assert !ascending(b, a) && !ascending(a, a)
+    assert adjacent("0.0.9", "0.0.10") && !adjacent("0.0.9", "0.0.11")
     assert release("0.0.09").is_none()
     assert release("0.0.18446744073709551616").is_none()
 }

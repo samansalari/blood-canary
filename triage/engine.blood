@@ -98,12 +98,16 @@ priv fn ingest(mut index: Index, report: Report) -> bool {
             if report.rows[i].version != index.versions[i] { return false }
         }
     }
-    // Always advance one row. An unknown breaks the chain in both directions.
+    // Always advance one row. An unknown breaks the chain in both directions,
+    // and so does a skipped release: nothing is compared across the gap.
     for i in 0..index.windows.len() {
         let a = report.rows[i]
         let b = report.rows[i + 1]
         index.windows[i].pairs += 1
-        if a.verdict == "error" || b.verdict == "error" {
+        if !adjacent(a.version, b.version) {
+            index.windows[i].unknown_pairs += 1
+            bump(mut index.unknowns, "${a.version}\n${b.version}\n${a.verdict}\n${b.verdict}\nrelease-gap")
+        } else if a.verdict == "error" || b.verdict == "error" {
             index.windows[i].unknown_pairs += 1
             let why = if b.verdict == "error" { b.category.clone() } else { a.category.clone() }
             bump(mut index.unknowns, "${a.version}\n${b.version}\n${a.verdict}\n${b.verdict}\n$why")
@@ -124,7 +128,12 @@ priv fn ingest(mut index: Index, report: Report) -> bool {
 
 // A release-specific explanation expires with its window. Do not infer an
 // intended change from the category alone or claim a compiler bug from a vote.
-priv fn explain(w: Window, category: str, code: str, touched: bool) -> (str, str) {
+// Regenerated locks come first: a release hint describes source that met a new
+// compiler, and says nothing about a group whose dependencies all moved.
+priv fn explain(w: Window, category: str, code: str, changed: u64, members: u64) -> (str, str) {
+    if changed == members {
+        return ("lock-changed", "Every member regenerated a lock. Compare dependency revisions before attributing a compiler change.")
+    }
     if w.before == "0.0.26" && w.after == "0.0.27" {
         if category == "manifest-schema" && code.is_empty() {
             return ("migration-likely", "0.0.27 requires Grant.source. Confirm the missing field in the original diagnostic.")
@@ -136,8 +145,8 @@ priv fn explain(w: Window, category: str, code: str, touched: bool) -> (str, str
             return ("needs-review", "This code covers different provider, lifetime and capability checks. Replay each cause separately.")
         }
     }
-    if touched {
-        return ("lock-changed", "At least one check regenerated its lock. Compare dependency revisions before attributing a compiler change.")
+    if changed > 0 {
+        return ("needs-review", "Some members regenerated a lock and some did not. Replay the representative, whose locks are unchanged, before comparing dependency revisions.")
     }
     ("needs-review", "The checker rejected a previously accepted project. Replay the pinned revision and reduce the failing expression.")
 }
@@ -169,21 +178,21 @@ priv fn group_hits(mut hits: Vec<Hit>, windows: Vec<Window>, recovery: bool) -> 
         let items: Vec<Item> = []
         let owners: Set<str> = Set.new()
         let refreshed: u64 = 0
-        let touched = false
+        let changed: u64 = 0
         let best = i
         while i < hits.len() && same(first, hits[i]) {
             let h = hits[i]
             items.push(Item { project: h.project.clone(), commit: h.commit.clone() })
             let _ = owners.insert(folded(h.project.split("/")[0]))
             if h.refreshed { refreshed += 1 }
-            if h.changed_lock { touched = true }
+            if h.changed_lock { changed += 1 }
             if cheaper(h, hits[best]) { best = i }
             i += 1
         }
         let (label, reason) = if recovery {
-            if touched { ("lock-changed", "The check recovered with regenerated inputs. Compare the two locks.") }
+            if changed == items.len() { ("lock-changed", "The check recovered with regenerated inputs. Compare the two locks.") }
             else { ("recovered", "The next compiler accepted the same revision.") }
-        } else { explain(w, first.category, first.code, touched) }
+        } else { explain(w, first.category, first.code, changed, items.len()) }
         groups.push(Group {
             before: w.before.clone(), after: w.after.clone(), category: first.category.clone(), code: first.code.clone(),
             label, reason, projects: items.len(), owners: owners.len(), refreshed,

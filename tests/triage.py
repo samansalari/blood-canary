@@ -43,6 +43,13 @@ def ranked(members):
     )
 
 
+def consecutive(before, after):
+    major, minor, patch = (int(part) for part in before.split("."))
+    return [int(part) for part in after.split(".")] in (
+        [major, minor, patch + 1], [major, minor + 1, 0], [major + 1, 0, 0]
+    )
+
+
 def expected(records):
     """Recalculate every event directly from verdicts, ignoring cached transitions."""
     regressions, recoveries, unknowns = defaultdict(list), defaultdict(list), Counter()
@@ -65,7 +72,10 @@ def expected(records):
         for window, left, right in zip(windows, rows, rows[1:]):
             a, b = left["verdict"], right["verdict"]
             pair = left["version"], right["version"]
-            if "error" in (a, b):
+            if not consecutive(*pair):
+                window["unknown_pairs"] += 1
+                unknowns[*pair, a, b, "release-gap"] += 1
+            elif "error" in (a, b):
                 window["unknown_pairs"] += 1
                 category = (right if b == "error" else left)["category"]
                 unknowns[*pair, a, b, category] += 1
@@ -194,6 +204,18 @@ class Triage(unittest.TestCase):
         record["rows"][1]["evidence"] = "error in /home/me/private.blood"
         self.check_records([json.dumps(record).encode()])
 
+    def test_skipped_release_compares_nothing(self):
+        records = [
+            fixture(f"a/{name}", verdicts, ("0.0.9", "0.0.11", "0.0.12"))
+            for name, verdicts in (("down", ("pass", "fail", "pass")), ("up", ("fail", "pass", "fail")))
+        ]
+        lines = [json.dumps(record).encode() for record in records]
+        self.check_records(lines)
+        actual = json.loads(self.invoke(b"\n".join(lines) + b"\n").stdout)
+        self.assertEqual((actual["regressions"], len(actual["groups"]), len(actual["recoveries"])), (1, 1, 1))
+        self.assertEqual(actual["windows"][0]["unknown_pairs"], 2)
+        self.assertEqual({u["category"] for u in actual["inconclusive"]}, {"release-gap"})
+
     def test_combined_report_is_not_overwritten_by_bad_input(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "rows.jsonl"
@@ -228,7 +250,7 @@ class Triage(unittest.TestCase):
             "unknown schema": [dict(valid, schema=2)],
             "duplicate": [valid, fixture("Owner/Project")],
             "mixed windows": [valid, fixture("o/b", versions=("0.0.10", "0.0.11", "0.0.12"))],
-            "skipped release": [fixture(versions=("0.0.9", "0.0.10", "0.0.12"))],
+            "repeated release": [fixture(versions=("0.0.9", "0.0.10", "0.0.10"))],
             "compiler mismatch": [compiler],
             "malformed project": [fixture("org/../test")],
             "descending": [fixture(versions=("0.0.11", "0.0.10", "0.0.9"))],
